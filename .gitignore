@@ -1,0 +1,16 @@
+# Freebuff Desktop project files
+/.freebuff/
+/.cloud-attachments/
+
+# Private originals (contain old author branding) - never publish
+/grade-6/
+/lessons-input/
+
+# Temporary work files / tools
+/.work/
+/node_modules/
+*.pyc
+__pycache__/
+
+# Master brief (private)
+/Prompt.txt

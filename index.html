@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تعلّم | Ta3allam — دروس المستوى السادس</title>
+  <meta name="description" content="تعلّم: موقع عربي لتلاميذ المستوى السادس. دروس، ألعاب، أدوات دراسة وتتبع التقدم في مكان واحد.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">تجاوز إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="تعلّم — الصفحة الرئيسية">
+        <img src="assets/logo.svg" alt="شعار تعلّم" class="brand-logo" width="46" height="46">
+        <span class="brand-text">
+          <strong>تعلّم</strong>
+          <small>Ta3allam</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#/" data-nav="home">الرئيسية</a>
+        <a href="#/subjects" data-nav="subjects">المواد</a>
+        <a href="#/games" data-nav="games">الألعاب</a>
+        <a href="#/progress" data-nav="progress">تقدمي</a>
+        <a href="#/tools" data-nav="tools">أدواتي</a>
+        <a href="#/about" data-nav="about">عن الموقع</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <div>
+          <strong>تعلّم</strong>
+          <p>كل دروس المستوى السادس في مكان واحد.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="روابط الموقع">
+        <a href="#/subjects">المواد</a>
+        <a href="#/progress">تقدمي</a>
+        <a href="#/tools">أدواتي</a>
+        <a href="#/about">عن الموقع</a>
+      </nav>
+      <p class="footer-credit">صُنع بحب 💙 من طرف الطالب <strong>ريان بلفاطمي</strong> — شكر كبير لكل من ساعده.</p>
+    </div>
+  </footer>
+
+  <script src="data/lessons.js"></script>
+  <script src="data/games.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

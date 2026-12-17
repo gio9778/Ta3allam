@@ -1,0 +1,535 @@
+/* ============ Ta3allam — تعلّم : app ============ */
+(function () {
+  "use strict";
+
+  var DATA = window.TA3ALLAM_DATA || { subjects: [], lessons: [] };
+  var SUBJECTS = DATA.subjects;
+  var LESSONS = DATA.lessons;
+  var SUBJECT_BY_ID = {};
+  var LESSON_BY_ID = {};
+  var PROGRESS_KEY = "ta3allam:progress:v1";
+  var NOTES_KEY = "ta3allam:notes:v1";
+
+  SUBJECTS.forEach(function (s) { SUBJECT_BY_ID[s.id] = s; });
+  LESSONS.forEach(function (l) { LESSON_BY_ID[l.id] = l; });
+
+  function subjectOf(l) { return SUBJECT_BY_ID[l.subject]; }
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveProgress() {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) {}
+  }
+  var progress = loadProgress();
+
+  function isDone(id) { return !!progress[id]; }
+  function doneCount(subjectId) {
+    return LESSONS.filter(function (l) { return l.subject === subjectId && progress[l.id]; }).length;
+  }
+  function totalDone() {
+    return LESSONS.filter(function (l) { return progress[l.id]; }).length;
+  }
+  function pct(done, total) {
+    if (!total) return 0;
+    return Math.round((done / total) * 100);
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  var app = document.getElementById("app");
+  var navToggle = document.getElementById("navToggle");
+  var mainNav = document.getElementById("mainNav");
+
+  var currentSearch = "";
+  var timerId = null;
+  var timerRunning = false;
+  var timerRemaining = 25 * 60;
+  var timerTotal = 25 * 60;
+
+  /* ---------- small UI helpers ---------- */
+  function subjectCard(s) {
+    var list = LESSONS.filter(function (l) { return l.subject === s.id; });
+    var done = doneCount(s.id);
+    var p = pct(done, list.length);
+    return '' +
+      '<a class="subject-card" href="#/subject/' + s.id + '" style="--accent:' + s.color + '">' +
+        '<div class="subject-icon" aria-hidden="true">' + s.icon + '</div>' +
+        '<h3>' + esc(s.name) + '</h3>' +
+        '<p style="margin:0;color:var(--muted);font-size:.92rem">' + esc(s.desc) + '</p>' +
+        '<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:' + p + '%"></div></div>' +
+        '<div class="subject-meta"><span>' + list.length + ' درساً</span><span>' + done + ' / ' + list.length + ' منجز</span></div>' +
+        '<span class="arrow">افتح المادة ←</span>' +
+      '</a>';
+  }
+
+  function lessonRow(l) {
+    var s = subjectOf(l);
+    var done = isDone(l.id);
+    return '' +
+      '<div class="lesson-row' + (done ? ' done' : '') + '" style="--accent:' + s.color + '">' +
+        '<span class="lesson-num" aria-hidden="true">' + l.num + '</span>' +
+        '<a class="lesson-info" href="#/lesson/' + l.id + '">' +
+          '<h3>' + esc(l.title) + '</h3>' +
+          '<div class="meta"><span>' + esc(s.name) + '</span><span>' + l.pages + ' صفحة</span>' +
+          (done ? '<span style="color:var(--green);font-weight:700">✓ منجز</span>' : '') +
+          '</div>' +
+        '</a>' +
+        '<div class="lesson-actions">' +
+          '<button type="button" class="status-dot' + (done ? ' done' : '') + '" data-toggle="' + l.id + '" ' +
+            'aria-label="' + (done ? "إلغاء إنجاز الدرس" : "تحديد الدرس كمنجز") + '" title="' +
+            (done ? "إلغاء الإنجاز" : "تحديد كمنجز") + '">✓</button>' +
+          '<a class="btn btn-ghost btn-sm" href="#/lesson/' + l.id + '">فتح الدرس</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------- views ---------- */
+  function viewHome() {
+    var total = LESSONS.length;
+    var done = totalDone();
+    var cards = SUBJECTS.map(subjectCard).join("");
+    return '' +
+      '<section class="hero">' +
+        '<div class="hero-content">' +
+          '<span class="hero-badge">🎓 المستوى السادس ابتدائي</span>' +
+          '<h1>مرحباً بك في موقع تعلّم!</h1>' +
+          '<p>كل دروس المستوى السادس في مكان واحد، مع ألعاب ممتعة: الفضاء، الدول، الرياضيات والتخمين. تعلّم، العب، وتابع تقدمك.</p>' +
+          '<div class="hero-actions">' +
+            '<a class="btn btn-white" href="#/subjects">📚 ابدأ التعلم</a>' +
+            '<a class="btn btn-hero-game" href="#/games">🎮 العب الآن</a>' +
+            '<a class="btn btn-hero-ghost" href="#/about">👋 عن الموقع</a>' +
+          '</div>' +
+          '<div class="hero-stats">' +
+            '<div class="hero-stat">المواد <span>' + SUBJECTS.length + '</span></div>' +
+            '<div class="hero-stat">الدروس <span>' + total + '</span></div>' +
+            '<div class="hero-stat">الألعاب <span>4</span></div>' +
+            '<div class="hero-stat">تقدمك <span>' + pct(done, total) + '%</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hero-art"><img src="assets/logo.svg" alt="شعار تعلّم" width="200" height="200"></div>' +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="section-head"><div><h2>ابحث عن درس</h2><p>اكتب اسم الدرس أو اسم المادة.</p></div></div>' +
+        '<div class="search-box"><span class="icon" aria-hidden="true">🔍</span>' +
+          '<input type="search" id="homeSearch" placeholder="مثال: الهواء، الكسور، التربية الإسلامية…" value="' + esc(currentSearch) + '" aria-label="البحث عن درس"></div>' +
+        '<div class="lessons-list" id="homeResults"></div>' +
+      '</section>' +
+
+      '<section class="section" id="subjects">' +
+        '<div class="section-head"><div><h2>المواد الدراسية</h2><p>اختر مادة لترى كل دروسها.</p></div></div>' +
+        '<div class="subjects-grid">' + cards + '</div>' +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="section-head"><div><h2>ماذا يجد التلميذ هنا؟</h2></div></div>' +
+        '<div class="features-grid">' +
+          '<div class="feature"><div class="emoji">📚</div><h3>دروس مرتبة</h3><p>كل دروس المستوى السادس في ست مواد، جاهزة للقراءة والتحميل بصيغة PDF.</p></div>' +
+          '<a class="feature feature-link" href="#/games"><div class="emoji">🎮</div><h3>ألعاب تعليمية</h3><p>أربع ألعاب: الفضاء، الدول، الرياضيات والتخمين. اضغط وابدأ اللعب!</p></a>' +
+          '<div class="feature"><div class="emoji">📈</div><h3>تتبع التقدم</h3><p>حدد الدروس التي أنهيتها وشاهد تقدمك في كل مادة.</p></div>' +
+          '<div class="feature"><div class="emoji">🧰</div><h3>أدوات الدراسة</h3><p>مؤقت للدراسة ودفتر ملاحظات صغير، يعملان في متصفحك.</p></div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function viewSubjects() {
+    return '' +
+      '<div class="page-head">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📚</div><div><h1>المواد الدراسية</h1><p class="sub">' + SUBJECTS.length + ' مواد و' + LESSONS.length + ' درساً للمستوى السادس.</p></div></div>' +
+      '</div>' +
+      '<div class="section"><div class="subjects-grid">' + SUBJECTS.map(subjectCard).join("") + '</div></div>';
+  }
+
+  function viewSubject(subjectId) {
+    var s = SUBJECT_BY_ID[subjectId];
+    if (!s) return viewNotFound();
+    var list = LESSONS.filter(function (l) { return l.subject === subjectId; });
+    var done = doneCount(subjectId);
+    var p = pct(done, list.length);
+    var q = currentSearch.trim().toLowerCase();
+    var shown = q ? list.filter(function (l) { return l.title.toLowerCase().indexOf(q) !== -1; }) : list;
+    var rows = shown.length ? shown.map(lessonRow).join("") :
+      '<div class="empty-state"><div class="big">🔍</div><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى.</p></div>';
+    return '' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="#/">الرئيسية</a><span class="sep">/</span><a href="#/subjects">المواد</a><span class="sep">/</span><span>' + esc(s.name) + '</span></nav>' +
+      '<div class="page-head" style="--accent:' + s.color + '">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">' + s.icon + '</div>' +
+          '<div><h1>' + esc(s.name) + '</h1><p class="sub">' + list.length + ' درساً • ' + esc(s.desc) + '</p></div></div>' +
+        '<div class="head-progress"><div class="label"><span>تقدمك في المادة</span><span>' + done + ' / ' + list.length + '</span></div>' +
+          '<div class="progress-track" style="--accent:' + s.color + '" aria-hidden="true"><div class="progress-fill" style="width:' + p + '%"></div></div></div>' +
+      '</div>' +
+      '<div class="search-row"><div class="search-box"><span class="icon" aria-hidden="true">🔍</span>' +
+        '<input type="search" id="subjectSearch" placeholder="ابحث في دروس ' + esc(s.name) + '…" value="' + esc(currentSearch) + '" aria-label="البحث في الدروس"></div></div>' +
+      '<div class="lessons-list" id="subjectLessons">' + rows + '</div>';
+  }
+
+  function viewLesson(lessonId) {
+    var l = LESSON_BY_ID[lessonId];
+    if (!l) return viewNotFound();
+    var s = subjectOf(l);
+    var list = LESSONS.filter(function (x) { return x.subject === l.subject; });
+    var idx = list.findIndex(function (x) { return x.id === l.id; });
+    var prev = idx > 0 ? list[idx - 1] : null;
+    var next = idx < list.length - 1 ? list[idx + 1] : null;
+    var done = isDone(l.id);
+    return '' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="#/">الرئيسية</a><span class="sep">/</span><a href="#/subjects">المواد</a><span class="sep">/</span><a href="#/subject/' + s.id + '">' + esc(s.name) + '</a><span class="sep">/</span><span>الدرس ' + l.num + '</span></nav>' +
+      '<article class="lesson-head" style="--accent:' + s.color + '">' +
+        '<div class="lesson-tags"><span class="chip">' + s.icon + ' ' + esc(s.name) + '</span><span class="chip">الدرس ' + l.num + '</span><span class="chip">' + l.pages + ' صفحة</span></div>' +
+        '<h1>' + esc(l.title) + '</h1>' +
+        '<div class="lesson-toolbar">' +
+          '<a class="btn btn-primary" href="' + l.pdf + '" download>📄 تحميل الدرس PDF</a>' +
+          '<button type="button" class="btn btn-outline" id="printBtn">🖨️ طباعة</button>' +
+          '<button type="button" class="btn ' + (done ? 'btn-green' : 'btn-ghost') + '" id="doneBtn" data-toggle="' + l.id + '">' + (done ? '✓ تم إنجاز الدرس' : 'تحديد الدرس كمنجز') + '</button>' +
+        '</div>' +
+      '</article>' +
+      '<div class="pdf-wrap"><iframe id="pdfFrame" src="' + l.pdf + '#view=FitH" title="' + esc(l.title) + ' — ملف الدرس PDF"></iframe>' +
+        '<p class="pdf-note">إذا لم يظهر الملف داخل الصفحة، استعمل زر «تحميل الدرس PDF» أو افتحه في نافذة جديدة.</p></div>' +
+      '<div class="lesson-nav">' +
+        (prev ? '<a class="btn btn-ghost" href="#/lesson/' + prev.id + '">→ الدرس السابق: ' + esc(prev.title) + '</a>' : '<span></span>') +
+        (next ? '<a class="btn btn-ghost" href="#/lesson/' + next.id + '">الدرس التالي: ' + esc(next.title) + ' ←</a>' : '<span></span>') +
+      '</div>';
+  }
+
+  function viewProgress() {
+    var total = LESSONS.length;
+    var done = totalDone();
+    var p = pct(done, total);
+    var items = SUBJECTS.map(function (s) {
+      var list = LESSONS.filter(function (l) { return l.subject === s.id; });
+      var d = doneCount(s.id);
+      var pp = pct(d, list.length);
+      return '' +
+        '<div class="progress-item" style="--accent:' + s.color + '">' +
+          '<div class="p-icon" aria-hidden="true">' + s.icon + '</div>' +
+          '<div class="p-info"><strong>' + esc(s.name) + '</strong>' +
+            '<div class="progress-track" style="margin:6px 0"><div class="progress-fill" style="width:' + pp + '%"></div></div>' +
+            '<small>' + d + ' من ' + list.length + ' درساً</small></div>' +
+          '<div class="p-right">' + pp + '%</div>' +
+        '</div>';
+    }).join("");
+    return '' +
+      '<div class="page-head">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📈</div><div><h1>تقدمي</h1><p class="sub">هذه النتائج محفوظة في هذا المتصفح فقط.</p></div></div>' +
+        '<button type="button" class="btn btn-danger" id="resetProgress">↺ إعادة ضبط التقدم</button>' +
+      '</div>' +
+      '<div class="stats-grid">' +
+        '<div class="stat-card"><div class="num">' + done + '</div><div class="lab">درساً منجزاً</div></div>' +
+        '<div class="stat-card"><div class="num">' + (total - done) + '</div><div class="lab">درساً متبقياً</div></div>' +
+        '<div class="stat-card"><div class="num">' + p + '%</div><div class="lab">من مجموع الدروس</div></div>' +
+      '</div>' +
+      '<div class="progress-list">' + items + '</div>';
+  }
+
+  function viewTools() {
+    return '' +
+      '<div class="page-head">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">🧰</div><div><h1>أدواتي</h1><p class="sub">أدوات صغيرة تساعدك على الدراسة.</p></div></div>' +
+      '</div>' +
+      '<div class="tools-grid">' +
+        '<section class="tool-card">' +
+          '<h2>⏱️ مؤقت الدراسة</h2><p>اختر مدة، ثم ابدأ الدراسة. سيرن تنبيه عند النهاية.</p>' +
+          '<div class="timer-display" id="timerDisplay">25:00</div>' +
+          '<div class="timer-presets">' +
+            '<button type="button" class="btn btn-outline btn-sm" data-min="15">15 دقيقة</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-min="25" >25 دقيقة</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-min="45">45 دقيقة</button>' +
+          '</div>' +
+          '<div class="timer-actions">' +
+            '<button type="button" class="btn btn-primary" id="timerStart">▶ ابدأ</button>' +
+            '<button type="button" class="btn btn-outline" id="timerReset">↺ إعادة</button>' +
+          '</div>' +
+        '</section>' +
+        '<section class="tool-card">' +
+          '<h2>📝 دفتر ملاحظاتي</h2><p>اكتب ملاحظاتك. يحفظها الموقع تلقائياً في هذا المتصفح.</p>' +
+          '<textarea class="notes-area" id="notesArea" placeholder="اكتب هنا ما تريد تذكره…" aria-label="دفتر الملاحظات"></textarea>' +
+          '<div class="notes-status" id="notesStatus"></div>' +
+        '</section>' +
+      '</div>';
+  }
+
+  function viewGames() {
+    if (window.TA3ALLAM_GAMES_UI) return window.TA3ALLAM_GAMES_UI.hubHtml();
+    return '<div class="empty-state"><div class="big">🎮</div><h3>الألعاب غير متاحة الآن</h3><p>حاول تحديث الصفحة.</p></div>';
+  }
+
+  function viewGame(gameId) {
+    if (window.TA3ALLAM_GAMES_UI && window.TA3ALLAM_GAMES_UI.has(gameId)) {
+      return window.TA3ALLAM_GAMES_UI.gameHtml(gameId);
+    }
+    return viewNotFound();
+  }
+
+  function viewAbout() {
+    return '' +
+      '<article class="about-card">' +
+        '<div class="about-hero"><img src="assets/logo.svg" alt="شعار تعلّم" width="84" height="84">' +
+          '<div><h1>عن موقع تعلّم</h1><p>موقع عربي لتلاميذ المستوى السادس ابتدائي</p></div></div>' +
+        '<p><strong>تعلّم</strong> مكان واحد يجمع كل ما يحتاجه تلميذ المستوى السادس: دروس المواد مرتبة حسب الأقسام، وملفات PDF جاهزة للقراءة والتحميل والطباعة، مع ألعاب تعليمية وتتبع للتقدم وأدوات صغيرة للدراسة.</p>' +
+        '<h2>ماذا يجد التلميذ في الموقع؟</h2>' +
+        '<ul class="about-list">' +
+          '<li>دروس المستوى السادس في ست مواد، مرتبة حسب الأقسام.</li>' +
+          '<li>ملف PDF لكل درس: للقراءة والتحميل والطباعة.</li>' +
+          '<li>تتبع التقدم: يحدد التلميذ الدروس التي أنهيتها ويعرف نسبته في كل مادة.</li>' +
+          '<li>أدوات دراسة صغيرة: مؤقت للدراسة ودفتر ملاحظات.</li>' +
+          '<li>ألعاب تعليمية: 100 سؤال عن الفضاء، وأسئلة عن الدول، وتحدي الرياضيات، وألعاب تخمين.</li>' +
+        '</ul>' +
+        '<div class="credit-box">' +
+          '<div class="label">من صنع هذا الموقع؟</div>' +
+          '<p class="name">الطالب ريان بلفاطمي</p>' +
+          '<p>هذا الموقع من صنع الطالب <strong>ريان بلفاطمي</strong> من التعليم الابتدائي.</p>' +
+          '<p class="thanks">💙 شكر كبير لكل من ساعده في إنجاز هذا العمل.</p>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function viewNotFound() {
+    return '<div class="empty-state"><div class="big">🧭</div><h3>الصفحة غير موجودة</h3>' +
+      '<p>قد يكون الرابط قديماً أو خاطئاً.</p>' +
+      '<p style="margin-top:12px"><a class="btn btn-primary btn-sm" href="#/">العودة إلى الرئيسية</a></p></div>';
+  }
+
+  /* ---------- home search results ---------- */
+  function updateHomeResults() {
+    var box = document.getElementById("homeResults");
+    if (!box) return;
+    var q = currentSearch.trim().toLowerCase();
+    if (!q) { box.innerHTML = ""; return; }
+    var hits = LESSONS.filter(function (l) {
+      var s = subjectOf(l);
+      return l.title.toLowerCase().indexOf(q) !== -1 || s.name.toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 12);
+    box.innerHTML = hits.length ? hits.map(lessonRow).join("") :
+      '<div class="empty-state"><div class="big">🔍</div><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى، أو اختر مادة من الأسفل.</p></div>';
+  }
+
+  /* ---------- router ---------- */
+  function parseHash() {
+    var h = (location.hash || "#/").replace(/^#/, "");
+    if (!h || h === "/") return { name: "home" };
+    var parts = h.split("/").filter(Boolean);
+    if (parts[0] === "subjects") return { name: "subjects" };
+    if (parts[0] === "subject" && parts[1]) return { name: "subject", id: decodeURIComponent(parts[1]) };
+    if (parts[0] === "lesson" && parts[1]) return { name: "lesson", id: decodeURIComponent(parts[1]) };
+    if (parts[0] === "progress") return { name: "progress" };
+    if (parts[0] === "tools") return { name: "tools" };
+    if (parts[0] === "games") {
+      if (!parts[1]) return { name: "games" };
+      return { name: "game", id: decodeURIComponent(parts[1]) };
+    }
+    if (parts[0] === "about") return { name: "about" };
+    return { name: "notfound" };
+  }
+
+  function setActiveNav(routeName) {
+    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", progress: "progress", tools: "tools", games: "games", game: "games", about: "about" };
+    var target = map[routeName] || "";
+    Array.prototype.forEach.call(document.querySelectorAll(".main-nav a"), function (a) {
+      var on = a.getAttribute("data-nav") === target;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+
+  function render() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    timerRunning = false;
+    if (window.TA3ALLAM_GAMES_UI) window.TA3ALLAM_GAMES_UI.cleanup();
+
+    var r = parseHash();
+    var html = "";
+    if (r.name === "home") html = viewHome();
+    else if (r.name === "subjects") html = viewSubjects();
+    else if (r.name === "subject") html = viewSubject(r.id);
+    else if (r.name === "lesson") html = viewLesson(r.id);
+    else if (r.name === "progress") html = viewProgress();
+    else if (r.name === "tools") html = viewTools();
+    else if (r.name === "games") html = viewGames();
+    else if (r.name === "game") html = viewGame(r.id);
+    else if (r.name === "about") html = viewAbout();
+    else html = viewNotFound();
+
+    app.innerHTML = html;
+    setActiveNav(r.name);
+    document.title = pageTitle(r) + " | تعلّم Ta3allam";
+    if (mainNav) mainNav.classList.remove("open");
+    if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+
+    if (r.name === "game" && window.TA3ALLAM_GAMES_UI) window.TA3ALLAM_GAMES_UI.init(r.id);
+
+    if (r.name === "home") {
+      updateHomeResults();
+      var hs = document.getElementById("homeSearch");
+      if (hs) hs.addEventListener("input", function () { currentSearch = hs.value; updateHomeResults(); });
+    }
+    if (r.name === "subject") {
+      var ss = document.getElementById("subjectSearch");
+      if (ss) ss.addEventListener("input", function () {
+        currentSearch = ss.value;
+        var list = document.getElementById("subjectLessons");
+        var s = SUBJECT_BY_ID[r.id];
+        var all = LESSONS.filter(function (l) { return l.subject === r.id; });
+        var q = currentSearch.trim().toLowerCase();
+        var shown = q ? all.filter(function (l) { return l.title.toLowerCase().indexOf(q) !== -1; }) : all;
+        list.innerHTML = shown.length ? shown.map(lessonRow).join("") :
+          '<div class="empty-state"><div class="big">🔍</div><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى.</p></div>';
+      });
+    }
+    if (r.name === "lesson") {
+      var pb = document.getElementById("printBtn");
+      if (pb) pb.addEventListener("click", function () {
+        var l = LESSON_BY_ID[r.id];
+        var frame = document.getElementById("pdfFrame");
+        try {
+          if (frame && frame.contentWindow && frame.contentWindow.print) { frame.contentWindow.focus(); frame.contentWindow.print(); return; }
+        } catch (e) {}
+        window.open(l.pdf, "_blank");
+      });
+    }
+    if (r.name === "progress") {
+      var rp = document.getElementById("resetProgress");
+      if (rp) rp.addEventListener("click", function () {
+        if (window.confirm("هل تريد إعادة ضبط تقدمك وإلغاء كل الدروس المنجزة؟")) {
+          progress = {}; saveProgress(); render();
+        }
+      });
+    }
+    if (r.name === "tools") initTools();
+  }
+
+  function pageTitle(r) {
+    if (r.name === "home") return "الرئيسية";
+    if (r.name === "subjects") return "المواد الدراسية";
+    if (r.name === "subject" && SUBJECT_BY_ID[r.id]) return SUBJECT_BY_ID[r.id].name;
+    if (r.name === "lesson" && LESSON_BY_ID[r.id]) return LESSON_BY_ID[r.id].title;
+    if (r.name === "progress") return "تقدمي";
+    if (r.name === "tools") return "أدواتي";
+    if (r.name === "games") return "الألعاب";
+    if (r.name === "game" && window.TA3ALLAM_GAMES_UI) return window.TA3ALLAM_GAMES_UI.title(r.id) || "الألعاب";
+    if (r.name === "about") return "عن الموقع";
+    return "الصفحة غير موجودة";
+  }
+
+  /* ---------- tools ---------- */
+  function fmtTime(sec) {
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function updateTimerDisplay() {
+    var el = document.getElementById("timerDisplay");
+    if (el) el.textContent = fmtTime(timerRemaining);
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    timerRunning = false;
+    var btn = document.getElementById("timerStart");
+    if (btn) btn.textContent = "▶ ابدأ";
+  }
+
+  function initTools() {
+    var disp = document.getElementById("timerDisplay");
+    if (!disp) return;
+    timerRemaining = timerTotal;
+    updateTimerDisplay();
+    markPreset();
+    var startBtn = document.getElementById("timerStart");
+    var resetBtn = document.getElementById("timerReset");
+    Array.prototype.forEach.call(document.querySelectorAll(".timer-presets button"), function (b) {
+      b.addEventListener("click", function () {
+        stopTimer();
+        timerTotal = parseInt(b.getAttribute("data-min"), 10) * 60;
+        timerRemaining = timerTotal;
+        markPreset();
+        updateTimerDisplay();
+      });
+    });
+    startBtn.addEventListener("click", function () {
+      if (timerRunning) { stopTimer(); return; }
+      timerRunning = true;
+      startBtn.textContent = "⏸ إيقاف مؤقت";
+      timerId = setInterval(function () {
+        if (timerRemaining > 0) {
+          timerRemaining -= 1;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+          var el = document.getElementById("timerDisplay");
+          if (el) el.textContent = "انتهى الوقت! 🎉";
+          try {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              var ctx = new AudioCtx();
+              var o = ctx.createOscillator(); var g = ctx.createGain();
+              o.connect(g); g.connect(ctx.destination);
+              o.frequency.value = 660; g.gain.value = 0.12;
+              o.start(); setTimeout(function () { o.stop(); ctx.close(); }, 500);
+            }
+          } catch (e) {}
+        }
+      }, 1000);
+    });
+    resetBtn.addEventListener("click", function () {
+      stopTimer();
+      timerRemaining = timerTotal;
+      updateTimerDisplay();
+    });
+
+    var notes = document.getElementById("notesArea");
+    var status = document.getElementById("notesStatus");
+    try { notes.value = localStorage.getItem(NOTES_KEY) || ""; } catch (e) {}
+    var saveT = null;
+    notes.addEventListener("input", function () {
+      if (status) status.textContent = "جارٍ الحفظ…";
+      clearTimeout(saveT);
+      saveT = setTimeout(function () {
+        try { localStorage.setItem(NOTES_KEY, notes.value); status.textContent = "تم الحفظ ✓"; } catch (e) { status.textContent = "تعذر الحفظ في هذا المتصفح"; }
+      }, 350);
+    });
+  }
+
+  function markPreset() {
+    Array.prototype.forEach.call(document.querySelectorAll(".timer-presets button"), function (b) {
+      b.classList.toggle("active", parseInt(b.getAttribute("data-min"), 10) * 60 === timerTotal);
+    });
+  }
+
+  /* ---------- global events ---------- */
+  app.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-toggle]") : null;
+    if (!btn) return;
+    ev.preventDefault();
+    var id = btn.getAttribute("data-toggle");
+    if (progress[id]) delete progress[id]; else progress[id] = true;
+    saveProgress();
+    var r = parseHash();
+    // keep scroll position and search text
+    var y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  });
+
+  if (navToggle && mainNav) {
+    navToggle.addEventListener("click", function () {
+      var open = mainNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  window.addEventListener("hashchange", function () {
+    currentSearch = "";
+    render();
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+  });
+
+  // initial render
+  if (!location.hash) location.hash = "#/";
+  render();
+})();
