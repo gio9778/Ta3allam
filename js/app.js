@@ -176,7 +176,13 @@
             '<div class="hero-stat">تقدمك <span>' + pct(done, total) + '%</span></div>' +
           '</div>' +
         '</div>' +
-        '<div class="hero-art"><img src="assets/logo.svg" alt="شعار تعلّم" width="200" height="200"></div>' +
+        '<div class="hero-art">' +
+          '<img src="assets/logo.svg" alt="شعار تعلّم" width="200" height="200">' +
+          '<span class="float-badge fb1" aria-hidden="true">📚</span>' +
+          '<span class="float-badge fb2" aria-hidden="true">✏️</span>' +
+          '<span class="float-badge fb3" aria-hidden="true">⭐</span>' +
+          '<span class="float-badge fb4" aria-hidden="true">🎮</span>' +
+        '</div>' +
       '</section>' +
 
       '<section class="section">' +
@@ -624,6 +630,17 @@
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   });
+
+  // back-to-top button
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("show", (window.scrollY || 0) > 420);
+    }, { passive: true });
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   // initial theme + render
   initTheme();
