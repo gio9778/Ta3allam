@@ -3,8 +3,9 @@
   "use strict";
 
   var DATA = window.TA3ALLAM_DATA || { subjects: [], lessons: [] };
-  var SUBJECTS = DATA.subjects;
-  var LESSONS = DATA.lessons;
+  var OTHER = window.TA3ALLAM_OTHER || { grades: [], subjects: [], subjects_by_grade: {}, lessons: [] };
+  var GRADE_KEY = "ta3allam:grade:v1";
+  var GRADE_NAMES = { 1: "المستوى الأول", 2: "المستوى الثاني", 3: "المستوى الثالث", 4: "المستوى الرابع", 5: "المستوى الخامس", 6: "المستوى السادس" };
   var SUBJECT_BY_ID = {};
   var LESSON_BY_ID = {};
   var PROGRESS_KEY = "ta3allam:progress:v1";
@@ -12,8 +13,45 @@
   var FAV_KEY = "ta3allam:favorites:v1";
   var THEME_KEY = "ta3allam:theme:v1";
 
-  SUBJECTS.forEach(function (s) { SUBJECT_BY_ID[s.id] = s; });
+  DATA.subjects.forEach(function (s) { SUBJECT_BY_ID[s.id] = s; });
+  OTHER.subjects.forEach(function (s) { if (!SUBJECT_BY_ID[s.id]) SUBJECT_BY_ID[s.id] = s; });
+
+  var LESSONS = [];
+  DATA.lessons.forEach(function (l) {
+    var c = {};
+    for (var k in l) if (Object.prototype.hasOwnProperty.call(l, k)) c[k] = l[k];
+    c.grade = 6;
+    LESSONS.push(c);
+  });
+  OTHER.lessons.forEach(function (l) { LESSONS.push(l); });
   LESSONS.forEach(function (l) { LESSON_BY_ID[l.id] = l; });
+
+  var SUBJECTS_BY_GRADE = { 6: DATA.subjects.map(function (s) { return s.id; }) };
+  Object.keys(OTHER.subjects_by_grade || {}).forEach(function (g) { SUBJECTS_BY_GRADE[g] = OTHER.subjects_by_grade[g]; });
+
+  function loadGrade() {
+    try {
+      var g = parseInt(localStorage.getItem(GRADE_KEY), 10);
+      if (g >= 1 && g <= 6) return g;
+    } catch (e) {}
+    return 6;
+  }
+  var grade = loadGrade();
+  function saveGrade() { try { localStorage.setItem(GRADE_KEY, String(grade)); } catch (e) {} }
+  function gradeName(g) { return GRADE_NAMES[g || grade]; }
+  function gradeLessons() { return LESSONS.filter(function (l) { return l.grade === grade; }); }
+  function gradeSubjects() {
+    var ids = SUBJECTS_BY_GRADE[grade] || [];
+    return ids.map(function (id) { return SUBJECT_BY_ID[id]; }).filter(Boolean);
+  }
+  function lessonCount(gradeNo, subjectId) {
+    return LESSONS.filter(function (l) { return l.grade === gradeNo && (!subjectId || l.subject === subjectId); }).length;
+  }
+  function subjectDesc(s) {
+    var d = s.desc || "";
+    if (grade === 6) return d;
+    return d.replace("للمستوى السادس", gradeName());
+  }
 
   function subjectOf(l) { return SUBJECT_BY_ID[l.subject]; }
 
@@ -87,14 +125,46 @@
     });
   }
   function doneCount(subjectId) {
-    return LESSONS.filter(function (l) { return l.subject === subjectId && progress[l.id]; }).length;
+    return LESSONS.filter(function (l) { return l.grade === grade && l.subject === subjectId && progress[l.id]; }).length;
   }
   function totalDone() {
-    return LESSONS.filter(function (l) { return progress[l.id]; }).length;
+    return LESSONS.filter(function (l) { return l.grade === grade && progress[l.id]; }).length;
   }
   function pct(done, total) {
     if (!total) return 0;
     return Math.round((done / total) * 100);
+  }
+
+  /* ---------- grade chooser ---------- */
+  function setGrade(g) {
+    if (!(g >= 1 && g <= 6) || g === grade) return;
+    grade = g;
+    saveGrade();
+    var r = parseHash();
+    if (r.name === "lesson" && LESSON_BY_ID[r.id] && LESSON_BY_ID[r.id].grade !== grade) {
+      location.hash = "#/";
+      return;
+    }
+    if (r.name === "subject" && (SUBJECTS_BY_GRADE[grade] || []).indexOf(r.id) === -1) {
+      location.hash = "#/subjects";
+      return;
+    }
+    render();
+  }
+
+  function initGradeSelect() {
+    var sel = document.getElementById("gradeSelect");
+    if (!sel) return;
+    var html = "";
+    for (var g = 1; g <= 6; g++) html += '<option value="' + g + '">' + GRADE_NAMES[g] + '</option>';
+    sel.innerHTML = html;
+    sel.value = String(grade);
+    sel.addEventListener("change", function () { setGrade(parseInt(sel.value, 10)); });
+  }
+
+  function syncGradeSelect() {
+    var sel = document.getElementById("gradeSelect");
+    if (sel) sel.value = String(grade);
   }
 
   function esc(str) {
@@ -115,14 +185,14 @@
 
   /* ---------- small UI helpers ---------- */
   function subjectCard(s) {
-    var list = LESSONS.filter(function (l) { return l.subject === s.id; });
+    var list = LESSONS.filter(function (l) { return l.grade === grade && l.subject === s.id; });
     var done = doneCount(s.id);
     var p = pct(done, list.length);
     return '' +
       '<a class="subject-card" href="#/subject/' + s.id + '" style="--accent:' + s.color + '">' +
         '<div class="subject-icon" aria-hidden="true">' + s.icon + '</div>' +
         '<h3>' + esc(s.name) + '</h3>' +
-        '<p style="margin:0;color:var(--muted);font-size:.92rem">' + esc(s.desc) + '</p>' +
+        '<p style="margin:0;color:var(--muted);font-size:.92rem">' + esc(subjectDesc(s)) + '</p>' +
         '<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:' + p + '%"></div></div>' +
         '<div class="subject-meta"><span>' + list.length + ' درساً</span><span>' + done + ' / ' + list.length + ' منجز</span></div>' +
         '<span class="arrow">افتح المادة ←</span>' +
@@ -138,7 +208,7 @@
         '<span class="lesson-num" aria-hidden="true">' + l.num + '</span>' +
         '<a class="lesson-info" href="#/lesson/' + l.id + '">' +
           '<h3>' + esc(l.title) + '</h3>' +
-          '<div class="meta"><span>' + esc(s.name) + '</span><span>' + l.pages + ' صفحة</span>' +
+          '<div class="meta"><span>' + esc(s.name) + '</span><span>' + gradeName(l.grade) + '</span><span>' + l.pages + ' صفحة</span>' +
           (done ? '<span style="color:var(--green);font-weight:700">✓ منجز</span>' : '') +
           '</div>' +
         '</a>' +
@@ -153,26 +223,40 @@
       '</div>';
   }
 
+  function gradeChooser() {
+    var btns = [1, 2, 3, 4, 5, 6].map(function (g) {
+      var on = g === grade;
+      return '<button type="button" class="grade-btn' + (on ? ' active' : '') + '" data-grade="' + g + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="grade-num" aria-hidden="true">' + g + '</span>' +
+        '<strong>' + GRADE_NAMES[g] + '</strong>' +
+        '<small>' + lessonCount(g) + ' درساً</small>' +
+      '</button>';
+    }).join("");
+    return '<div class="grade-grid" role="group" aria-label="اختر مستواك الدراسي">' + btns + '</div>';
+  }
+
   /* ---------- views ---------- */
   function viewHome() {
-    var total = LESSONS.length;
+    var gLessons = gradeLessons();
+    var gSubjects = gradeSubjects();
+    var total = gLessons.length;
     var done = totalDone();
-    var cards = SUBJECTS.map(subjectCard).join("");
+    var cards = gSubjects.map(subjectCard).join("");
     return '' +
       '<section class="hero">' +
         '<div class="hero-content">' +
-          '<span class="hero-badge">🎓 المستوى السادس ابتدائي</span>' +
+          '<span class="hero-badge">🎓 ' + gradeName() + ' ابتدائي</span>' +
           '<h1>مرحباً بك في موقع تعلّم!</h1>' +
-          '<p>كل دروس المستوى السادس في مكان واحد، مع ألعاب ممتعة: الفضاء، الدول، الرياضيات والتخمين. تعلّم، العب، وتابع تقدمك.</p>' +
+          '<p>كل دروس ' + gradeName() + ' في مكان واحد، مع ألعاب ممتعة: الفضاء، الدول، الحيوانات، الرياضيات والمزيد. تعلّم، العب، وتابع تقدمك.</p>' +
           '<div class="hero-actions">' +
             '<a class="btn btn-white" href="#/subjects">📚 ابدأ التعلم</a>' +
             '<a class="btn btn-hero-game" href="#/games">🎮 العب الآن</a>' +
             '<a class="btn btn-hero-ghost" href="#/about">👋 عن الموقع</a>' +
           '</div>' +
           '<div class="hero-stats">' +
-            '<div class="hero-stat">المواد <span>' + SUBJECTS.length + '</span></div>' +
+            '<div class="hero-stat">المواد <span>' + gSubjects.length + '</span></div>' +
             '<div class="hero-stat">الدروس <span>' + total + '</span></div>' +
-            '<div class="hero-stat">الألعاب <span>4</span></div>' +
+            '<div class="hero-stat">الألعاب <span>8</span></div>' +
             '<div class="hero-stat">تقدمك <span>' + pct(done, total) + '%</span></div>' +
           '</div>' +
         '</div>' +
@@ -185,6 +269,11 @@
         '</div>' +
       '</section>' +
 
+      '<section class="section" id="grade">' +
+        '<div class="section-head"><div><h2>اختر مستواك الدراسي</h2><p>اختر مستواك لتظهر لك دروسه. يمكنك تغييره في أي وقت.</p></div></div>' +
+        gradeChooser() +
+      '</section>' +
+
       '<section class="section">' +
         '<div class="section-head"><div><h2>ابحث عن درس</h2><p>اكتب اسم الدرس أو اسم المادة.</p></div></div>' +
         '<div class="search-box"><span class="icon" aria-hidden="true">🔍</span>' +
@@ -193,15 +282,15 @@
       '</section>' +
 
       '<section class="section" id="subjects">' +
-        '<div class="section-head"><div><h2>المواد الدراسية</h2><p>اختر مادة لترى كل دروسها.</p></div></div>' +
+        '<div class="section-head"><div><h2>المواد الدراسية</h2><p>اختر مادة لترى كل دروس ' + gradeName() + '.</p></div></div>' +
         '<div class="subjects-grid">' + cards + '</div>' +
       '</section>' +
 
       '<section class="section">' +
         '<div class="section-head"><div><h2>ماذا يجد التلميذ هنا؟</h2></div></div>' +
         '<div class="features-grid">' +
-          '<div class="feature"><div class="emoji">📚</div><h3>دروس مرتبة</h3><p>كل دروس المستوى السادس في ست مواد، جاهزة للقراءة والتحميل بصيغة PDF.</p></div>' +
-          '<a class="feature feature-link" href="#/games"><div class="emoji">🎮</div><h3>ألعاب تعليمية</h3><p>أربع ألعاب: الفضاء، الدول، الرياضيات والتخمين. اضغط وابدأ اللعب!</p></a>' +
+          '<div class="feature"><div class="emoji">📚</div><h3>دروس مرتبة</h3><p>كل دروس المرحلة الابتدائية من المستوى الأول إلى السادس، جاهزة للقراءة والتحميل بصيغة PDF.</p></div>' +
+          '<a class="feature feature-link" href="#/games"><div class="emoji">🎮</div><h3>ألعاب تعليمية</h3><p>ثماني ألعاب: الفضاء، الدول، الحيوانات، لغتي، المغرب، الرياضيات، التخمين وترتيب الحروف. اضغط وابدأ اللعب!</p></a>' +
           '<div class="feature"><div class="emoji">📈</div><h3>تتبع التقدم</h3><p>حدد الدروس التي أنهيتها وشاهد تقدمك في كل مادة.</p></div>' +
           '<div class="feature"><div class="emoji">🧰</div><h3>أدوات الدراسة</h3><p>مؤقت للدراسة ودفتر ملاحظات صغير، يعملان في متصفحك.</p></div>' +
         '</div>' +
@@ -209,17 +298,18 @@
   }
 
   function viewSubjects() {
+    var gSubjects = gradeSubjects();
     return '' +
       '<div class="page-head">' +
-        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📚</div><div><h1>المواد الدراسية</h1><p class="sub">' + SUBJECTS.length + ' مواد و' + LESSONS.length + ' درساً للمستوى السادس.</p></div></div>' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📚</div><div><h1>المواد الدراسية</h1><p class="sub">' + gSubjects.length + ' مواد و' + gradeLessons().length + ' درساً في ' + gradeName() + '.</p></div></div>' +
       '</div>' +
-      '<div class="section"><div class="subjects-grid">' + SUBJECTS.map(subjectCard).join("") + '</div></div>';
+      '<div class="section"><div class="subjects-grid">' + gSubjects.map(subjectCard).join("") + '</div></div>';
   }
 
   function viewSubject(subjectId) {
     var s = SUBJECT_BY_ID[subjectId];
-    if (!s) return viewNotFound();
-    var list = LESSONS.filter(function (l) { return l.subject === subjectId; });
+    if (!s || (SUBJECTS_BY_GRADE[grade] || []).indexOf(subjectId) === -1) return viewNotFound();
+    var list = LESSONS.filter(function (l) { return l.grade === grade && l.subject === subjectId; });
     var done = doneCount(subjectId);
     var p = pct(done, list.length);
     var q = currentSearch.trim().toLowerCase();
@@ -230,7 +320,7 @@
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="#/">الرئيسية</a><span class="sep">/</span><a href="#/subjects">المواد</a><span class="sep">/</span><span>' + esc(s.name) + '</span></nav>' +
       '<div class="page-head" style="--accent:' + s.color + '">' +
         '<div class="title-wrap"><div class="big-icon" aria-hidden="true">' + s.icon + '</div>' +
-          '<div><h1>' + esc(s.name) + '</h1><p class="sub">' + list.length + ' درساً • ' + esc(s.desc) + '</p></div></div>' +
+          '<div><h1>' + esc(s.name) + '</h1><p class="sub">' + list.length + ' درساً • ' + gradeName() + ' • ' + esc(subjectDesc(s)) + '</p></div></div>' +
         '<div class="head-progress"><div class="label"><span>تقدمك في المادة</span><span>' + done + ' / ' + list.length + '</span></div>' +
           '<div class="progress-track" style="--accent:' + s.color + '" aria-hidden="true"><div class="progress-fill" style="width:' + p + '%"></div></div></div>' +
       '</div>' +
@@ -259,7 +349,7 @@
     var l = LESSON_BY_ID[lessonId];
     if (!l) return viewNotFound();
     var s = subjectOf(l);
-    var list = LESSONS.filter(function (x) { return x.subject === l.subject; });
+    var list = LESSONS.filter(function (x) { return x.subject === l.subject && x.grade === l.grade; });
     var idx = list.findIndex(function (x) { return x.id === l.id; });
     var prev = idx > 0 ? list[idx - 1] : null;
     var next = idx < list.length - 1 ? list[idx + 1] : null;
@@ -268,7 +358,7 @@
     return '' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="#/">الرئيسية</a><span class="sep">/</span><a href="#/subjects">المواد</a><span class="sep">/</span><a href="#/subject/' + s.id + '">' + esc(s.name) + '</a><span class="sep">/</span><span>الدرس ' + l.num + '</span></nav>' +
       '<article class="lesson-head" style="--accent:' + s.color + '">' +
-        '<div class="lesson-tags"><span class="chip">' + s.icon + ' ' + esc(s.name) + '</span><span class="chip">الدرس ' + l.num + '</span><span class="chip">' + l.pages + ' صفحة</span></div>' +
+        '<div class="lesson-tags"><span class="chip">' + s.icon + ' ' + esc(s.name) + '</span><span class="chip">' + gradeName(l.grade) + '</span><span class="chip">الدرس ' + l.num + '</span><span class="chip">' + l.pages + ' صفحة</span></div>' +
         '<h1>' + esc(l.title) + '</h1>' +
         '<div class="lesson-toolbar">' +
           '<a class="btn btn-primary" href="' + l.pdf + '" download>📄 تحميل الدرس PDF</a>' +
@@ -286,11 +376,13 @@
   }
 
   function viewProgress() {
-    var total = LESSONS.length;
+    var gLessons = gradeLessons();
+    var gSubjects = gradeSubjects();
+    var total = gLessons.length;
     var done = totalDone();
     var p = pct(done, total);
-    var items = SUBJECTS.map(function (s) {
-      var list = LESSONS.filter(function (l) { return l.subject === s.id; });
+    var items = gSubjects.map(function (s) {
+      var list = gLessons.filter(function (l) { return l.subject === s.id; });
       var d = doneCount(s.id);
       var pp = pct(d, list.length);
       return '' +
@@ -304,7 +396,7 @@
     }).join("");
     return '' +
       '<div class="page-head">' +
-        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📈</div><div><h1>تقدمي</h1><p class="sub">هذه النتائج محفوظة في هذا المتصفح فقط.</p></div></div>' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📈</div><div><h1>تقدمي</h1><p class="sub">' + gradeName() + ' • هذه النتائج محفوظة في هذا المتصفح فقط.</p></div></div>' +
         '<button type="button" class="btn btn-danger" id="resetProgress">↺ إعادة ضبط التقدم</button>' +
       '</div>' +
       '<div class="stats-grid">' +
@@ -358,15 +450,15 @@
     return '' +
       '<article class="about-card">' +
         '<div class="about-hero"><img src="assets/logo.svg" alt="شعار تعلّم" width="84" height="84">' +
-          '<div><h1>عن موقع تعلّم</h1><p>موقع عربي لتلاميذ المستوى السادس ابتدائي</p></div></div>' +
-        '<p><strong>تعلّم</strong> مكان واحد يجمع كل ما يحتاجه تلميذ المستوى السادس: دروس المواد مرتبة حسب الأقسام، وملفات PDF جاهزة للقراءة والتحميل والطباعة، مع ألعاب تعليمية وتتبع للتقدم وأدوات صغيرة للدراسة.</p>' +
+          '<div><h1>عن موقع تعلّم</h1><p>موقع عربي لتلاميذ المرحلة الابتدائية</p></div></div>' +
+        '<p><strong>تعلّم</strong> مكان واحد يجمع كل ما يحتاجه تلميذ المرحلة الابتدائية من المستوى الأول إلى السادس: دروس المواد مرتبة حسب الأقسام، وملفات PDF جاهزة للقراءة والتحميل والطباعة، مع ألعاب تعليمية وتتبع للتقدم وأدوات صغيرة للدراسة.</p>' +
         '<h2>ماذا يجد التلميذ في الموقع؟</h2>' +
         '<ul class="about-list">' +
-          '<li>دروس المستوى السادس في ست مواد، مرتبة حسب الأقسام.</li>' +
+          '<li>دروس المرحلة الابتدائية من المستوى الأول إلى السادس، في مواد مرتبة حسب الأقسام.</li>' +
           '<li>ملف PDF لكل درس: للقراءة والتحميل والطباعة.</li>' +
           '<li>تتبع التقدم: يحدد التلميذ الدروس التي أنهيتها ويعرف نسبته في كل مادة.</li>' +
           '<li>أدوات دراسة صغيرة: مؤقت للدراسة ودفتر ملاحظات.</li>' +
-          '<li>ألعاب تعليمية: 100 سؤال عن الفضاء، وأسئلة عن الدول، وتحدي الرياضيات، وألعاب تخمين.</li>' +
+          '<li>ثماني ألعاب تعليمية: الفضاء، الدول، الحيوانات، لغتي، المغرب، الرياضيات، التخمين وترتيب الحروف.</li>' +
         '</ul>' +
         '<div class="credit-box">' +
           '<div class="label">من صنع هذا الموقع؟</div>' +
@@ -389,7 +481,7 @@
     if (!box) return;
     var q = currentSearch.trim().toLowerCase();
     if (!q) { box.innerHTML = ""; return; }
-    var hits = LESSONS.filter(function (l) {
+    var hits = gradeLessons().filter(function (l) {
       var s = subjectOf(l);
       return l.title.toLowerCase().indexOf(q) !== -1 || s.name.toLowerCase().indexOf(q) !== -1;
     }).slice(0, 12);
@@ -446,6 +538,7 @@
     else html = viewNotFound();
 
     app.innerHTML = html;
+    syncGradeSelect();
     setActiveNav(r.name);
     document.title = pageTitle(r) + " | تعلّم Ta3allam";
     if (mainNav) mainNav.classList.remove("open");
@@ -464,7 +557,7 @@
         currentSearch = ss.value;
         var list = document.getElementById("subjectLessons");
         var s = SUBJECT_BY_ID[r.id];
-        var all = LESSONS.filter(function (l) { return l.subject === r.id; });
+        var all = LESSONS.filter(function (l) { return l.grade === grade && l.subject === r.id; });
         var q = currentSearch.trim().toLowerCase();
         var shown = q ? all.filter(function (l) { return l.title.toLowerCase().indexOf(q) !== -1; }) : all;
         list.innerHTML = shown.length ? shown.map(lessonRow).join("") :
@@ -594,6 +687,12 @@
 
   /* ---------- global events ---------- */
   app.addEventListener("click", function (ev) {
+    var gradeBtn = ev.target.closest ? ev.target.closest("[data-grade]") : null;
+    if (gradeBtn) {
+      ev.preventDefault();
+      setGrade(parseInt(gradeBtn.getAttribute("data-grade"), 10));
+      return;
+    }
     var favBtn = ev.target.closest ? ev.target.closest("[data-fav]") : null;
     if (favBtn) {
       ev.preventDefault();
@@ -642,8 +741,9 @@
     });
   }
 
-  // initial theme + render
+  // initial theme + grade select + render
   initTheme();
+  initGradeSelect();
   if (!location.hash) location.hash = "#/";
   render();
 })();

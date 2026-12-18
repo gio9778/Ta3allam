@@ -49,6 +49,50 @@
       startTitle: "من أنا؟",
       startDesc: "اقرأ الألغاز واعرف الإجابة الصحيحة من بين الاختيارات. كل جولة تختار ألغازاً عشوائية.",
       facts: ["🕵️ 20 لغزاً في البنك", "💡 4 اختيارات لكل لغز", "🔀 ترتيب عشوائي"]
+    },
+    animals: {
+      title: "عالم الحيوان",
+      icon: "🦁",
+      color: "#15803d",
+      color2: "#16a34a",
+      tagline: "40 سؤالاً عن الحيوانات والطيور وكائنات البحر.",
+      tags: ["40 سؤالاً", "حيوانات وطيور", "عشوائي"],
+      startTitle: "مرحباً إلى عالم الحيوان!",
+      startDesc: "اختبر معلوماتك عن الحيوانات والطيور وكائنات البحر. اختر عدد الأسئلة وابدأ اللعب.",
+      facts: ["🦁 40 سؤالاً في البنك", "🐠 حيوانات وطيور وبحر", "🔀 ترتيب عشوائي"]
+    },
+    arabic: {
+      title: "لغتي الجميلة",
+      icon: "📝",
+      color: "#4d7c0f",
+      color2: "#65a30d",
+      tagline: "40 سؤالاً في اللغة العربية: مرادف، ضد، جمع ومفرد.",
+      tags: ["40 سؤالاً", "مرادف وضد", "عشوائي"],
+      startTitle: "لغتي الجميلة!",
+      startDesc: "أسئلة ممتعة في اللغة العربية: المرادف والضد والجمع والمفرد والهمزة. اختر عدد الأسئلة وابدأ.",
+      facts: ["📝 40 سؤالاً في البنك", "🔤 مرادف وضد وجمع", "🔀 ترتيب عشوائي"]
+    },
+    morocco: {
+      title: "المغرب بلدي",
+      icon: "🇲🇦",
+      color: "#b91c1c",
+      color2: "#dc2626",
+      tagline: "30 سؤالاً عن المغرب: المدن والجغرافيا والتاريخ.",
+      tags: ["30 سؤالاً", "مدن وجغرافيا", "عشوائي"],
+      startTitle: "المغرب بلدي!",
+      startDesc: "أظهر معرفتك بالمغرب: المدن والجبال والبحار والتاريخ والثقافة. اختر عدد الأسئلة وابدأ.",
+      facts: ["🇲🇦 30 سؤالاً في البنك", "🏔️ مدن وجغرافيا وتاريخ", "🔀 ترتيب عشوائي"]
+    },
+    scramble: {
+      title: "رتّب الحروف",
+      icon: "🔤",
+      color: "#6d28d9",
+      color2: "#8b5cf6",
+      tagline: "رتّب الحروف لتكوّن الكلمة الصحيحة من التلميح.",
+      tags: ["40 كلمة", "تهجئة", "ذكاء"],
+      startTitle: "رتّب الحروف!",
+      startDesc: "اقرأ التلميح ثم اضغط على الحروف بالترتيب لتكوّن الكلمة الصحيحة. أمامك 10 كلمات في كل جولة.",
+      facts: ["🔤 40 كلمة في البنك", "💡 تلميح لكل كلمة", "🔀 ترتيب عشوائي"]
     }
   };
 
@@ -56,6 +100,7 @@
   var activeGame = null;
   var quiz = null;
   var guessState = null;
+  var scramble = null;
 
   /* ---------- helpers ---------- */
   function esc(str) {
@@ -132,8 +177,8 @@
     return '' +
       '<div class="page-head games-head">' +
         '<div class="title-wrap"><div class="big-icon" aria-hidden="true">🎮</div>' +
-          '<div><h1>الألعاب</h1><p class="sub">أربع ألعاب ممتعة: الفضاء، الدول، الرياضيات والتخمين.</p></div></div>' +
-        '<div class="games-head-badge">🚀 100 سؤال فضاء • 🌍 60 سؤال دول</div>' +
+          '<div><h1>الألعاب</h1><p class="sub">ثماني ألعاب ممتعة: الفضاء، الدول، الحيوانات، لغتي، المغرب، الرياضيات، التخمين وترتيب الحروف.</p></div></div>' +
+        '<div class="games-head-badge">🚀 100 سؤال فضاء • 🌍 60 سؤال دول • 🔤 40 كلمة</div>' +
       '</div>' +
       '<div class="games-grid">' + cards + '</div>' +
       '<p class="games-note">💡 كل جولة تختار الأسئلة بترتيب عشوائي، لذلك يمكنك اللعب مرات كثيرة دون تكرار.</p>';
@@ -181,6 +226,9 @@
     var m = gameId === "riddles" ? META.guess : META[gameId];
     var counts = gameId === "space" ? [10, 25, 100] :
       gameId === "countries" ? [10, 20, 60] :
+      gameId === "animals" ? [10, 20, 40] :
+      gameId === "arabic" ? [10, 20, 40] :
+      gameId === "morocco" ? [10, 15, 30] :
       gameId === "riddles" ? [10, 20] : [10, 20];
     var best = gameId === "riddles" ? bestFor("riddles") : bestFor(gameId);
     var selected = counts[0];
@@ -460,6 +508,200 @@
     input.focus();
   }
 
+  /* ---------- word scramble game ---------- */
+  function toLetters(s) {
+    return Array.from ? Array.from(s) : s.split("");
+  }
+
+  function shuffledLetters(word) {
+    var letters = toLetters(word);
+    var orig = letters.join("");
+    if (letters.length < 2) return letters;
+    for (var t = 0; t < 25; t++) {
+      for (var i = letters.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = letters[i]; letters[i] = letters[j]; letters[j] = tmp;
+      }
+      if (letters.join("") !== orig) break;
+    }
+    return letters;
+  }
+
+  function openScrambleStart() {
+    if (!stage) return;
+    var m = META.scramble;
+    var best = bestFor("scramble");
+    stage.innerHTML = '' +
+      '<div class="game-start">' +
+        '<div class="start-illustration" aria-hidden="true">' + m.icon + '</div>' +
+        '<h2>' + esc(m.startTitle) + '</h2>' +
+        '<p class="start-desc">' + esc(m.startDesc) + '</p>' +
+        '<div class="start-facts">' + m.facts.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join("") + '</div>' +
+        '<div class="start-actions"><button type="button" class="btn btn-primary btn-lg" id="startScrambleBtn">▶ ابدأ اللعب</button></div>' +
+        (best > 0 ? '<p class="best-line">🏆 أفضل نتيجة لك: ' + best + '%</p>' : '') +
+      '</div>';
+    var b = document.getElementById("startScrambleBtn");
+    if (b) b.addEventListener("click", function () { startScramble(); });
+  }
+
+  function startScramble() {
+    if (!stage) return;
+    var bank = (DATA.scramble || []).slice();
+    shuffle(bank);
+    var list = bank.slice(0, Math.min(10, bank.length));
+    if (!list.length) return;
+    scramble = { list: list, index: 0, score: 0, letters: [], placed: [], locked: false };
+    loadScrambleWord();
+  }
+
+  function loadScrambleWord() {
+    var w = scramble.list[scramble.index];
+    scramble.letters = shuffledLetters(w.word);
+    scramble.placed = [];
+    scramble.locked = false;
+    renderScramble();
+  }
+
+  function renderScramble() {
+    if (!stage || !scramble) return;
+    var w = scramble.list[scramble.index];
+    var chars = toLetters(w.word);
+    var placed = scramble.placed;
+    var slots = "";
+    for (var i = 0; i < chars.length; i++) {
+      var li = placed[i];
+      var filled = li !== undefined;
+      slots += '<button type="button" class="scramble-slot' + (filled ? ' filled' : '') + '" data-slot="' + i + '"' + (filled ? '' : ' disabled') + ' aria-label="' + (filled ? 'حرف ' + esc(scramble.letters[li]) : 'مكان فارغ') + '">' + (filled ? esc(scramble.letters[li]) : '') + '</button>';
+    }
+    var letters = "";
+    for (var k = 0; k < scramble.letters.length; k++) {
+      var used = placed.indexOf(k) !== -1;
+      letters += '<button type="button" class="letter-btn' + (used ? ' used' : '') + '" data-letter="' + k + '"' + (used ? ' disabled' : '') + '>' + esc(scramble.letters[k]) + '</button>';
+    }
+    var pct = Math.round((scramble.index / scramble.list.length) * 100);
+    stage.innerHTML = '' +
+      '<div class="quiz scramble">' +
+        '<div class="quiz-top">' +
+          '<div class="quiz-count">الكلمة <strong>' + (scramble.index + 1) + '</strong> من ' + scramble.list.length + '</div>' +
+          '<div class="quiz-score">النقاط: <strong>' + scramble.score + '</strong></div>' +
+        '</div>' +
+        '<div class="progress-track quiz-progress" aria-hidden="true"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="quiz-card scramble-card">' +
+          '<p class="scramble-hint">💡 تلميح: ' + esc(w.hint) + '</p>' +
+          '<div class="scramble-slots" id="scrambleSlots">' + slots + '</div>' +
+          '<div class="scramble-letters" id="scrambleLetters">' + letters + '</div>' +
+          '<div id="feedbackBox" class="feedback" hidden></div>' +
+          '<div class="scramble-actions">' +
+            '<button type="button" class="btn btn-outline btn-sm" id="scrambleClearBtn">🧹 مسح</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="scrambleSkipBtn">تخطي ←</button>' +
+            '<button type="button" class="btn btn-primary" id="scrambleNextBtn" hidden></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    bindScramble();
+  }
+
+  function bindScramble() {
+    Array.prototype.forEach.call(stage.querySelectorAll(".letter-btn"), function (b) {
+      b.addEventListener("click", function () {
+        if (!scramble || scramble.locked) return;
+        var k = parseInt(b.getAttribute("data-letter"), 10);
+        if (scramble.placed.indexOf(k) !== -1) return;
+        scramble.placed.push(k);
+        renderScramble();
+        checkScramble();
+      });
+    });
+    Array.prototype.forEach.call(stage.querySelectorAll(".scramble-slot.filled"), function (b) {
+      b.addEventListener("click", function () {
+        if (!scramble || scramble.locked) return;
+        var i = parseInt(b.getAttribute("data-slot"), 10);
+        scramble.placed.splice(i, 1);
+        renderScramble();
+      });
+    });
+    var clear = document.getElementById("scrambleClearBtn");
+    if (clear) clear.addEventListener("click", function () {
+      if (!scramble || scramble.locked) return;
+      scramble.placed = [];
+      renderScramble();
+    });
+    var skip = document.getElementById("scrambleSkipBtn");
+    if (skip) skip.addEventListener("click", function () { nextScramble(); });
+    var next = document.getElementById("scrambleNextBtn");
+    if (next) next.addEventListener("click", function () { nextScramble(); });
+  }
+
+  function checkScramble() {
+    if (!scramble || scramble.locked) return;
+    var w = scramble.list[scramble.index];
+    var chars = toLetters(w.word);
+    if (scramble.placed.length !== chars.length) return;
+    var guess = scramble.placed.map(function (k) { return scramble.letters[k]; }).join("");
+    var fb = document.getElementById("feedbackBox");
+    var slots = stage.querySelectorAll(".scramble-slot");
+    if (guess === w.word) {
+      scramble.locked = true;
+      scramble.score++;
+      Array.prototype.forEach.call(slots, function (s) { s.classList.add("correct"); });
+      var fill = stage.querySelector(".quiz-progress .progress-fill");
+      if (fill) fill.style.width = Math.round(((scramble.index + 1) / scramble.list.length) * 100) + "%";
+      if (fb) {
+        fb.hidden = false;
+        fb.className = "feedback ok";
+        fb.innerHTML = '<div class="fb-title">✅ أحسنت! الكلمة هي: ' + esc(w.word) + '</div>';
+      }
+      var next = document.getElementById("scrambleNextBtn");
+      if (next) {
+        next.hidden = false;
+        next.textContent = scramble.index === scramble.list.length - 1 ? "عرض النتيجة 🏁" : "الكلمة التالية ←";
+        next.focus();
+      }
+    } else {
+      Array.prototype.forEach.call(slots, function (s) { s.classList.add("wrong"); });
+      if (fb) {
+        fb.hidden = false;
+        fb.className = "feedback no";
+        fb.innerHTML = '<div class="fb-title">❌ ليس بعد! اضغط على حرف في الأعلى لإزالته وجرّب من جديد.</div>';
+      }
+    }
+  }
+
+  function nextScramble() {
+    if (!scramble) return;
+    if (scramble.index >= scramble.list.length - 1) { showScrambleResult(); return; }
+    scramble.index++;
+    loadScrambleWord();
+  }
+
+  function showScrambleResult() {
+    if (!stage || !scramble) return;
+    var total = scramble.list.length;
+    var score = scramble.score;
+    var pct = Math.round((score / total) * 100);
+    var best = saveBest("scramble", pct);
+    var emoji, msg;
+    if (pct === 100) { emoji = "🏆"; msg = "علامة كاملة! أنت أسطورة!"; }
+    else if (pct >= 90) { emoji = "🌟"; msg = "ممتاز! أنت نجم حقيقي!"; }
+    else if (pct >= 70) { emoji = "👏"; msg = "عمل رائع! استمر هكذا."; }
+    else if (pct >= 50) { emoji = "💪"; msg = "جيد! يمكنك أن تتحسن أكثر."; }
+    else { emoji = "🌱"; msg = "لا بأس! حاول مرة أخرى وستنجح."; }
+    stage.innerHTML = '' +
+      '<div class="result-card">' +
+        '<div class="result-emoji" aria-hidden="true">' + emoji + '</div>' +
+        '<h2>' + msg + '</h2>' +
+        '<div class="result-score"><strong>' + score + '</strong><span>من ' + total + '</span></div>' +
+        '<div class="result-bar"><div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div><span>' + pct + '%</span></div>' +
+        (best > 0 ? '<p class="best-line">🏆 أفضل نتيجة لك: ' + best + '%</p>' : '') +
+        '<div class="result-actions">' +
+          '<button type="button" class="btn btn-primary" id="againBtn">🔄 العب مرة أخرى</button>' +
+          '<a class="btn btn-ghost" href="#/games">🎮 كل الألعاب</a>' +
+        '</div>' +
+      '</div>';
+    var again = document.getElementById("againBtn");
+    if (again) again.addEventListener("click", function () { startScramble(); });
+  }
+
   /* ---------- math question generator ---------- */
   function mathSpan(text) {
     return '<span class="math-ltr" dir="ltr">' + text + '</span>';
@@ -670,6 +912,7 @@
     activeGame = null;
     quiz = null;
     guessState = null;
+    scramble = null;
   }
 
   function init(id) {
@@ -679,6 +922,7 @@
     stage = document.getElementById("gameStage");
     if (!stage) return;
     if (id === "guess") openGuessHub();
+    else if (id === "scramble") openScrambleStart();
     else openQuizStart(id);
   }
 

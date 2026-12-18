@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تعلّم | Ta3allam — دروس المستوى السادس</title>
-  <meta name="description" content="تعلّم: موقع عربي لتلاميذ المستوى السادس. دروس، ألعاب، أدوات دراسة وتتبع التقدم في مكان واحد.">
+  <title>تعلّم | Ta3allam — دروس المرحلة الابتدائية</title>
+  <meta name="description" content="تعلّم: موقع عربي لتلاميذ المرحلة الابتدائية (المستويات من الأول إلى السادس). دروس، ألعاب، أدوات دراسة وتتبع التقدم في مكان واحد.">
   <meta name="theme-color" content="#2563eb">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="css/style.css">
@@ -23,6 +23,10 @@
       </a>
 
       <div class="header-tools">
+        <label class="grade-pick" for="gradeSelect" title="اختر مستواك الدراسي">
+          <span class="grade-pick-icon" aria-hidden="true">🎓</span>
+          <select id="gradeSelect" aria-label="اختر مستواك الدراسي"></select>
+        </label>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="الوضع الليلي">🌙</button>
         <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
       </div>
@@ -47,7 +51,7 @@
         <img src="assets/logo.svg" alt="" width="36" height="36">
         <div>
           <strong>تعلّم</strong>
-          <p>كل دروس المستوى السادس في مكان واحد.</p>
+          <p>كل دروس المرحلة الابتدائية في مكان واحد.</p>
         </div>
       </div>
       <nav class="footer-links" aria-label="روابط الموقع">
@@ -63,6 +67,7 @@
   <button type="button" class="to-top" id="toTop" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">↑</button>
 
   <script src="data/lessons.js"></script>
+  <script src="data/other-grades.js"></script>
   <script src="data/games.js"></script>
   <script src="js/games.js"></script>
   <script src="js/app.js"></script>

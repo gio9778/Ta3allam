@@ -1355,6 +1355,98 @@ html[data-theme="dark"] .feature .emoji {
   .to-top { inset-inline-end: 14px; bottom: 14px; width: 42px; height: 42px; }
 }
 
+/* ---------- Grade picker (header + home) ---------- */
+.grade-pick {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--blue-soft); border-radius: 12px; padding: 0 8px; height: 42px;
+  max-width: 190px; cursor: pointer;
+}
+.grade-pick-icon { font-size: 1rem; line-height: 1; flex: 0 0 auto; }
+.grade-pick select {
+  font-family: inherit; font-size: .9rem; font-weight: 700;
+  color: var(--ink); background: transparent; border: 0; outline: none;
+  height: 40px; max-width: 150px; cursor: pointer;
+}
+.grade-pick select option { color: #0f172a; background: #fff; }
+.grade-pick:focus-within { outline: 3px solid color-mix(in srgb, var(--blue) 55%, white); outline-offset: 2px; }
+
+.grade-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.grade-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-family: inherit; cursor: pointer; padding: 16px 10px;
+  border-radius: 18px; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink); text-align: center;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.grade-btn:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); box-shadow: var(--shadow); }
+.grade-btn .grade-num {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 800; font-size: 1.05rem; color: var(--blue-dark); background: var(--blue-soft);
+  font-family: "Cairo", Tahoma, sans-serif;
+}
+.grade-btn strong { font-size: 1rem; font-weight: 800; }
+.grade-btn small { color: var(--muted); font-size: .8rem; font-weight: 700; }
+.grade-btn.active {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, var(--card));
+  box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--blue) 70%, transparent);
+}
+.grade-btn.active .grade-num { background: var(--blue); color: #fff; }
+.grade-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 55%, white); outline-offset: 2px; }
+html[data-theme="dark"] .grade-btn .grade-num { color: #93c5fd; }
+html[data-theme="dark"] .grade-btn.active .grade-num { color: #fff; }
+
+@media (max-width: 860px) {
+  .grade-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .grade-pick { max-width: 148px; padding-inline: 6px; }
+  .grade-pick-icon { display: none; }
+  .grade-pick select { max-width: 136px; font-size: .82rem; }
+  .grade-btn { padding: 12px 6px; border-radius: 16px; }
+  .grade-btn .grade-num { width: 34px; height: 34px; font-size: .95rem; }
+  .grade-btn strong { font-size: .88rem; }
+}
+
+/* ---------- Letter scramble ---------- */
+.scramble-card { text-align: center; }
+.scramble-hint { margin: 0 0 14px; color: var(--muted); font-weight: 700; }
+.scramble-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; min-height: 58px; }
+.scramble-slot {
+  width: 46px; height: 54px; border-radius: 14px; padding: 0;
+  border: 2px dashed var(--line); display: grid; place-items: center;
+  font-family: "Cairo", Tahoma, sans-serif; font-size: 1.45rem; font-weight: 800;
+  background: var(--card-2); color: var(--ink); cursor: default;
+  transition: background .15s ease, border-color .15s ease;
+}
+.scramble-slot.filled {
+  border-style: solid; cursor: pointer;
+  border-color: color-mix(in srgb, var(--accent, var(--blue)) 50%, var(--line));
+  background: color-mix(in srgb, var(--accent, var(--blue)) 10%, var(--card));
+}
+.scramble-slot.correct { border-color: var(--green); background: var(--done-bg); color: var(--green); }
+.scramble-slot.wrong {
+  border-color: #ef4444; background: color-mix(in srgb, #ef4444 12%, var(--card));
+  animation: shakeX .32s ease;
+}
+.scramble-letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.letter-btn {
+  min-width: 46px; height: 50px; padding: 0 10px; border-radius: 14px; border: 0; cursor: pointer;
+  font-family: "Cairo", Tahoma, sans-serif; font-size: 1.4rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--accent, var(--blue)), var(--accent2, #7c3aed));
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent, var(--blue)) 60%, transparent);
+  transition: transform .15s ease, opacity .15s ease;
+}
+.letter-btn:hover { transform: translateY(-2px); }
+.letter-btn.used { opacity: .25; pointer-events: none; }
+.letter-btn:after { content: none; }
+.scramble-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;

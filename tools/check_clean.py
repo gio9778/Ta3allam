@@ -11,7 +11,7 @@ KEEP = re.compile(r"(النبي إسماعيل|النبي اسماعيل|موا�
 problems = []
 
 # 1) PDFs: text + metadata
-pdfs = sorted(glob.glob("pdf/*.pdf"))
+pdfs = sorted(glob.glob("pdf/**/*.pdf", recursive=True))
 print("PDFs:", len(pdfs))
 for f in pdfs:
     try:
@@ -35,7 +35,7 @@ for f in pdfs:
     d.close()
 
 # 2) text files
-for path in ["data/lessons.js", "README.md"] + glob.glob("js/*.js") + glob.glob("*.html") + glob.glob("css/*.css"):
+for path in ["data/lessons.js", "data/other-grades.json", "README.md"] + glob.glob("js/*.js") + glob.glob("*.html") + glob.glob("css/*.css"):
     if not os.path.exists(path):
         continue
     s = open(path, encoding="utf-8").read()
@@ -60,4 +60,4 @@ if problems:
     for p in problems[:60]:
         print(" -", p)
     sys.exit(1)
-print("CLEAN: no old author branding found in pdf/, data, js, css, html, README.")
+print("CLEAN: no old author branding found in pdf/ (all grades), data, js, css, html, README.")
