@@ -896,16 +896,89 @@
     }
   ];
 
-  function generateMathRound(count) {
+  /* ---------- grade-aware math generators (for subject quizzes) ---------- */
+  function g1_add20() {
+    var a = rnd(1, 15), b = rnd(1, 20 - a), ans = a + b;
+    return numMcq("ما ناتج " + mathSpan(a + " + " + b) + "؟", ans, [ans + 1, ans - 1, ans + 2, ans + 5, ans - 5], "نجمع الآحاد.");
+  }
+  function g1_sub20() {
+    var a = rnd(10, 20), b = rnd(1, a), ans = a - b;
+    return numMcq("ما ناتج " + mathSpan(a + " - " + b) + "؟", ans, [ans + 1, ans - 1, ans + 2, ans + 5, ans - 5], "نطرح الآحاد.");
+  }
+  function g1_compare() {
+    var a = rnd(1, 99), b = rnd(1, 99);
+    var ans = a > b ? a : b;
+    var smaller = a === ans ? b : a;
+    return numMcq("أي عدد أكبر: " + mathSpan(a) + " أم " + mathSpan(b) + "؟", ans, [smaller, ans + 1, ans - 1, ans + 5], "نقارن عدد الآحاد ثم العشرات.");
+  }
+  function g1_pattern() {
+    var start = rnd(2, 8), step = rnd(1, 3);
+    var n1 = start, n2 = start + step, n3 = start + 2 * step, ans = start + 3 * step;
+    return numMcq("أكمل النمط: " + mathSpan(n1) + "، " + mathSpan(n2) + "، " + mathSpan(n3) + "، …؟", ans, [ans - step, ans + step, ans + 2 * step, n3 + 1], "نضيف نفس الرقم في كل مرة.");
+  }
+  function g1_shapes() {
+    var shapes = [
+      { q: "كم ضلعاً للمثلث؟", a: 3 },
+      { q: "كم ضلعاً للمربع؟", a: 4 },
+      { q: "كم ضلعاً للمستطيل؟", a: 4 },
+      { q: "كم ضلعاً للمخمس؟", a: 5 },
+      { q: "كم ضلعاً للمسدس؟", a: 6 }
+    ];
+    var s = pick(shapes);
+    return numMcq(s.q, s.a, [s.a - 1, s.a + 1, s.a + 2, s.a - 2], "نعدّ أضلاع الشكل.");
+  }
+  var MATH_GEN_G1 = [g1_add20, g1_sub20, g1_compare, g1_pattern, g1_shapes];
+
+  function g2_mul() {
+    var a = rnd(2, 10), b = rnd(2, 10), ans = a * b;
+    return numMcq("ما ناتج " + mathSpan(a + " × " + b) + "؟", ans, [ans + a, ans - a, ans + b, ans + 10, ans - 10], "راجع جدول الضرب.");
+  }
+  function g2_div() {
+    var b = rnd(2, 12), q = rnd(2, 12), a = b * q;
+    return numMcq("ما ناتج " + mathSpan(a + " ÷ " + b) + "؟", q, [q + 1, q - 1, q + 2, q + b, a - b], "ابحث عن العدد الذي إذا ضربته في " + b + " حصلت على " + a + ".");
+  }
+  function g2_frac() {
+    var d = pick([2, 3, 4, 5, 6, 8]);
+    var a = rnd(1, d - 1), b = rnd(1, d - a);
+    var ansNum = a + b;
+    var correct = ansNum + "/" + d;
+    var wrongs = [(ansNum + 1) + "/" + d, (ansNum - 1 + d) + "/" + d, ansNum + "/" + (d + 1), a + "/" + d, b + "/" + d];
+    wrongs = wrongs.filter(function (w) { return w !== correct; });
+    while (wrongs.length < 3) wrongs.push((ansNum + wrongs.length) + "/" + d);
+    return textMcq("ما ناتج " + mathSpan(a + "/" + d + " + " + b + "/" + d) + "؟", correct, wrongs.slice(0, 3), "نجمع البسطين ونحافظ على المقام.");
+  }
+  function g2_perimeter() {
+    var l = rnd(3, 10), w = rnd(2, 8), ans = 2 * (l + w);
+    return numMcq("ما محيط مستطيل طوله " + numSpan(l) + " سم وعرضه " + numSpan(w) + " سم؟", ans, [l * w, l + w, ans + 2, ans - 2, ans + 5], "محيط المستطيل = 2 × (الطول + العرض).");
+  }
+  function g2_place() {
+    var n = rnd(100, 999);
+    var hundreds = Math.floor(n / 100), tens = Math.floor(n / 10) % 10, units = n % 10;
+    var choices = [];
+    if (tens > 0) choices.push({ d: tens, place: 10, label: "عشرات" });
+    if (hundreds > 0) choices.push({ d: hundreds, place: 100, label: "مئات" });
+    if (units > 0) choices.push({ d: units, place: 1, label: "آحاد" });
+    var ch = pick(choices), ans = ch.d * ch.place;
+    return numMcq("في العدد " + numSpan(n) + "، ما قيمة الرقم " + numSpan(ch.d) + " (" + ch.label + ")?", ans, [ch.d, ch.d * 10, ch.d * 100, ans + 10, ans - 10], "قيمة الرقم تتحدد حسب منزلته.");
+  }
+  var MATH_GEN_G2 = [g2_mul, g2_div, g2_frac, g2_perimeter, g2_place];
+
+  function generateMathRoundForGrade(count, grade) {
+    var g = grade && grade >= 1 && grade <= 6 ? grade : 6;
+    var gens = g <= 2 ? MATH_GEN_G1 : (g <= 4 ? MATH_GEN_G2 : MATH_GENERATORS);
     var pool = [], seen = {}, tries = 0;
     while (pool.length < count && tries < count * 80) {
-      var q = MATH_GENERATORS[rnd(0, MATH_GENERATORS.length - 1)]();
+      var q = gens[rnd(0, gens.length - 1)]();
       tries++;
       if (!q || seen[q.promptHtml]) continue;
       seen[q.promptHtml] = true;
       pool.push(q);
     }
     return pool;
+  }
+
+  function generateMathRound(count) {
+    return generateMathRoundForGrade(count, 6);
   }
 
   /* ---------- public API ---------- */
@@ -937,6 +1010,7 @@
     cleanup: cleanup,
     _engine: {
       generateMathRound: generateMathRound,
+      generateMathRoundForGrade: generateMathRoundForGrade,
       buildQuizPool: buildQuizPool,
       mathGeneratorCount: MATH_GENERATORS.length
     }
