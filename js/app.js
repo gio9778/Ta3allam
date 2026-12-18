@@ -244,6 +244,7 @@
     var cards = gSubjects.map(subjectCard).join("");
     return '' +
       '<section class="hero">' +
+        '<div class="hero-decor" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="ring r1"></span><span class="ring r2"></span></div>' +
         '<div class="hero-content">' +
           '<span class="hero-badge">🎓 ' + gradeName() + ' ابتدائي</span>' +
           '<h1>مرحباً بك في موقع تعلّم!</h1>' +

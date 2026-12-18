@@ -643,6 +643,8 @@
     if (guess === w.word) {
       scramble.locked = true;
       scramble.score++;
+      var scoreEl = stage.querySelector(".quiz-score strong");
+      if (scoreEl) scoreEl.textContent = String(scramble.score);
       Array.prototype.forEach.call(slots, function (s) { s.classList.add("correct"); });
       var fill = stage.querySelector(".quiz-progress .progress-fill");
       if (fill) fill.style.width = Math.round(((scramble.index + 1) / scramble.list.length) * 100) + "%";
