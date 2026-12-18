@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>تعلّم | Ta3allam — دروس المستوى السادس</title>
   <meta name="description" content="تعلّم: موقع عربي لتلاميذ المستوى السادس. دروس، ألعاب، أدوات دراسة وتتبع التقدم في مكان واحد.">
+  <meta name="theme-color" content="#2563eb">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -21,11 +22,15 @@
         </span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <div class="header-tools">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="الوضع الليلي">🌙</button>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
+      </div>
 
       <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
         <a href="#/" data-nav="home">الرئيسية</a>
         <a href="#/subjects" data-nav="subjects">المواد</a>
+        <a href="#/favorites" data-nav="favorites">مفضلاتي</a>
         <a href="#/games" data-nav="games">الألعاب</a>
         <a href="#/progress" data-nav="progress">تقدمي</a>
         <a href="#/tools" data-nav="tools">أدواتي</a>

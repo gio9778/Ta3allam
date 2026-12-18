@@ -9,6 +9,8 @@
   var LESSON_BY_ID = {};
   var PROGRESS_KEY = "ta3allam:progress:v1";
   var NOTES_KEY = "ta3allam:notes:v1";
+  var FAV_KEY = "ta3allam:favorites:v1";
+  var THEME_KEY = "ta3allam:theme:v1";
 
   SUBJECTS.forEach(function (s) { SUBJECT_BY_ID[s.id] = s; });
   LESSONS.forEach(function (l) { LESSON_BY_ID[l.id] = l; });
@@ -24,6 +26,66 @@
   var progress = loadProgress();
 
   function isDone(id) { return !!progress[id]; }
+
+  /* ---------- favorites ---------- */
+  function loadFavorites() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveFavorites() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); } catch (e) {}
+  }
+  var favorites = loadFavorites();
+  function isFav(id) { return !!favorites[id]; }
+
+  function favLabel(on) { return on ? "إزالة من المفضلة" : "إضافة إلى المفضلة"; }
+
+  function updateFavButtons(id) {
+    var on = isFav(id);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fav="' + id + '"]'), function (b) {
+      if (b.id === "favBtn") {
+        b.className = "btn " + (on ? "btn-fav" : "btn-outline");
+        b.textContent = on ? "★ في مفضلاتي" : "☆ أضف إلى المفضلة";
+      } else {
+        b.classList.toggle("active", on);
+        b.textContent = on ? "★" : "☆";
+      }
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", favLabel(on));
+      b.setAttribute("title", favLabel(on));
+    });
+  }
+
+  /* ---------- theme (light / dark) ---------- */
+  function applyTheme(theme) {
+    var dark = theme === "dark";
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    var btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.textContent = dark ? "☀️" : "🌙";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute("aria-label", dark ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي");
+      btn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الليلي");
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0b1220" : "#2563eb");
+  }
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (!saved) {
+      saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    applyTheme(saved);
+    var btn = document.getElementById("themeToggle");
+    if (btn) btn.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var next = dark ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+  }
   function doneCount(subjectId) {
     return LESSONS.filter(function (l) { return l.subject === subjectId && progress[l.id]; }).length;
   }
@@ -70,6 +132,7 @@
   function lessonRow(l) {
     var s = subjectOf(l);
     var done = isDone(l.id);
+    var fav = isFav(l.id);
     return '' +
       '<div class="lesson-row' + (done ? ' done' : '') + '" style="--accent:' + s.color + '">' +
         '<span class="lesson-num" aria-hidden="true">' + l.num + '</span>' +
@@ -80,6 +143,8 @@
           '</div>' +
         '</a>' +
         '<div class="lesson-actions">' +
+          '<button type="button" class="fav-btn' + (fav ? ' active' : '') + '" data-fav="' + l.id + '" ' +
+            'aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + favLabel(fav) + '" title="' + favLabel(fav) + '">' + (fav ? '★' : '☆') + '</button>' +
           '<button type="button" class="status-dot' + (done ? ' done' : '') + '" data-toggle="' + l.id + '" ' +
             'aria-label="' + (done ? "إلغاء إنجاز الدرس" : "تحديد الدرس كمنجز") + '" title="' +
             (done ? "إلغاء الإنجاز" : "تحديد كمنجز") + '">✓</button>' +
@@ -168,6 +233,22 @@
       '<div class="lessons-list" id="subjectLessons">' + rows + '</div>';
   }
 
+  function viewFavorites() {
+    var list = LESSONS.filter(function (l) { return favorites[l.id]; });
+    var rows = list.length ? list.map(lessonRow).join("") :
+      '<div class="empty-state"><div class="big">★</div><h3>لا توجد دروس في مفضلاتك بعد</h3>' +
+      '<p>اضغط على النجمة ☆ بجانب أي درس لإضافته هنا.</p>' +
+      '<p style="margin-top:12px"><a class="btn btn-primary btn-sm" href="#/subjects">تصفح المواد</a></p></div>';
+    return '' +
+      '<div class="page-head" style="--accent:#f59e0b">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">★</div>' +
+          '<div><h1>مفضلاتي</h1><p class="sub">' +
+            (list.length ? list.length + ' درساً محفوظاً في هذا المتصفح.' : 'احفظ الدروس المهمة بنقرة واحدة.') +
+          '</p></div></div>' +
+      '</div>' +
+      '<div class="lessons-list" id="favLessons">' + rows + '</div>';
+  }
+
   function viewLesson(lessonId) {
     var l = LESSON_BY_ID[lessonId];
     if (!l) return viewNotFound();
@@ -177,6 +258,7 @@
     var prev = idx > 0 ? list[idx - 1] : null;
     var next = idx < list.length - 1 ? list[idx + 1] : null;
     var done = isDone(l.id);
+    var fav = isFav(l.id);
     return '' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="#/">الرئيسية</a><span class="sep">/</span><a href="#/subjects">المواد</a><span class="sep">/</span><a href="#/subject/' + s.id + '">' + esc(s.name) + '</a><span class="sep">/</span><span>الدرس ' + l.num + '</span></nav>' +
       '<article class="lesson-head" style="--accent:' + s.color + '">' +
@@ -185,6 +267,7 @@
         '<div class="lesson-toolbar">' +
           '<a class="btn btn-primary" href="' + l.pdf + '" download>📄 تحميل الدرس PDF</a>' +
           '<button type="button" class="btn btn-outline" id="printBtn">🖨️ طباعة</button>' +
+          '<button type="button" class="btn ' + (fav ? 'btn-fav' : 'btn-outline') + '" id="favBtn" data-fav="' + l.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + favLabel(fav) + '" title="' + favLabel(fav) + '">' + (fav ? '★ في مفضلاتي' : '☆ أضف إلى المفضلة') + '</button>' +
           '<button type="button" class="btn ' + (done ? 'btn-green' : 'btn-ghost') + '" id="doneBtn" data-toggle="' + l.id + '">' + (done ? '✓ تم إنجاز الدرس' : 'تحديد الدرس كمنجز') + '</button>' +
         '</div>' +
       '</article>' +
@@ -316,6 +399,7 @@
     if (parts[0] === "subjects") return { name: "subjects" };
     if (parts[0] === "subject" && parts[1]) return { name: "subject", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "lesson" && parts[1]) return { name: "lesson", id: decodeURIComponent(parts[1]) };
+    if (parts[0] === "favorites") return { name: "favorites" };
     if (parts[0] === "progress") return { name: "progress" };
     if (parts[0] === "tools") return { name: "tools" };
     if (parts[0] === "games") {
@@ -327,7 +411,7 @@
   }
 
   function setActiveNav(routeName) {
-    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", progress: "progress", tools: "tools", games: "games", game: "games", about: "about" };
+    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", favorites: "favorites", progress: "progress", tools: "tools", games: "games", game: "games", about: "about" };
     var target = map[routeName] || "";
     Array.prototype.forEach.call(document.querySelectorAll(".main-nav a"), function (a) {
       var on = a.getAttribute("data-nav") === target;
@@ -346,6 +430,7 @@
     if (r.name === "home") html = viewHome();
     else if (r.name === "subjects") html = viewSubjects();
     else if (r.name === "subject") html = viewSubject(r.id);
+    else if (r.name === "favorites") html = viewFavorites();
     else if (r.name === "lesson") html = viewLesson(r.id);
     else if (r.name === "progress") html = viewProgress();
     else if (r.name === "tools") html = viewTools();
@@ -407,6 +492,7 @@
     if (r.name === "subjects") return "المواد الدراسية";
     if (r.name === "subject" && SUBJECT_BY_ID[r.id]) return SUBJECT_BY_ID[r.id].name;
     if (r.name === "lesson" && LESSON_BY_ID[r.id]) return LESSON_BY_ID[r.id].title;
+    if (r.name === "favorites") return "مفضلاتي";
     if (r.name === "progress") return "تقدمي";
     if (r.name === "tools") return "أدواتي";
     if (r.name === "games") return "الألعاب";
@@ -502,6 +588,16 @@
 
   /* ---------- global events ---------- */
   app.addEventListener("click", function (ev) {
+    var favBtn = ev.target.closest ? ev.target.closest("[data-fav]") : null;
+    if (favBtn) {
+      ev.preventDefault();
+      var fid = favBtn.getAttribute("data-fav");
+      if (favorites[fid]) delete favorites[fid]; else favorites[fid] = true;
+      saveFavorites();
+      if (parseHash().name === "favorites") render();
+      else updateFavButtons(fid);
+      return;
+    }
     var btn = ev.target.closest ? ev.target.closest("[data-toggle]") : null;
     if (!btn) return;
     ev.preventDefault();
@@ -529,7 +625,8 @@
     app.focus({ preventScroll: true });
   });
 
-  // initial render
+  // initial theme + render
+  initTheme();
   if (!location.hash) location.hash = "#/";
   render();
 })();
