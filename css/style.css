@@ -2365,6 +2365,35 @@ html[data-theme="dark"] .credit-box .name {
   .lesson-info .meta span { padding: 1px 7px; }
 }
 
+/* ============ Performance pass (same look, lighter) ============ */
+/* 1) No fixed background repaint while scrolling */
+body, html[data-theme="dark"] body { background-attachment: scroll; }
+
+/* 2) No backdrop blur: solid glass colors instead */
+.site-header, .hero-badge, .hero-stat, .btn-hero-ghost, .float-badge {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.site-header { background: color-mix(in srgb, var(--bg) 72%, var(--card)); }
+.hero-stat { background: linear-gradient(160deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .09)); }
+.hero-badge { background: linear-gradient(120deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .1)); }
+.float-badge { background: linear-gradient(150deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .1)); }
+.btn-hero-ghost { background: rgba(255, 255, 255, .14); }
+
+/* 3) Stop endless animations on big layers; keep the small floating badges */
+.hero::before, .hero::after, .hero-decor .orb { animation: none; }
+.progress-fill::after { display: none; }
+.hero-art::before { filter: none; }
+.hero-decor::before {
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: .5;
+}
+.float-badge { animation-duration: 6.5s; }
+@media (max-width: 860px) {
+  .float-badge, .hero-art img { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
