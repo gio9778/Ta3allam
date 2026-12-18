@@ -37,6 +37,7 @@
     return 6;
   }
   var grade = loadGrade();
+  window.ta3allamGradeName = gradeName();
   function saveGrade() { try { localStorage.setItem(GRADE_KEY, String(grade)); } catch (e) {} }
   function gradeName(g) { return GRADE_NAMES[g || grade]; }
   function gradeLessons() { return LESSONS.filter(function (l) { return l.grade === grade; }); }
@@ -140,12 +141,17 @@
     if (!(g >= 1 && g <= 6) || g === grade) return;
     grade = g;
     saveGrade();
+    window.ta3allamGradeName = gradeName();
     var r = parseHash();
     if (r.name === "lesson" && LESSON_BY_ID[r.id] && LESSON_BY_ID[r.id].grade !== grade) {
       location.hash = "#/";
       return;
     }
     if (r.name === "subject" && (SUBJECTS_BY_GRADE[grade] || []).indexOf(r.id) === -1) {
+      location.hash = "#/subjects";
+      return;
+    }
+    if (r.name === "quiz" && window.TA3ALLAM_QUIZ_UI && !window.TA3ALLAM_QUIZ_UI.has(r.id, grade)) {
       location.hash = "#/subjects";
       return;
     }
@@ -244,7 +250,6 @@
     var cards = gSubjects.map(subjectCard).join("");
     return '' +
       '<section class="hero">' +
-        '<div class="hero-decor" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="ring r1"></span><span class="ring r2"></span></div>' +
         '<div class="hero-content">' +
           '<span class="hero-badge">🎓 ' + gradeName() + ' ابتدائي</span>' +
           '<h1>مرحباً بك في موقع تعلّم!</h1>' +
@@ -262,11 +267,7 @@
           '</div>' +
         '</div>' +
         '<div class="hero-art">' +
-          '<img src="assets/logo.svg" alt="شعار تعلّم" width="200" height="200">' +
-          '<span class="float-badge fb1" aria-hidden="true">📚</span>' +
-          '<span class="float-badge fb2" aria-hidden="true">✏️</span>' +
-          '<span class="float-badge fb3" aria-hidden="true">⭐</span>' +
-          '<span class="float-badge fb4" aria-hidden="true">🎮</span>' +
+          '<img src="assets/logo.svg" alt="شعار تعلّم" width="150" height="150" class="hero-logo">' +
         '</div>' +
       '</section>' +
 
@@ -324,6 +325,12 @@
           '<div><h1>' + esc(s.name) + '</h1><p class="sub">' + list.length + ' درساً • ' + gradeName() + ' • ' + esc(subjectDesc(s)) + '</p></div></div>' +
         '<div class="head-progress"><div class="label"><span>تقدمك في المادة</span><span>' + done + ' / ' + list.length + '</span></div>' +
           '<div class="progress-track" style="--accent:' + s.color + '" aria-hidden="true"><div class="progress-fill" style="width:' + p + '%"></div></div></div>' +
+      '</div>' +
+      '<div class="quiz-cta-row">' +
+        (window.TA3ALLAM_QUIZ_UI && window.TA3ALLAM_QUIZ_UI.has(subjectId, grade) ?
+          '<a class="btn btn-primary btn-lg" href="#/quiz/' + subjectId + '">🎯 اختبر نفسك</a>' +
+          '<span class="quiz-best">' + (window.TA3ALLAM_QUIZ_UI.best(grade, subjectId) > 0 ? '🏆 أفضل نتيجة: ' + window.TA3ALLAM_QUIZ_UI.best(grade, subjectId) + '%' : '') + '</span>' +
+          '<span class="quiz-badge">' + (window.TA3ALLAM_QUIZ_UI.badge(grade, subjectId) || '') + '</span>' : '') +
       '</div>' +
       '<div class="search-row"><div class="search-box"><span class="icon" aria-hidden="true">🔍</span>' +
         '<input type="search" id="subjectSearch" placeholder="ابحث في دروس ' + esc(s.name) + '…" value="' + esc(currentSearch) + '" aria-label="البحث في الدروس"></div></div>' +
@@ -399,6 +406,7 @@
       '<div class="page-head">' +
         '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📈</div><div><h1>تقدمي</h1><p class="sub">' + gradeName() + ' • هذه النتائج محفوظة في هذا المتصفح فقط.</p></div></div>' +
         '<button type="button" class="btn btn-danger" id="resetProgress">↺ إعادة ضبط التقدم</button>' +
+        '<a class="btn btn-primary" href="#/report">🏅 تقرير التقدم / شهادة</a>' +
       '</div>' +
       '<div class="stats-grid">' +
         '<div class="stat-card"><div class="num">' + done + '</div><div class="lab">درساً منجزاً</div></div>' +
@@ -406,6 +414,130 @@
         '<div class="stat-card"><div class="num">' + p + '%</div><div class="lab">من مجموع الدروس</div></div>' +
       '</div>' +
       '<div class="progress-list">' + items + '</div>';
+  }
+
+  function viewReport() {
+    var gLessons = gradeLessons();
+    var gSubjects = gradeSubjects();
+    var total = gLessons.length;
+    var done = totalDone();
+    var p = pct(done, total);
+    var student = "";
+    try { student = localStorage.getItem("ta3allam:student:v1") || ""; } catch (e) {}
+    var studentDisplay = student || "التلميذ(ة)";
+    var dateStr = "";
+    try {
+      dateStr = new Date().toLocaleDateString("ar-MA", { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) {
+      dateStr = new Date().toLocaleDateString();
+    }
+
+    var subjRows = gSubjects.map(function (s) {
+      var list = gLessons.filter(function (l) { return l.subject === s.id; });
+      var d = doneCount(s.id);
+      var pp = pct(d, list.length);
+      var qb = window.TA3ALLAM_QUIZ_UI ? window.TA3ALLAM_QUIZ_UI.best(grade, s.id) : 0;
+      var qbadge = window.TA3ALLAM_QUIZ_UI && window.TA3ALLAM_QUIZ_UI.badge(grade, s.id);
+      return '' +
+        '<div class="report-subj" style="--accent:' + s.color + '">' +
+          '<div class="rs-icon" aria-hidden="true">' + s.icon + '</div>' +
+          '<div class="rs-info"><strong>' + esc(s.name) + '</strong>' +
+            '<div class="progress-track" style="margin:4px 0"><div class="progress-fill" style="width:' + pp + '%"></div></div>' +
+            '<small>' + d + ' من ' + list.length + ' درساً' + (qb > 0 ? ' • اختبار ' + qb + '%' : '') + '</small></div>' +
+          '<div class="rs-right">' + pp + '%' + (qbadge ? ' ' + qbadge : '') + '</div>' +
+        '</div>';
+    }).join("");
+
+    var gameList = [
+      { icon: "🚀", title: "رحلة إلى الفضاء", key: "space" },
+      { icon: "🌍", title: "جولة حول العالم", key: "countries" },
+      { icon: "🧮", title: "تحدي الرياضيات", key: "math" },
+      { icon: "🕵️", title: "لعبة التخمين", key: "riddles" },
+      { icon: "🦁", title: "عالم الحيوان", key: "animals" },
+      { icon: "📖", title: "لغتي الجميلة", key: "arabic" },
+      { icon: "🇲🇦", title: "المغرب بلدي", key: "morocco" },
+      { icon: "🔤", title: "رتّب الحروف", key: "scramble" }
+    ];
+    var gScores = {};
+    try { gScores = JSON.parse(localStorage.getItem("ta3allam:games:v1")) || {}; } catch (e) {}
+    var gameRows = gameList.map(function (gm) {
+      var b = typeof gScores[gm.key] === "number" ? gScores[gm.key] : 0;
+      return '' +
+        '<div class="report-game">' +
+          '<span class="rg-icon" aria-hidden="true">' + gm.icon + '</span>' +
+          '<div class="rg-info"><strong>' + gm.title + '</strong><small>' + (b > 0 ? '🏆 أفضل نتيجة ' + b + '%' : 'لم تُجرَّب بعد') + '</small></div>' +
+          '<div class="rg-right">' + (b > 0 ? b + '%' : '—') + '</div>' +
+        '</div>';
+    }).join("");
+
+    var quizRows = gSubjects.map(function (s) {
+      var b = window.TA3ALLAM_QUIZ_UI ? window.TA3ALLAM_QUIZ_UI.best(grade, s.id) : 0;
+      var bd = window.TA3ALLAM_QUIZ_UI && window.TA3ALLAM_QUIZ_UI.badge(grade, s.id);
+      return '' +
+        '<div class="report-quiz">' +
+          '<span class="rq-icon" aria-hidden="true">' + s.icon + '</span>' +
+          '<div class="rq-info"><strong>اختبار ' + esc(s.name) + '</strong><small>' + (b > 0 ? '🏆 أفضل نتيجة ' + b + '%' : 'لم يُجرَّب بعد') + '</small></div>' +
+          '<div class="rq-right">' + (b > 0 ? (b + '%' + (bd ? ' ' + bd : '')) : '—') + '</div>' +
+        '</div>';
+    }).join("");
+
+    var overallMsg = p === 100 ? "أتممتَ جميع دروس هذا المستوى! 🎉" :
+      p >= 75 ? "عمل رائع! واصل هذا الاجتهاد." :
+      p >= 50 ? "تقدم جيد، واصل المراجعة." :
+      p >= 1 ? "بداية موفقة، واصل التعلم." :
+      "رحلة التعلم تبدأ بخطوة — هيّا نبدأ!";
+
+    return '' +
+      '<div class="page-head">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">🏅</div><div><h1>تقرير التقدم والشهادة</h1><p class="sub">' + gradeName() + ' • محفوظ في هذا المتصفح فقط، لا يُرسل لأي خادم.</p></div></div>' +
+      '</div>' +
+
+      '<div class="report-actions no-print">' +
+        '<a class="btn btn-outline btn-sm" href="#/progress">← العودة إلى تقدمي</a>' +
+        '<label class="report-name-label" for="reportStudentName">اسم التلميذ(ة):</label>' +
+        '<input type="text" id="reportStudentName" maxlength="60" placeholder="اكتب اسم التلميذ(ة)" dir="auto" value="' + esc(student) + '" aria-label="اسم التلميذ">' +
+        '<button type="button" class="btn btn-primary" id="reportPrintBtn">🖨️ طباعة / حفظ PDF</button>' +
+      '</div>' +
+
+      '<div class="report-sheet">' +
+        '<div class="report-header">' +
+          '<img src="assets/logo.svg" alt="شعار تعلّم" class="report-logo" width="48" height="48">' +
+          '<div><div class="report-site">تعلّم — Ta3allam</div><div class="report-title">🏅 شهادة تقدير وتقرير التقدم</div></div>' +
+        '</div>' +
+        '<div class="report-student">' +
+          '<div><strong>التلميذ(ة):</strong> <strong id="reportStudentNameDisplay">' + esc(studentDisplay) + '</strong></div>' +
+          '<div><strong>المستوى:</strong> ' + esc(gradeName()) + '</div>' +
+          '<div><strong>التاريخ:</strong> ' + esc(dateStr) + '</div>' +
+        '</div>' +
+        '<div class="report-message">' + esc(overallMsg) + '</div>' +
+
+        '<div class="report-summary">' +
+          '<div class="report-sum-item"><div class="rsi-num">' + done + '</div><div class="rsi-lab">درساً منجزاً</div></div>' +
+          '<div class="report-sum-item"><div class="rsi-num">' + (total - done) + '</div><div class="rsi-lab">درساً متبقياً</div></div>' +
+          '<div class="report-sum-item"><div class="rsi-num">' + p + '%</div><div class="rsi-lab">نسبة التقدم</div></div>' +
+        '</div>' +
+
+        '<div class="report-section">' +
+          '<div class="report-section-head">الدروس المكتملة حسب المادة</div>' +
+          '<div class="report-list">' + subjRows + '</div>' +
+        '</div>' +
+
+        '<div class="report-section">' +
+          '<div class="report-section-head">نتائج الألعاب التعليمية 🎮</div>' +
+          '<div class="report-list">' + gameRows + '</div>' +
+        '</div>' +
+
+        '<div class="report-section">' +
+          '<div class="report-section-head">اختبارات المواد 🎯</div>' +
+          '<div class="report-list">' + quizRows + '</div>' +
+        '</div>' +
+
+        '<div class="report-signs">' +
+          '<div class="report-sign"><div class="sign-line"></div><div class="sign-label">توقيع الولي</div></div>' +
+          '<div class="report-sign"><div class="sign-line"></div><div class="sign-label">توقيع المعلم(ة)</div></div>' +
+        '</div>' +
+        '<div class="report-footer">تم إنشاء هذا التقرير من موقع تعلّم — Ta3allam • ' + esc(dateStr) + '</div>' +
+      '</div>';
   }
 
   function viewTools() {
@@ -506,11 +638,13 @@
       return { name: "game", id: decodeURIComponent(parts[1]) };
     }
     if (parts[0] === "about") return { name: "about" };
+    if (parts[0] === "quiz" && parts[1]) return { name: "quiz", id: decodeURIComponent(parts[1]) };
+    if (parts[0] === "report") return { name: "report" };
     return { name: "notfound" };
   }
 
   function setActiveNav(routeName) {
-    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", favorites: "favorites", progress: "progress", tools: "tools", games: "games", game: "games", about: "about" };
+    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", about: "about" };
     var target = map[routeName] || "";
     Array.prototype.forEach.call(document.querySelectorAll(".main-nav a"), function (a) {
       var on = a.getAttribute("data-nav") === target;
@@ -523,15 +657,18 @@
     if (timerId) { clearInterval(timerId); timerId = null; }
     timerRunning = false;
     if (window.TA3ALLAM_GAMES_UI) window.TA3ALLAM_GAMES_UI.cleanup();
+    if (window.TA3ALLAM_QUIZ_UI) window.TA3ALLAM_QUIZ_UI.cleanup();
 
     var r = parseHash();
     var html = "";
     if (r.name === "home") html = viewHome();
     else if (r.name === "subjects") html = viewSubjects();
     else if (r.name === "subject") html = viewSubject(r.id);
+    else if (r.name === "quiz") html = window.TA3ALLAM_QUIZ_UI ? window.TA3ALLAM_QUIZ_UI.shellHtml(r.id, grade) : "";
     else if (r.name === "favorites") html = viewFavorites();
     else if (r.name === "lesson") html = viewLesson(r.id);
     else if (r.name === "progress") html = viewProgress();
+    else if (r.name === "report") html = viewReport();
     else if (r.name === "tools") html = viewTools();
     else if (r.name === "games") html = viewGames();
     else if (r.name === "game") html = viewGame(r.id);
@@ -546,6 +683,7 @@
     if (navToggle) navToggle.setAttribute("aria-expanded", "false");
 
     if (r.name === "game" && window.TA3ALLAM_GAMES_UI) window.TA3ALLAM_GAMES_UI.init(r.id);
+    if (r.name === "quiz" && window.TA3ALLAM_QUIZ_UI) window.TA3ALLAM_QUIZ_UI.init(r.id, grade);
 
     if (r.name === "home") {
       updateHomeResults();
@@ -584,6 +722,18 @@
         }
       });
     }
+    if (r.name === "report") {
+      var rp = document.getElementById("reportPrintBtn");
+      if (rp) rp.addEventListener("click", function () { window.print(); });
+      var sn = document.getElementById("reportStudentName");
+      var disp = document.getElementById("reportStudentNameDisplay");
+      if (sn && disp) {
+        sn.addEventListener("input", function () {
+          try { localStorage.setItem("ta3allam:student:v1", sn.value); } catch (e) {}
+          disp.textContent = sn.value || "التلميذ(ة)";
+        });
+      }
+    }
     if (r.name === "tools") initTools();
   }
 
@@ -597,7 +747,9 @@
     if (r.name === "tools") return "أدواتي";
     if (r.name === "games") return "الألعاب";
     if (r.name === "game" && window.TA3ALLAM_GAMES_UI) return window.TA3ALLAM_GAMES_UI.title(r.id) || "الألعاب";
+    if (r.name === "quiz") return "اختبار نفسك — " + (SUBJECT_BY_ID[r.id] ? SUBJECT_BY_ID[r.id].name : r.id);
     if (r.name === "about") return "عن الموقع";
+    if (r.name === "report") return "تقرير التقدم والشهادة";
     return "الصفحة غير موجودة";
   }
 
