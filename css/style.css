@@ -2547,8 +2547,113 @@ html[data-theme="dark"] .exam-sheet.show-answers .exam-sheet-label { background:
   }
 }
 
+/* ---------- Welcome splash on first visit ---------- */
+body.welcome-open { overflow: hidden; }
+.welcome-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(125, 211, 252, .32) 0, transparent 42%),
+    radial-gradient(circle at 80% 82%, rgba(167, 139, 250, .35) 0, transparent 46%),
+    linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+  animation: welcome-enter .35s ease both, welcome-exit .45s ease 1.75s forwards;
+}
+.welcome-splash.closing { animation: welcome-exit .35s ease forwards; }
+@keyframes welcome-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes welcome-exit { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+.welcome-inner { display: flex; flex-direction: column; align-items: center; padding: 22px; }
+.welcome-logo-wrap { position: relative; margin-bottom: 16px; }
+.welcome-logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .38), transparent 65%);
+  animation: welcome-halo 1.6s ease-in-out .2s infinite;
+  z-index: 0;
+}
+@keyframes welcome-halo {
+  0%, 100% { transform: scale(.85); opacity: .5; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.welcome-logo {
+  position: relative;
+  z-index: 1;
+  width: 108px;
+  height: 108px;
+  border-radius: 30px;
+  box-shadow: 0 22px 50px -10px rgba(0, 0, 0, .5), 0 0 0 8px rgba(255, 255, 255, .12), 0 0 70px rgba(125, 211, 252, .55);
+  animation: welcome-logo-pop .8s cubic-bezier(.34, 1.56, .64, 1) .15s both;
+}
+@keyframes welcome-logo-pop {
+  0% { opacity: 0; transform: scale(.4) rotate(-24deg); }
+  60% { opacity: 1; transform: scale(1.08) rotate(4deg); }
+  80% { transform: scale(.98) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.welcome-spark {
+  position: absolute;
+  z-index: 2;
+  font-size: 1.1rem;
+  color: #fde68a;
+  opacity: 0;
+  animation: welcome-twinkle 1.1s ease-in-out infinite;
+  pointer-events: none;
+}
+.welcome-spark.s1 { top: -16px; right: -24px; animation-delay: .5s; }
+.welcome-spark.s2 { bottom: 2px; left: -28px; font-size: .85rem; color: #bae6fd; animation-delay: .78s; }
+.welcome-spark.s3 { top: 42%; right: -40px; font-size: .7rem; color: #fff; animation-delay: .98s; }
+@keyframes welcome-twinkle {
+  0%, 100% { opacity: 0; transform: scale(.5) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+}
+.welcome-hello {
+  margin: 0;
+  font-size: clamp(1.05rem, 3.4vw, 1.45rem);
+  font-weight: 800;
+  color: #dbeafe;
+  animation: welcome-text-up .55s cubic-bezier(.2, .8, .2, 1) .5s both;
+}
+.welcome-title {
+  margin: 0;
+  font-family: "Cairo", "Tajawal", Tahoma, sans-serif;
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(100deg, #fff 0%, #fff 38%, #7dd3fc 50%, #fff 62%, #fff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .35));
+  animation: welcome-text-up .6s cubic-bezier(.2, .8, .2, 1) .66s both, welcome-shine 1.3s ease .95s both;
+}
+@keyframes welcome-text-up {
+  from { opacity: 0; transform: translateY(18px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes welcome-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+.welcome-sub {
+  margin: 12px 0 0;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #dbeafe;
+  animation: welcome-text-up .55s cubic-bezier(.2, .8, .2, 1) .95s both;
+}
+
 @media print {
-  .site-header, .site-footer, .skip-link, .to-top, .nav-toggle, .no-print { display: none !important; }
+  .site-header, .site-footer, .skip-link, .to-top, .nav-toggle, .welcome-splash, .no-print { display: none !important; }
   body { background: #fff !important; color: #000 !important; background-image: none !important; background-attachment: initial !important; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .report-sheet { border: none; box-shadow: none; border-radius: 0; margin: 0; padding: 0; width: 100%; max-width: 100%; }
@@ -2579,4 +2684,5 @@ html[data-theme="dark"] .exam-sheet.show-answers .exam-sheet-label { background:
     animation: none !important;
     scroll-behavior: auto !important;
   }
+  .welcome-splash { display: none !important; }
 }

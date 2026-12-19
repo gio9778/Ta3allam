@@ -771,6 +771,7 @@
     if (parts[0] === "about") return { name: "about" };
     if (parts[0] === "quiz" && parts[1]) return { name: "quiz", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "report") return { name: "report" };
+    if (parts[0] === "ai") return { name: "ai", lessonId: parts[1] ? decodeURIComponent(parts[1]) : "" };
     if (parts[0] === "exams") return { name: "exams" };
     if (parts[0] === "exam" && parts[1]) {
       var en = parseInt(parts[1], 10);
@@ -781,7 +782,7 @@
   }
 
   function setActiveNav(routeName) {
-    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", exams: "exams", exam: "exams", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", about: "about" };
+    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", exams: "exams", exam: "exams", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", ai: "ai", about: "about" };
     var target = map[routeName] || "";
     Array.prototype.forEach.call(document.querySelectorAll(".main-nav a"), function (a) {
       var on = a.getAttribute("data-nav") === target;
@@ -795,8 +796,16 @@
     timerRunning = false;
     if (window.TA3ALLAM_GAMES_UI) window.TA3ALLAM_GAMES_UI.cleanup();
     if (window.TA3ALLAM_QUIZ_UI) window.TA3ALLAM_QUIZ_UI.cleanup();
+    if (window.TA3ALLAM_AI_UI) window.TA3ALLAM_AI_UI.cleanup();
 
     var r = parseHash();
+    var aiCtx = null;
+    if (r.name === "ai") {
+      var aiLesson = r.lessonId && LESSON_BY_ID[r.lessonId] ? LESSON_BY_ID[r.lessonId] : null;
+      aiCtx = aiLesson
+        ? { lessonId: aiLesson.id, lessonTitle: aiLesson.title, subjectId: aiLesson.subject }
+        : { lessonId: r.lessonId || "", lessonTitle: "", subjectId: "" };
+    }
     var html = "";
     if (r.name === "home") html = viewHome();
     else if (r.name === "subjects") html = viewSubjects();
@@ -811,6 +820,7 @@
     else if (r.name === "tools") html = viewTools();
     else if (r.name === "games") html = viewGames();
     else if (r.name === "game") html = viewGame(r.id);
+    else if (r.name === "ai") html = window.TA3ALLAM_AI_UI ? window.TA3ALLAM_AI_UI.shellHtml(grade, aiCtx) : "";
     else if (r.name === "about") html = viewAbout();
     else html = viewNotFound();
 
@@ -823,6 +833,7 @@
 
     if (r.name === "game" && window.TA3ALLAM_GAMES_UI) window.TA3ALLAM_GAMES_UI.init(r.id);
     if (r.name === "quiz" && window.TA3ALLAM_QUIZ_UI) window.TA3ALLAM_QUIZ_UI.init(r.id, grade);
+    if (r.name === "ai" && window.TA3ALLAM_AI_UI) window.TA3ALLAM_AI_UI.init(grade, aiCtx);
 
     if (r.name === "home") {
       updateHomeResults();
@@ -891,6 +902,7 @@
     if (r.name === "games") return "الألعاب";
     if (r.name === "game" && window.TA3ALLAM_GAMES_UI) return window.TA3ALLAM_GAMES_UI.title(r.id) || "الألعاب";
     if (r.name === "quiz") return "اختبار نفسك — " + (SUBJECT_BY_ID[r.id] ? SUBJECT_BY_ID[r.id].name : r.id);
+    if (r.name === "ai") return "الذكاء الاصطناعي";
     if (r.name === "about") return "عن الموقع";
     if (r.name === "report") return "تقرير التقدم والشهادة";
     if (r.name === "exams") return "الامتحانات";
@@ -1048,7 +1060,36 @@
     });
   }
 
+  // welcome splash on the first visit in this browser session
+  function initWelcome() {
+    var splash = document.getElementById("welcomeSplash");
+    if (!splash) return;
+    var KEY = "ta3allam:welcome:v1";
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (seen || reduce) { if (splash.parentNode) splash.parentNode.removeChild(splash); return; }
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    if (document.body) document.body.classList.add("welcome-open");
+    var done = false;
+    function onKey(e) {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") close();
+    }
+    function close() {
+      if (done) return;
+      done = true;
+      if (window.removeEventListener) window.removeEventListener("keydown", onKey);
+      if (document.body) document.body.classList.remove("welcome-open");
+      splash.classList.add("closing");
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 400);
+    }
+    splash.addEventListener("click", close);
+    window.addEventListener("keydown", onKey);
+    setTimeout(close, 2350);
+  }
+
   // initial theme + grade select + render
+  initWelcome();
   initTheme();
   initGradeSelect();
   if (!location.hash) location.hash = "#/";
