@@ -1,0 +1,3602 @@
+[
+  {
+    "grade": 1,
+    "exam": 1,
+    "mode": "subject",
+    "subjects": [
+      "arabic"
+    ],
+    "lessons": [
+      {
+        "code": "AR1",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 1,
+        "title": "اللغة العربية الدرس01 حرف الدال",
+        "pdf": "pdf/grade-1/arabic-01.pdf"
+      },
+      {
+        "code": "AR2",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 2,
+        "title": "اللغة العربية الدرس02 حرف الميم",
+        "pdf": "pdf/grade-1/arabic-02.pdf"
+      },
+      {
+        "code": "AR3",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 3,
+        "title": "اللغة العربية الدرس03 حرف الراء",
+        "pdf": "pdf/grade-1/arabic-03.pdf"
+      },
+      {
+        "code": "AR4",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 4,
+        "title": "اللغة العربية الدرس04 حرف الباء",
+        "pdf": "pdf/grade-1/arabic-04.pdf"
+      },
+      {
+        "code": "AR5",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 5,
+        "title": "اللغة العربية الدرس05 حرف السين",
+        "pdf": "pdf/grade-1/arabic-05.pdf"
+      },
+      {
+        "code": "AR6",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 6,
+        "title": "اللغة العربية الدرس06 حرف الفاء",
+        "pdf": "pdf/grade-1/arabic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 2,
+    "mode": "subject",
+    "subjects": [
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "MA3",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 3,
+        "title": "الرياضيات الدرس03 الأعداد من 1 إلى 5",
+        "pdf": "pdf/grade-1/math-03.pdf"
+      },
+      {
+        "code": "MA4",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 4,
+        "title": "الرياضيات الدرس04 مقارنة وترتيب الأعداد من 1 إلى 5",
+        "pdf": "pdf/grade-1/math-04.pdf"
+      },
+      {
+        "code": "MA7",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 7,
+        "title": "الرياضيات الدرس07 الأعداد من 6 إلى 9",
+        "pdf": "pdf/grade-1/math-07.pdf"
+      },
+      {
+        "code": "MA8",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 8,
+        "title": "الرياضيات الدرس08 مقارنة وترتيب الأعداد من 1 إلى 9",
+        "pdf": "pdf/grade-1/math-08.pdf"
+      },
+      {
+        "code": "MA9",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 9,
+        "title": "الرياضيات الدرس09 جمع عددين لا يفوق مجموعهما 9",
+        "pdf": "pdf/grade-1/math-09.pdf"
+      },
+      {
+        "code": "MA11",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 11,
+        "title": "الرياضيات الدرس11 العددان 0 و10",
+        "pdf": "pdf/grade-1/math-11.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 3,
+    "mode": "subject",
+    "subjects": [
+      "french"
+    ],
+    "lessons": [
+      {
+        "code": "FR1",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 1,
+        "title": "Lecon 01 Le son m",
+        "pdf": "pdf/grade-1/french-01.pdf"
+      },
+      {
+        "code": "FR2",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 2,
+        "title": "Lecon 02 Le son a",
+        "pdf": "pdf/grade-1/french-02.pdf"
+      },
+      {
+        "code": "FR3",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 3,
+        "title": "Lecon 06 Le son o",
+        "pdf": "pdf/grade-1/french-03.pdf"
+      },
+      {
+        "code": "FR4",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 4,
+        "title": "Lecon 04 Le son b",
+        "pdf": "pdf/grade-1/french-04.pdf"
+      },
+      {
+        "code": "FR5",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 5,
+        "title": "Lecon 05 Le son l",
+        "pdf": "pdf/grade-1/french-05.pdf"
+      },
+      {
+        "code": "FR6",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 6,
+        "title": "Lecon 03 Le son i",
+        "pdf": "pdf/grade-1/french-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 4,
+    "mode": "subject",
+    "subjects": [
+      "islamic"
+    ],
+    "lessons": [
+      {
+        "code": "IS1",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 1,
+        "title": "التربية الإسلامية الدرس01 سورة الفاتحة",
+        "pdf": "pdf/grade-1/islamic-01.pdf"
+      },
+      {
+        "code": "IS2",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 2,
+        "title": "التربية الإسلامية الدرس02 الله ربي",
+        "pdf": "pdf/grade-1/islamic-02.pdf"
+      },
+      {
+        "code": "IS3",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 3,
+        "title": "التربية الإسلامية الدرس03 محمد نبيي",
+        "pdf": "pdf/grade-1/islamic-03.pdf"
+      },
+      {
+        "code": "IS4",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 4,
+        "title": "التربية الإسلامية الدرس04 أعبد الله على هدي رسول الله",
+        "pdf": "pdf/grade-1/islamic-04.pdf"
+      },
+      {
+        "code": "IS5",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 5,
+        "title": "التربية الإسلامية الدرس05 أوحد الله",
+        "pdf": "pdf/grade-1/islamic-05.pdf"
+      },
+      {
+        "code": "IS6",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 6,
+        "title": "التربية الإسلامية الدرس06 أنفع ولا أضر",
+        "pdf": "pdf/grade-1/islamic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 5,
+    "mode": "subject",
+    "subjects": [
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "SC1",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 1,
+        "title": "النشاط العلمي الدرس01 ألمس الأشياء",
+        "pdf": "pdf/grade-1/science-01.pdf"
+      },
+      {
+        "code": "SC2",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 2,
+        "title": "النشاط العلمي الدرس02 أبصر وأسمع",
+        "pdf": "pdf/grade-1/science-02.pdf"
+      },
+      {
+        "code": "SC3",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 3,
+        "title": "النشاط العلمي الدرس03 أتذوق وأشم",
+        "pdf": "pdf/grade-1/science-03.pdf"
+      },
+      {
+        "code": "SC4",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 4,
+        "title": "النشاط العلمي الدرس04 أستطيع أن أتحرك وأتنقل",
+        "pdf": "pdf/grade-1/science-04.pdf"
+      },
+      {
+        "code": "SC5",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 5,
+        "title": "النشاط العلمي الدرس05 أنا أتنفس",
+        "pdf": "pdf/grade-1/science-05.pdf"
+      },
+      {
+        "code": "SC6",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 6,
+        "title": "النشاط العلمي الدرس06 أنا أتغذى",
+        "pdf": "pdf/grade-1/science-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 6,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "AR7",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 7,
+        "title": "اللغة العربية الدرس07 حرف اللام",
+        "pdf": "pdf/grade-1/arabic-07.pdf"
+      },
+      {
+        "code": "AR8",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 8,
+        "title": "اللغة العربية الدرس08 حرف الصاد",
+        "pdf": "pdf/grade-1/arabic-08.pdf"
+      },
+      {
+        "code": "AR9",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 9,
+        "title": "اللغة العربية الدرس09 حرفا الذال والزاي",
+        "pdf": "pdf/grade-1/arabic-09.pdf"
+      },
+      {
+        "code": "MA13",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 13,
+        "title": "الرياضيات الدرس13 الأعداد من 11 إلى 20",
+        "pdf": "pdf/grade-1/math-13.pdf"
+      },
+      {
+        "code": "MA14",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 14,
+        "title": "الرياضيات الدرس14 مقارنة وترتيب الأعداد من 0 إلى 20",
+        "pdf": "pdf/grade-1/math-14.pdf"
+      },
+      {
+        "code": "MA16",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 16,
+        "title": "الرياضيات الدرس16 الجمع في نطاق الأعداد من 0 إلى 20",
+        "pdf": "pdf/grade-1/math-16.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 7,
+    "mode": "mixed",
+    "subjects": [
+      "islamic",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "IS7",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 7,
+        "title": "التربية الإسلامية الدرس07 سورة التين",
+        "pdf": "pdf/grade-1/islamic-07.pdf"
+      },
+      {
+        "code": "IS8",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 8,
+        "title": "التربية الإسلامية الدرس08 الله خلقني وسواني",
+        "pdf": "pdf/grade-1/islamic-08.pdf"
+      },
+      {
+        "code": "IS9",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 9,
+        "title": "التربية الإسلامية الدرس09 سورة قريش",
+        "pdf": "pdf/grade-1/islamic-09.pdf"
+      },
+      {
+        "code": "SC7",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 7,
+        "title": "النشاط العلمي الدرس07 جسمي ينمو",
+        "pdf": "pdf/grade-1/science-07.pdf"
+      },
+      {
+        "code": "SC8",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 8,
+        "title": "النشاط العلمي الدرس08 صحتي في غذائي",
+        "pdf": "pdf/grade-1/science-08.pdf"
+      },
+      {
+        "code": "SC9",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 9,
+        "title": "النشاط العلمي الدرس09 كيف أكون في صحة جيدة",
+        "pdf": "pdf/grade-1/science-09.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 8,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "AR10",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 10,
+        "title": "اللغة العربية الدرس10 حرفا الطاء والضاد",
+        "pdf": "pdf/grade-1/arabic-10.pdf"
+      },
+      {
+        "code": "AR11",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 11,
+        "title": "اللغة العربية الدرس11 حرفا النون والعين",
+        "pdf": "pdf/grade-1/arabic-11.pdf"
+      },
+      {
+        "code": "FR7",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 7,
+        "title": "Lecon 08 Le son e",
+        "pdf": "pdf/grade-1/french-07.pdf"
+      },
+      {
+        "code": "FR8",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 8,
+        "title": "Lecon 07 Le son n",
+        "pdf": "pdf/grade-1/french-08.pdf"
+      },
+      {
+        "code": "FR12",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 12,
+        "title": "Lecon 12 Le son p",
+        "pdf": "pdf/grade-1/french-12.pdf"
+      },
+      {
+        "code": "MA15",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 15,
+        "title": "الرياضيات الدرس15 المجسمات والأشكال الهندسية",
+        "pdf": "pdf/grade-1/math-15.pdf"
+      },
+      {
+        "code": "MA17",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 17,
+        "title": "الرياضيات الدرس17 الأعداد من 21 إلى 50",
+        "pdf": "pdf/grade-1/math-17.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 9,
+    "mode": "mixed",
+    "subjects": [
+      "islamic",
+      "science",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "IS10",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 10,
+        "title": "التربية الإسلامية الدرس10 مولد الرسول",
+        "pdf": "pdf/grade-1/islamic-10.pdf"
+      },
+      {
+        "code": "IS11",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 11,
+        "title": "التربية الإسلامية الدرس11 أستعد للوضوء",
+        "pdf": "pdf/grade-1/islamic-11.pdf"
+      },
+      {
+        "code": "SC10",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 10,
+        "title": "النشاط العلمي الدرس10 الماء في حياتي",
+        "pdf": "pdf/grade-1/science-10.pdf"
+      },
+      {
+        "code": "SC11",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 11,
+        "title": "النشاط العلمي الدرس11 النباتات في محيطي",
+        "pdf": "pdf/grade-1/science-11.pdf"
+      },
+      {
+        "code": "MA18",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 18,
+        "title": "الرياضيات الدرس18 تعرف الأعداد من 51 إلى 99",
+        "pdf": "pdf/grade-1/math-18.pdf"
+      },
+      {
+        "code": "MA19",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 19,
+        "title": "الرياضيات الدرس19 مقارنة الأعداد من 0 إلى 99",
+        "pdf": "pdf/grade-1/math-19.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 1,
+    "exam": 10,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "islamic",
+      "math",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "AR12",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 12,
+        "title": "اللغة العربية الدرس12 حرفا التاء والظاء",
+        "pdf": "pdf/grade-1/arabic-12.pdf"
+      },
+      {
+        "code": "FR9",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 9,
+        "title": "Lecon 10 Le son u",
+        "pdf": "pdf/grade-1/french-09.pdf"
+      },
+      {
+        "code": "FR10",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 10,
+        "title": "Lecon 09 Le son d",
+        "pdf": "pdf/grade-1/french-10.pdf"
+      },
+      {
+        "code": "FR11",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 11,
+        "title": "Lecon 11 Le son t",
+        "pdf": "pdf/grade-1/french-11.pdf"
+      },
+      {
+        "code": "IS12",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 12,
+        "title": "التربية الإسلامية الدرس12 أحب الله ورسوله",
+        "pdf": "pdf/grade-1/islamic-12.pdf"
+      },
+      {
+        "code": "MA20",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 20,
+        "title": "الرياضيات الدرس20 استعمال المسطرة",
+        "pdf": "pdf/grade-1/math-20.pdf"
+      },
+      {
+        "code": "SC12",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 12,
+        "title": "النشاط العلمي الدرس12 متى يأتي الربيع",
+        "pdf": "pdf/grade-1/science-12.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 1,
+    "mode": "subject",
+    "subjects": [
+      "arabic"
+    ],
+    "lessons": [
+      {
+        "code": "AR1",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 1,
+        "title": "الإملاء الدرس01 الباء والنون",
+        "pdf": "pdf/grade-2/arabic-01.pdf"
+      },
+      {
+        "code": "AR2",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 2,
+        "title": "الإملاء الدرس02 التاء والياء",
+        "pdf": "pdf/grade-2/arabic-02.pdf"
+      },
+      {
+        "code": "AR3",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 3,
+        "title": "الإملاء الدرس03 العين والغين",
+        "pdf": "pdf/grade-2/arabic-03.pdf"
+      },
+      {
+        "code": "AR4",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 4,
+        "title": "الإملاء الدرس04 الفاء والقاف",
+        "pdf": "pdf/grade-2/arabic-04.pdf"
+      },
+      {
+        "code": "AR5",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 5,
+        "title": "الإملاء الدرس05 السين والشين",
+        "pdf": "pdf/grade-2/arabic-05.pdf"
+      },
+      {
+        "code": "AR6",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 6,
+        "title": "الإملاء الدرس06 الظاء والطاء",
+        "pdf": "pdf/grade-2/arabic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 2,
+    "mode": "subject",
+    "subjects": [
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "MA1",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 1,
+        "title": "الرياضيات الدرس01 الأعداد من 0 إلى 99",
+        "pdf": "pdf/grade-2/math-01.pdf"
+      },
+      {
+        "code": "MA2",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 2,
+        "title": "الرياضيات الدرس02 تعرف العدد 100",
+        "pdf": "pdf/grade-2/math-02.pdf"
+      },
+      {
+        "code": "MA4",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 4,
+        "title": "الرياضيات الدرس04 الأعداد من 101 إلى 999",
+        "pdf": "pdf/grade-2/math-04.pdf"
+      },
+      {
+        "code": "MA5",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 5,
+        "title": "الرياضيات الدرس05 مقارنة الأعداد من 0 إلى 999 وترتيبها",
+        "pdf": "pdf/grade-2/math-05.pdf"
+      },
+      {
+        "code": "MA7",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 7,
+        "title": "الرياضيات الدرس07 التقنية الاعتيادية للجمع 0 إلى 999",
+        "pdf": "pdf/grade-2/math-07.pdf"
+      },
+      {
+        "code": "MA8",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 8,
+        "title": "الرياضيات الدرس08 الطرح بدون احتفاظ 0 إلى 999",
+        "pdf": "pdf/grade-2/math-08.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 3,
+    "mode": "subject",
+    "subjects": [
+      "french"
+    ],
+    "lessons": [
+      {
+        "code": "FR1",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 1,
+        "title": "Lecon 01 Les lettres m et a",
+        "pdf": "pdf/grade-2/french-01.pdf"
+      },
+      {
+        "code": "FR2",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 2,
+        "title": "Lecon 03 Les lettres l et o",
+        "pdf": "pdf/grade-2/french-02.pdf"
+      },
+      {
+        "code": "FR3",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 3,
+        "title": "Lecon 02 Les lettres i et b",
+        "pdf": "pdf/grade-2/french-03.pdf"
+      },
+      {
+        "code": "FR4",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 4,
+        "title": "Lecon 04 Les lettres n et e",
+        "pdf": "pdf/grade-2/french-04.pdf"
+      },
+      {
+        "code": "FR5",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 5,
+        "title": "Lecon 06 Les lettres t et p",
+        "pdf": "pdf/grade-2/french-05.pdf"
+      },
+      {
+        "code": "FR6",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 6,
+        "title": "Lecon 05 Les lettres d et u",
+        "pdf": "pdf/grade-2/french-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 4,
+    "mode": "subject",
+    "subjects": [
+      "islamic"
+    ],
+    "lessons": [
+      {
+        "code": "IS1",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 1,
+        "title": "التربية الإسلامية الدرس01 سورة الفاتحة",
+        "pdf": "pdf/grade-2/islamic-01.pdf"
+      },
+      {
+        "code": "IS2",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 2,
+        "title": "التربية الإسلامية الدرس02 الله رب العالمين الواحد الخالق الحافظ",
+        "pdf": "pdf/grade-2/islamic-02.pdf"
+      },
+      {
+        "code": "IS3",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 3,
+        "title": "التربية الإسلامية الدرس03 سورة الفيل",
+        "pdf": "pdf/grade-2/islamic-03.pdf"
+      },
+      {
+        "code": "IS4",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 4,
+        "title": "التربية الإسلامية الدرس04 مولد الرسول ونشأته",
+        "pdf": "pdf/grade-2/islamic-04.pdf"
+      },
+      {
+        "code": "IS5",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 5,
+        "title": "التربية الإسلامية الدرس05 سورة قريش",
+        "pdf": "pdf/grade-2/islamic-05.pdf"
+      },
+      {
+        "code": "IS6",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 6,
+        "title": "التربية الإسلامية الدرس06 أتوضأ عمليا",
+        "pdf": "pdf/grade-2/islamic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 5,
+    "mode": "subject",
+    "subjects": [
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "SC1",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 1,
+        "title": "النشاط العلمي الدرس01 حاسة اللمس البارد والساخن",
+        "pdf": "pdf/grade-2/science-01.pdf"
+      },
+      {
+        "code": "SC2",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 2,
+        "title": "النشاط العلمي الدرس02 بالسمع أميز الأصوات",
+        "pdf": "pdf/grade-2/science-02.pdf"
+      },
+      {
+        "code": "SC3",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 3,
+        "title": "النشاط العلمي الدرس03 حواسي في خدمتي وتحفظني من الأخطار",
+        "pdf": "pdf/grade-2/science-03.pdf"
+      },
+      {
+        "code": "SC4",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 4,
+        "title": "النشاط العلمي الدرس04 وقاية الحواس",
+        "pdf": "pdf/grade-2/science-04.pdf"
+      },
+      {
+        "code": "SC5",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 5,
+        "title": "النشاط العلمي الدرس05 أهم مفاصل جسمي والحركة",
+        "pdf": "pdf/grade-2/science-05.pdf"
+      },
+      {
+        "code": "SC6",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 6,
+        "title": "النشاط العلمي الدرس06 الرياضة وتوقيت الوجبات",
+        "pdf": "pdf/grade-2/science-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 6,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "AR7",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 7,
+        "title": "الإملاء الدرس07 الصاد والضاد",
+        "pdf": "pdf/grade-2/arabic-07.pdf"
+      },
+      {
+        "code": "AR8",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 8,
+        "title": "الإملاء الدرس08 الراء والزاي",
+        "pdf": "pdf/grade-2/arabic-08.pdf"
+      },
+      {
+        "code": "AR9",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 9,
+        "title": "الإملاء الدرس09 ال القمرية",
+        "pdf": "pdf/grade-2/arabic-09.pdf"
+      },
+      {
+        "code": "MA9",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 9,
+        "title": "الرياضيات الدرس09 تقدير وقياس الكتل g kg",
+        "pdf": "pdf/grade-2/math-09.pdf"
+      },
+      {
+        "code": "MA11",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 11,
+        "title": "الرياضيات الدرس11 الضرب",
+        "pdf": "pdf/grade-2/math-11.pdf"
+      },
+      {
+        "code": "MA12",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 12,
+        "title": "الرياضيات الدرس12 خاصية الضرب في 2 و5 و10",
+        "pdf": "pdf/grade-2/math-12.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 7,
+    "mode": "mixed",
+    "subjects": [
+      "islamic",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "IS7",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 7,
+        "title": "التربية الإسلامية الدرس07 لا أشرك بربي أحدا",
+        "pdf": "pdf/grade-2/islamic-07.pdf"
+      },
+      {
+        "code": "IS8",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 8,
+        "title": "التربية الإسلامية الدرس08 الطهور شطر الإيمان",
+        "pdf": "pdf/grade-2/islamic-08.pdf"
+      },
+      {
+        "code": "IS9",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 9,
+        "title": "التربية الإسلامية الدرس09 سورة الشرح",
+        "pdf": "pdf/grade-2/islamic-09.pdf"
+      },
+      {
+        "code": "SC7",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 7,
+        "title": "النشاط العلمي الدرس07 تنوع أسناني ودورها",
+        "pdf": "pdf/grade-2/science-07.pdf"
+      },
+      {
+        "code": "SC8",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 8,
+        "title": "النشاط العلمي الدرس08 أحافظ على سلامة أسناني",
+        "pdf": "pdf/grade-2/science-08.pdf"
+      },
+      {
+        "code": "SC9",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 9,
+        "title": "النشاط العلمي الدرس09 حدوث الصوت وانتشاره",
+        "pdf": "pdf/grade-2/science-09.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 8,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "AR10",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 10,
+        "title": "الإملاء الدرس10 ال الشمسية",
+        "pdf": "pdf/grade-2/arabic-10.pdf"
+      },
+      {
+        "code": "AR11",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 11,
+        "title": "الإملاء الدرس11 همزتا الوصل والقطع",
+        "pdf": "pdf/grade-2/arabic-11.pdf"
+      },
+      {
+        "code": "FR7",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 7,
+        "title": "Lecon 07 Les lettres h et r",
+        "pdf": "pdf/grade-2/french-07.pdf"
+      },
+      {
+        "code": "FR8",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 8,
+        "title": "Lecon 10 Les lettres k et c ca co cu",
+        "pdf": "pdf/grade-2/french-08.pdf"
+      },
+      {
+        "code": "FR11",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 11,
+        "title": "Lecon 11 Les lettres z et g ge gi",
+        "pdf": "pdf/grade-2/french-11.pdf"
+      },
+      {
+        "code": "MA13",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 13,
+        "title": "الرياضيات الدرس13 الضرب في 3 و4",
+        "pdf": "pdf/grade-2/math-13.pdf"
+      },
+      {
+        "code": "MA15",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 15,
+        "title": "الرياضيات الدرس15 الضرب في 6 و7",
+        "pdf": "pdf/grade-2/math-15.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 9,
+    "mode": "mixed",
+    "subjects": [
+      "islamic",
+      "science",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "IS10",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 10,
+        "title": "التربية الإسلامية الدرس10 الله يهديني الهادي",
+        "pdf": "pdf/grade-2/islamic-10.pdf"
+      },
+      {
+        "code": "IS11",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 11,
+        "title": "التربية الإسلامية الدرس11 سورة الهمزة",
+        "pdf": "pdf/grade-2/islamic-11.pdf"
+      },
+      {
+        "code": "SC10",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 10,
+        "title": "النشاط العلمي الدرس10 شدة الصوت والضجيج",
+        "pdf": "pdf/grade-2/science-10.pdf"
+      },
+      {
+        "code": "SC11",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 11,
+        "title": "النشاط العلمي الدرس11 مفعول القوة",
+        "pdf": "pdf/grade-2/science-11.pdf"
+      },
+      {
+        "code": "MA14",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 14,
+        "title": "الرياضيات الدرس14 التنقل على الشبكة",
+        "pdf": "pdf/grade-2/math-14.pdf"
+      },
+      {
+        "code": "MA18",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 18,
+        "title": "الرياضيات الدرس18 قراءة الساعة العقربية والرقمية",
+        "pdf": "pdf/grade-2/math-18.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 2,
+    "exam": 10,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "islamic",
+      "math",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "AR12",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 12,
+        "title": "الإملاء الدرس12 الهمزة في الوسط",
+        "pdf": "pdf/grade-2/arabic-12.pdf"
+      },
+      {
+        "code": "FR9",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 9,
+        "title": "Lecon 09 Les lettres s ss c ce ci",
+        "pdf": "pdf/grade-2/french-09.pdf"
+      },
+      {
+        "code": "FR10",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 10,
+        "title": "Lecon 08 Les lettres f et v",
+        "pdf": "pdf/grade-2/french-10.pdf"
+      },
+      {
+        "code": "FR12",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 12,
+        "title": "Lecon 12 Les lettres j et x",
+        "pdf": "pdf/grade-2/french-12.pdf"
+      },
+      {
+        "code": "IS12",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 12,
+        "title": "التربية الإسلامية الدرس12 الرسول المطهر",
+        "pdf": "pdf/grade-2/islamic-12.pdf"
+      },
+      {
+        "code": "MA19",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 19,
+        "title": "الرياضيات الدرس19 التقنية الاعتيادية للضرب 1",
+        "pdf": "pdf/grade-2/math-19.pdf"
+      },
+      {
+        "code": "SC12",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 12,
+        "title": "النشاط العلمي الدرس12 حركة صعود وسقوط وأنواع القوى",
+        "pdf": "pdf/grade-2/science-12.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 1,
+    "mode": "subject",
+    "subjects": [
+      "arabic"
+    ],
+    "lessons": [
+      {
+        "code": "AR1",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 1,
+        "title": "الظواهر اللغوية الدرس01 أقسام الكلمة الفعل والفاعل ال",
+        "pdf": "pdf/grade-3/arabic-01.pdf"
+      },
+      {
+        "code": "AR2",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 2,
+        "title": "الظواهر اللغوية الدرس02 الماضي المفعول به للـ",
+        "pdf": "pdf/grade-3/arabic-02.pdf"
+      },
+      {
+        "code": "AR3",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 3,
+        "title": "الظواهر اللغوية الدرس03 ضمائر المفرد المبتدأ والخبر الألف",
+        "pdf": "pdf/grade-3/arabic-03.pdf"
+      },
+      {
+        "code": "AR4",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 4,
+        "title": "الظواهر اللغوية الدرس04 المضارع الفاعل الظاهر التاء المربوطة",
+        "pdf": "pdf/grade-3/arabic-04.pdf"
+      },
+      {
+        "code": "AR5",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 5,
+        "title": "الظواهر اللغوية الدرس05 الأمر الفاعل الضمير التاء المبسوطة",
+        "pdf": "pdf/grade-3/arabic-05.pdf"
+      },
+      {
+        "code": "AR6",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 6,
+        "title": "الظواهر اللغوية الدرس06 ضمائر المثنى كان همزة الوصل",
+        "pdf": "pdf/grade-3/arabic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 2,
+    "mode": "subject",
+    "subjects": [
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "MA1",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 1,
+        "title": "الرياضيات الدرس01 الأعداد من 0 إلى 999",
+        "pdf": "pdf/grade-3/math-01.pdf"
+      },
+      {
+        "code": "MA2",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 2,
+        "title": "الرياضيات الدرس02 الجمع والطرح من 0 إلى 999",
+        "pdf": "pdf/grade-3/math-02.pdf"
+      },
+      {
+        "code": "MA3",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 3,
+        "title": "الرياضيات الدرس03 التوازي والتعامد",
+        "pdf": "pdf/grade-3/math-03.pdf"
+      },
+      {
+        "code": "MA4",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 4,
+        "title": "الرياضيات الدرس04 الضرب في عدد من رقم واحد",
+        "pdf": "pdf/grade-3/math-04.pdf"
+      },
+      {
+        "code": "MA5",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 5,
+        "title": "الرياضيات الدرس05 قياس الأطوال",
+        "pdf": "pdf/grade-3/math-05.pdf"
+      },
+      {
+        "code": "MA7",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 7,
+        "title": "الرياضيات الدرس07 الزوايا",
+        "pdf": "pdf/grade-3/math-07.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 3,
+    "mode": "subject",
+    "subjects": [
+      "french"
+    ],
+    "lessons": [
+      {
+        "code": "FR1",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 1,
+        "title": "Lecon 01 Les sons simples",
+        "pdf": "pdf/grade-3/french-01.pdf"
+      },
+      {
+        "code": "FR2",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 2,
+        "title": "Lecon 04 Les sons e ou ai",
+        "pdf": "pdf/grade-3/french-02.pdf"
+      },
+      {
+        "code": "FR3",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 3,
+        "title": "Lecon 03 Communication Unite 1",
+        "pdf": "pdf/grade-3/french-03.pdf"
+      },
+      {
+        "code": "FR4",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 4,
+        "title": "Lecon 02 Les sons c g s",
+        "pdf": "pdf/grade-3/french-04.pdf"
+      },
+      {
+        "code": "FR5",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 5,
+        "title": "Lecon 05 Les sons an on au",
+        "pdf": "pdf/grade-3/french-05.pdf"
+      },
+      {
+        "code": "FR6",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 6,
+        "title": "Lecon 06 Communication Unite 2",
+        "pdf": "pdf/grade-3/french-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 4,
+    "mode": "subject",
+    "subjects": [
+      "islamic"
+    ],
+    "lessons": [
+      {
+        "code": "IS1",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 1,
+        "title": "التربية الإسلامية الدرس01 سورة الشرح",
+        "pdf": "pdf/grade-3/islamic-01.pdf"
+      },
+      {
+        "code": "IS2",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 2,
+        "title": "التربية الإسلامية الدرس02 الله العظيم الغني الرزاق",
+        "pdf": "pdf/grade-3/islamic-02.pdf"
+      },
+      {
+        "code": "IS3",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 3,
+        "title": "التربية الإسلامية الدرس03 سورة العصر",
+        "pdf": "pdf/grade-3/islamic-03.pdf"
+      },
+      {
+        "code": "IS4",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 4,
+        "title": "التربية الإسلامية الدرس04 الرسول طفلا",
+        "pdf": "pdf/grade-3/islamic-04.pdf"
+      },
+      {
+        "code": "IS5",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 5,
+        "title": "التربية الإسلامية الدرس05 سورة النصر",
+        "pdf": "pdf/grade-3/islamic-05.pdf"
+      },
+      {
+        "code": "IS6",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 6,
+        "title": "التربية الإسلامية الدرس06 فرائض الوضوء",
+        "pdf": "pdf/grade-3/islamic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 5,
+    "mode": "subject",
+    "subjects": [
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "SC1",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 1,
+        "title": "النشاط العلمي الدرس01 مسار الهواء وأثر التلوث",
+        "pdf": "pdf/grade-3/science-01.pdf"
+      },
+      {
+        "code": "SC2",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 2,
+        "title": "النشاط العلمي الدرس02 مصادر الأغذية والوجبة المتوازنة",
+        "pdf": "pdf/grade-3/science-02.pdf"
+      },
+      {
+        "code": "SC3",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 3,
+        "title": "النشاط العلمي الدرس03 الطاقة والأغذية الضارة",
+        "pdf": "pdf/grade-3/science-03.pdf"
+      },
+      {
+        "code": "SC4",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 4,
+        "title": "النشاط العلمي الدرس04 السلوكات الصحية",
+        "pdf": "pdf/grade-3/science-04.pdf"
+      },
+      {
+        "code": "SC5",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 5,
+        "title": "النشاط العلمي الدرس05 خاصيات الهواء والاحتراق",
+        "pdf": "pdf/grade-3/science-05.pdf"
+      },
+      {
+        "code": "SC6",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 6,
+        "title": "النشاط العلمي الدرس06 احتراق الفحم وخاصيات الفلزات",
+        "pdf": "pdf/grade-3/science-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 6,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "AR7",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 7,
+        "title": "الظواهر اللغوية الدرس07 المهموز المفعول فيه همزة القطع",
+        "pdf": "pdf/grade-3/arabic-07.pdf"
+      },
+      {
+        "code": "AR8",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 8,
+        "title": "الظواهر اللغوية الدرس08 المضعف المفعول المطلق الهمزة المتوسطة",
+        "pdf": "pdf/grade-3/arabic-08.pdf"
+      },
+      {
+        "code": "FR7",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 7,
+        "title": "Lecon 09 Communication Unite 3",
+        "pdf": "pdf/grade-3/french-07.pdf"
+      },
+      {
+        "code": "FR8",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 8,
+        "title": "Lecon 08 Les sons in ette",
+        "pdf": "pdf/grade-3/french-08.pdf"
+      },
+      {
+        "code": "MA8",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 8,
+        "title": "الرياضيات الدرس08 الجمع من 0 إلى 9999",
+        "pdf": "pdf/grade-3/math-08.pdf"
+      },
+      {
+        "code": "MA9",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 9,
+        "title": "الرياضيات الدرس09 الطرح من 0 إلى 9999",
+        "pdf": "pdf/grade-3/math-09.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 7,
+    "mode": "mixed",
+    "subjects": [
+      "islamic",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "IS7",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 7,
+        "title": "التربية الإسلامية الدرس07 أحفظ نفسي وأرعى حقوق غيري",
+        "pdf": "pdf/grade-3/islamic-07.pdf"
+      },
+      {
+        "code": "IS8",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 8,
+        "title": "التربية الإسلامية الدرس08 أميط الأذى عن الطريق",
+        "pdf": "pdf/grade-3/islamic-08.pdf"
+      },
+      {
+        "code": "IS9",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 9,
+        "title": "التربية الإسلامية الدرس09 سورة الانفطار",
+        "pdf": "pdf/grade-3/islamic-09.pdf"
+      },
+      {
+        "code": "SC7",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 7,
+        "title": "النشاط العلمي الدرس07 الخلائط وفصل المكونات",
+        "pdf": "pdf/grade-3/science-07.pdf"
+      },
+      {
+        "code": "SC8",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 8,
+        "title": "النشاط العلمي الدرس08 هل يذيب الماء جميع المواد",
+        "pdf": "pdf/grade-3/science-08.pdf"
+      },
+      {
+        "code": "SC9",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 9,
+        "title": "النشاط العلمي الدرس09 مميزات الكائن الحي ومجموعاته",
+        "pdf": "pdf/grade-3/science-09.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 8,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "AR9",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 9,
+        "title": "الظواهر اللغوية الدرس09 ضمائر الجمع إن الهمزة المتطرفة",
+        "pdf": "pdf/grade-3/arabic-09.pdf"
+      },
+      {
+        "code": "AR10",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 10,
+        "title": "الظواهر اللغوية الدرس10 المثال النعت الأسماء الموصولة 1",
+        "pdf": "pdf/grade-3/arabic-10.pdf"
+      },
+      {
+        "code": "FR9",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 9,
+        "title": "Lecon 07 Les sons br bl oi qu",
+        "pdf": "pdf/grade-3/french-09.pdf"
+      },
+      {
+        "code": "FR12",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 12,
+        "title": "Lecon 11 Communication Unite 4",
+        "pdf": "pdf/grade-3/french-12.pdf"
+      },
+      {
+        "code": "MA13",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 13,
+        "title": "الرياضيات الدرس13 القسمة تقديم",
+        "pdf": "pdf/grade-3/math-13.pdf"
+      },
+      {
+        "code": "MA15",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 15,
+        "title": "الرياضيات الدرس15 الأعداد الكسرية تقديم",
+        "pdf": "pdf/grade-3/math-15.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 9,
+    "mode": "mixed",
+    "subjects": [
+      "islamic",
+      "science",
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "IS10",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 10,
+        "title": "التربية الإسلامية الدرس10 الله الخالق المصور",
+        "pdf": "pdf/grade-3/islamic-10.pdf"
+      },
+      {
+        "code": "IS11",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 11,
+        "title": "التربية الإسلامية الدرس11 كدح الرسول في سبيل الرزق",
+        "pdf": "pdf/grade-3/islamic-11.pdf"
+      },
+      {
+        "code": "SC10",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 10,
+        "title": "النشاط العلمي الدرس10 تصنيف الحيوانات واللاحم",
+        "pdf": "pdf/grade-3/science-10.pdf"
+      },
+      {
+        "code": "SC11",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 11,
+        "title": "النشاط العلمي الدرس11 العاشب ووظائف الأعضاء",
+        "pdf": "pdf/grade-3/science-11.pdf"
+      },
+      {
+        "code": "MA16",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 16,
+        "title": "الرياضيات الدرس16 الأعداد الكسرية مقارنة وترتيب",
+        "pdf": "pdf/grade-3/math-16.pdf"
+      },
+      {
+        "code": "MA18",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 18,
+        "title": "الرياضيات الدرس18 قياس الكتل أجزاء الكيلوغرام",
+        "pdf": "pdf/grade-3/math-18.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "exam": 10,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "islamic",
+      "math",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "AR11",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 11,
+        "title": "الظواهر اللغوية الدرس11 الأجوف الحال الأسماء الموصولة 2",
+        "pdf": "pdf/grade-3/arabic-11.pdf"
+      },
+      {
+        "code": "FR10",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 10,
+        "title": "Lecon 12 Communication Unite 5",
+        "pdf": "pdf/grade-3/french-10.pdf"
+      },
+      {
+        "code": "FR11",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 11,
+        "title": "Lecon 10 Les sons ier gn ail",
+        "pdf": "pdf/grade-3/french-11.pdf"
+      },
+      {
+        "code": "FR13",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 13,
+        "title": "Lecon 13 Communication Unite 6",
+        "pdf": "pdf/grade-3/french-13.pdf"
+      },
+      {
+        "code": "IS12",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 12,
+        "title": "التربية الإسلامية الدرس12 سورة الشمس",
+        "pdf": "pdf/grade-3/islamic-12.pdf"
+      },
+      {
+        "code": "MA19",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 19,
+        "title": "الرياضيات الدرس19 التماثل المحوري",
+        "pdf": "pdf/grade-3/math-19.pdf"
+      },
+      {
+        "code": "SC12",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 12,
+        "title": "النشاط العلمي الدرس12 تغذية النباتات الخضراء",
+        "pdf": "pdf/grade-3/science-12.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 1,
+    "mode": "subject",
+    "subjects": [
+      "arabic"
+    ],
+    "lessons": [
+      {
+        "code": "AR1",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 1,
+        "title": "الصرف والتحويل الدرس01 أقسام الكلمة",
+        "pdf": "pdf/grade-4/arabic-01.pdf"
+      },
+      {
+        "code": "AR2",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 2,
+        "title": "الصرف والتحويل الدرس02 الفعل وأزمنته",
+        "pdf": "pdf/grade-4/arabic-02.pdf"
+      },
+      {
+        "code": "AR3",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 3,
+        "title": "الصرف والتحويل الدرس03 الاسم الجنس والعدد",
+        "pdf": "pdf/grade-4/arabic-03.pdf"
+      },
+      {
+        "code": "AR4",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 4,
+        "title": "الصرف والتحويل الدرس04 الفعل الصحيح تعريفه وأنواعه",
+        "pdf": "pdf/grade-4/arabic-04.pdf"
+      },
+      {
+        "code": "AR5",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 5,
+        "title": "الصرف والتحويل الدرس05 الفعل المعتل تعريفه وأنواعه",
+        "pdf": "pdf/grade-4/arabic-05.pdf"
+      },
+      {
+        "code": "AR6",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 6,
+        "title": "الصرف والتحويل الدرس06 أسماء الإشارة",
+        "pdf": "pdf/grade-4/arabic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 2,
+    "mode": "subject",
+    "subjects": [
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "MA1",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 1,
+        "title": "الرياضيات الدرس01 العمليات الحسابية 0 إلى 9999",
+        "pdf": "pdf/grade-4/math-01.pdf"
+      },
+      {
+        "code": "MA2",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 2,
+        "title": "الرياضيات الدرس02 متوازي الأضلاع المستطيل المعين المربع",
+        "pdf": "pdf/grade-4/math-02.pdf"
+      },
+      {
+        "code": "MA3",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 3,
+        "title": "الرياضيات الدرس03 الأعداد من 0 إلى 999999",
+        "pdf": "pdf/grade-4/math-03.pdf"
+      },
+      {
+        "code": "MA4",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 4,
+        "title": "الرياضيات الدرس04 عرض البيانات ومعالجتها 1",
+        "pdf": "pdf/grade-4/math-04.pdf"
+      },
+      {
+        "code": "MA5",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 5,
+        "title": "الرياضيات الدرس05 التقنية الاعتيادية للجمع والطرح",
+        "pdf": "pdf/grade-4/math-05.pdf"
+      },
+      {
+        "code": "MA6",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 6,
+        "title": "الرياضيات الدرس06 قياس المساحة المتر المربع ومضاعفاته",
+        "pdf": "pdf/grade-4/math-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 3,
+    "mode": "subject",
+    "subjects": [
+      "french"
+    ],
+    "lessons": [
+      {
+        "code": "FR1",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 1,
+        "title": "Grammaire : La phrase",
+        "pdf": "pdf/grade-4/french-01.pdf"
+      },
+      {
+        "code": "FR2",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 2,
+        "title": "Grammaire : Le GNS et le GV",
+        "pdf": "pdf/grade-4/french-02.pdf"
+      },
+      {
+        "code": "FR3",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 3,
+        "title": "Conjugaison : Passe present futur",
+        "pdf": "pdf/grade-4/french-03.pdf"
+      },
+      {
+        "code": "FR4",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 4,
+        "title": "Conjugaison : Infinitif et 3 groupes",
+        "pdf": "pdf/grade-4/french-04.pdf"
+      },
+      {
+        "code": "FR5",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 5,
+        "title": "Orthographe : La lettre c",
+        "pdf": "pdf/grade-4/french-05.pdf"
+      },
+      {
+        "code": "FR6",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 6,
+        "title": "Orthographe : Ou ou",
+        "pdf": "pdf/grade-4/french-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 4,
+    "mode": "subject",
+    "subjects": [
+      "islamic"
+    ],
+    "lessons": [
+      {
+        "code": "IS1",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 1,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس01 الله العليم الرقيب الرحيم الكريم",
+        "pdf": "pdf/grade-4/islamic-01.pdf"
+      },
+      {
+        "code": "IS2",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 2,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس02 الرسول شابا",
+        "pdf": "pdf/grade-4/islamic-02.pdf"
+      },
+      {
+        "code": "IS3",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 3,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس03 أتوضأ وأصلي",
+        "pdf": "pdf/grade-4/islamic-03.pdf"
+      },
+      {
+        "code": "IS4",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 4,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس04 أحفظ نفسي ولا أوذي غيري",
+        "pdf": "pdf/grade-4/islamic-04.pdf"
+      },
+      {
+        "code": "IS5",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 5,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس05 المؤمن القوي خير من المؤمن الضعيف",
+        "pdf": "pdf/grade-4/islamic-05.pdf"
+      },
+      {
+        "code": "IS6",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 6,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس06 الله القادر المنعم",
+        "pdf": "pdf/grade-4/islamic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 5,
+    "mode": "subject",
+    "subjects": [
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "SC1",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 1,
+        "title": "النشاط العلمي الأسدوس الأول الدرس01 مرض كوفيد 19",
+        "pdf": "pdf/grade-4/science-01.pdf"
+      },
+      {
+        "code": "SC2",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 2,
+        "title": "النشاط العلمي الأسدوس الأول الدرس02 التغذية والتمارين الرياضية",
+        "pdf": "pdf/grade-4/science-02.pdf"
+      },
+      {
+        "code": "SC3",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 3,
+        "title": "النشاط العلمي الأسدوس الأول الدرس03 تأثير الإنسان على البيئة",
+        "pdf": "pdf/grade-4/science-03.pdf"
+      },
+      {
+        "code": "SC4",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 4,
+        "title": "النشاط العلمي الأسدوس الأول الدرس04 تأثيرات التلوث وطرق محاربته",
+        "pdf": "pdf/grade-4/science-04.pdf"
+      },
+      {
+        "code": "SC5",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 5,
+        "title": "النشاط العلمي الأسدوس الأول الدرس05 المادة وخصائصها",
+        "pdf": "pdf/grade-4/science-05.pdf"
+      },
+      {
+        "code": "SC6",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 6,
+        "title": "النشاط العلمي الأسدوس الأول الدرس06 تغيرات حالة المادة",
+        "pdf": "pdf/grade-4/science-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 6,
+    "mode": "subject",
+    "subjects": [
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "SO1",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 1,
+        "title": "التاريخ الدرس01 تاريخ أسرتي وثائق وشهادات",
+        "pdf": "pdf/grade-4/social-01.pdf"
+      },
+      {
+        "code": "SO2",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 2,
+        "title": "التاريخ الدرس02 تاريخ أسرتي الخط الزمني",
+        "pdf": "pdf/grade-4/social-02.pdf"
+      },
+      {
+        "code": "SO3",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 3,
+        "title": "التاريخ الدرس03 تاريخ عائلتي شجرة العائلة",
+        "pdf": "pdf/grade-4/social-03.pdf"
+      },
+      {
+        "code": "SO4",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 4,
+        "title": "التاريخ الدرس04 تاريخي المدرسي الخط الزمني",
+        "pdf": "pdf/grade-4/social-04.pdf"
+      },
+      {
+        "code": "SO5",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 5,
+        "title": "التاريخ الدرس05 تاريخ مدرستي",
+        "pdf": "pdf/grade-4/social-05.pdf"
+      },
+      {
+        "code": "SO6",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 6,
+        "title": "التاريخ الدرس06 تاريخ مدينتي قريتي تعرف معالم",
+        "pdf": "pdf/grade-4/social-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 7,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "AR7",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 7,
+        "title": "الصرف والتحويل الدرس07 الأسماء الموصولة",
+        "pdf": "pdf/grade-4/arabic-07.pdf"
+      },
+      {
+        "code": "AR8",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 8,
+        "title": "الصرف والتحويل الدرس08 الضمائر المتصلة",
+        "pdf": "pdf/grade-4/arabic-08.pdf"
+      },
+      {
+        "code": "MA7",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 7,
+        "title": "الرياضيات الدرس07 المضاعفات والقواسم",
+        "pdf": "pdf/grade-4/math-07.pdf"
+      },
+      {
+        "code": "MA8",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 8,
+        "title": "الرياضيات الدرس08 الأعداد الكسرية مقارنة واختزال",
+        "pdf": "pdf/grade-4/math-08.pdf"
+      },
+      {
+        "code": "SC7",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 7,
+        "title": "النشاط العلمي الأسدوس الأول الدرس07 الذوبان",
+        "pdf": "pdf/grade-4/science-07.pdf"
+      },
+      {
+        "code": "SC8",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 8,
+        "title": "النشاط العلمي الأسدوس الأول الدرس08 التغيرات الكيميائية",
+        "pdf": "pdf/grade-4/science-08.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 8,
+    "mode": "mixed",
+    "subjects": [
+      "french",
+      "islamic",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "FR7",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 7,
+        "title": "Grammaire : Noms et determinants",
+        "pdf": "pdf/grade-4/french-07.pdf"
+      },
+      {
+        "code": "FR8",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 8,
+        "title": "Grammaire : Le genre et le nombre",
+        "pdf": "pdf/grade-4/french-08.pdf"
+      },
+      {
+        "code": "IS7",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 7,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس07 رعاية الله وحفظه لرسوله",
+        "pdf": "pdf/grade-4/islamic-07.pdf"
+      },
+      {
+        "code": "IS8",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 8,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس08 أتيمم",
+        "pdf": "pdf/grade-4/islamic-08.pdf"
+      },
+      {
+        "code": "SO7",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 7,
+        "title": "التاريخ الدرس07 تاريخ مدينتي قريتي دراسة أحداث",
+        "pdf": "pdf/grade-4/social-07.pdf"
+      },
+      {
+        "code": "SO8",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 8,
+        "title": "التاريخ الدرس08 تاريخ مدينتي من خلال نص تاريخي",
+        "pdf": "pdf/grade-4/social-08.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 9,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "AR9",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 9,
+        "title": "الصرف والتحويل الدرس09 الضمائر المنفصلة",
+        "pdf": "pdf/grade-4/arabic-09.pdf"
+      },
+      {
+        "code": "AR10",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 10,
+        "title": "الصرف والتحويل الدرس10 النكرة والمعرفة",
+        "pdf": "pdf/grade-4/arabic-10.pdf"
+      },
+      {
+        "code": "MA9",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 9,
+        "title": "الرياضيات الدرس09 التقنية الاعتيادية للضرب",
+        "pdf": "pdf/grade-4/math-09.pdf"
+      },
+      {
+        "code": "MA10",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 10,
+        "title": "الرياضيات الدرس10 الإزاحة والدوران",
+        "pdf": "pdf/grade-4/math-10.pdf"
+      },
+      {
+        "code": "SO9",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 9,
+        "title": "التاريخ الدرس09 حساب الزمن التاريخي",
+        "pdf": "pdf/grade-4/social-09.pdf"
+      },
+      {
+        "code": "SO10",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 10,
+        "title": "التاريخ الدرس10 التطور في حياتنا الملابس والسكن",
+        "pdf": "pdf/grade-4/social-10.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "exam": 10,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "islamic",
+      "math",
+      "science",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "AR11",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 11,
+        "title": "الصرف والتحويل الدرس11 الإضافة إلى اسم ظاهر أو ضمير",
+        "pdf": "pdf/grade-4/arabic-11.pdf"
+      },
+      {
+        "code": "FR9",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 9,
+        "title": "Conjugaison : Avoir et etre au present",
+        "pdf": "pdf/grade-4/french-09.pdf"
+      },
+      {
+        "code": "IS9",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 9,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس09 أحترم وأساعد الشخص في وضعية إعاقة",
+        "pdf": "pdf/grade-4/islamic-09.pdf"
+      },
+      {
+        "code": "MA11",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 11,
+        "title": "الرياضيات الدرس11 الأعداد الكسرية الجمع والطرح",
+        "pdf": "pdf/grade-4/math-11.pdf"
+      },
+      {
+        "code": "SC9",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 9,
+        "title": "النشاط العلمي الأسدوس الأول الدرس09 الضوء الأبيض ولون الأجسام",
+        "pdf": "pdf/grade-4/science-09.pdf"
+      },
+      {
+        "code": "SO11",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 11,
+        "title": "التاريخ الدرس11 التطور في حياتنا المواصلات والتعليم",
+        "pdf": "pdf/grade-4/social-11.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 1,
+    "mode": "subject",
+    "subjects": [
+      "arabic"
+    ],
+    "lessons": [
+      {
+        "code": "AR1",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 1,
+        "title": "الصرف والتحويل الدرس01 المجرد والمزيد",
+        "pdf": "pdf/grade-5/arabic-01.pdf"
+      },
+      {
+        "code": "AR2",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 2,
+        "title": "الصرف والتحويل الدرس02 الصحيح والمعتل",
+        "pdf": "pdf/grade-5/arabic-02.pdf"
+      },
+      {
+        "code": "AR3",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 3,
+        "title": "الصرف والتحويل الدرس03 الصحيح في الأزمنة الثلاثة",
+        "pdf": "pdf/grade-5/arabic-03.pdf"
+      },
+      {
+        "code": "AR4",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 4,
+        "title": "الصرف والتحويل الدرس04 المعتل في الأزمنة الثلاثة",
+        "pdf": "pdf/grade-5/arabic-04.pdf"
+      },
+      {
+        "code": "AR5",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 5,
+        "title": "الصرف والتحويل الدرس05 المصادر",
+        "pdf": "pdf/grade-5/arabic-05.pdf"
+      },
+      {
+        "code": "AR6",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 6,
+        "title": "الصرف والتحويل الدرس06 المثنى صياغته",
+        "pdf": "pdf/grade-5/arabic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 2,
+    "mode": "subject",
+    "subjects": [
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "MA1",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 1,
+        "title": "الرياضيات الدرس01 الملايين والملايير",
+        "pdf": "pdf/grade-5/math-01.pdf"
+      },
+      {
+        "code": "MA2",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 2,
+        "title": "الرياضيات الدرس02 الزوايا",
+        "pdf": "pdf/grade-5/math-02.pdf"
+      },
+      {
+        "code": "MA3",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 3,
+        "title": "الرياضيات الدرس03 قياس الأطوال والكتل والمساحة",
+        "pdf": "pdf/grade-5/math-03.pdf"
+      },
+      {
+        "code": "MA4",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 4,
+        "title": "الرياضيات الدرس04 الأعداد العشرية الجمع والطرح",
+        "pdf": "pdf/grade-5/math-04.pdf"
+      },
+      {
+        "code": "MA5",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 5,
+        "title": "الرياضيات الدرس05 المضاعفات والقواسم",
+        "pdf": "pdf/grade-5/math-05.pdf"
+      },
+      {
+        "code": "MA6",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 6,
+        "title": "الرياضيات الدرس06 المثلثات تصنيف وإنشاء",
+        "pdf": "pdf/grade-5/math-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 3,
+    "mode": "subject",
+    "subjects": [
+      "french"
+    ],
+    "lessons": [
+      {
+        "code": "FR1",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 1,
+        "title": "Grammaire : GNS et GV",
+        "pdf": "pdf/grade-5/french-01.pdf"
+      },
+      {
+        "code": "FR2",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 2,
+        "title": "Grammaire : Les indicateurs de temps",
+        "pdf": "pdf/grade-5/french-02.pdf"
+      },
+      {
+        "code": "FR3",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 3,
+        "title": "Conjugaison : Present 1er et 2e groupe",
+        "pdf": "pdf/grade-5/french-03.pdf"
+      },
+      {
+        "code": "FR4",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 4,
+        "title": "Conjugaison : Passe compose 1er et 2e groupe",
+        "pdf": "pdf/grade-5/french-04.pdf"
+      },
+      {
+        "code": "FR5",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 5,
+        "title": "Orthographe : Noms feminins en e et ee",
+        "pdf": "pdf/grade-5/french-05.pdf"
+      },
+      {
+        "code": "FR6",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 6,
+        "title": "Orthographe : Les accents",
+        "pdf": "pdf/grade-5/french-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 4,
+    "mode": "subject",
+    "subjects": [
+      "islamic"
+    ],
+    "lessons": [
+      {
+        "code": "IS1",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 1,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس01 أومن بالله وكتبه ورسله",
+        "pdf": "pdf/grade-5/islamic-01.pdf"
+      },
+      {
+        "code": "IS2",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 2,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس02 بعثة الرسول",
+        "pdf": "pdf/grade-5/islamic-02.pdf"
+      },
+      {
+        "code": "IS3",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 3,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس03 أخلص في صلاتي",
+        "pdf": "pdf/grade-5/islamic-03.pdf"
+      },
+      {
+        "code": "IS4",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 4,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس04 المساواة كلكم لآدم",
+        "pdf": "pdf/grade-5/islamic-04.pdf"
+      },
+      {
+        "code": "IS5",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 5,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس05 حسن التواصل",
+        "pdf": "pdf/grade-5/islamic-05.pdf"
+      },
+      {
+        "code": "IS6",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 6,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس06 أومن بملائكة الله",
+        "pdf": "pdf/grade-5/islamic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 5,
+    "mode": "subject",
+    "subjects": [
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "SC1",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 1,
+        "title": "النشاط العلمي الأسدوس الأول الدرس01 الهضم والجهاز الهضمي",
+        "pdf": "pdf/grade-5/science-01.pdf"
+      },
+      {
+        "code": "SC2",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 2,
+        "title": "النشاط العلمي الأسدوس الأول الدرس02 التنفس عند الإنسان",
+        "pdf": "pdf/grade-5/science-02.pdf"
+      },
+      {
+        "code": "SC3",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 3,
+        "title": "النشاط العلمي الأسدوس الأول الدرس03 الاحتياجات الغذائية",
+        "pdf": "pdf/grade-5/science-03.pdf"
+      },
+      {
+        "code": "SC4",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 4,
+        "title": "النشاط العلمي الأسدوس الأول الدرس04 الجهاز الدوراني",
+        "pdf": "pdf/grade-5/science-04.pdf"
+      },
+      {
+        "code": "SC5",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 5,
+        "title": "النشاط العلمي الأسدوس الأول الدرس05 الجهاز البولي",
+        "pdf": "pdf/grade-5/science-05.pdf"
+      },
+      {
+        "code": "SC6",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 6,
+        "title": "النشاط العلمي الأسدوس الأول الدرس06 التربة وخصائصها",
+        "pdf": "pdf/grade-5/science-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 6,
+    "mode": "subject",
+    "subjects": [
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "SO1",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 1,
+        "title": "التاريخ الدرس01 التاريخ والمؤرخ",
+        "pdf": "pdf/grade-5/social-01.pdf"
+      },
+      {
+        "code": "SO2",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 2,
+        "title": "التاريخ الدرس02 عصور ما قبل التاريخ والعصور التاريخية",
+        "pdf": "pdf/grade-5/social-02.pdf"
+      },
+      {
+        "code": "SO3",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 3,
+        "title": "التاريخ الدرس03 المغرب ما قبل التاريخ الإنسان ونمط عيشه",
+        "pdf": "pdf/grade-5/social-03.pdf"
+      },
+      {
+        "code": "SO4",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 4,
+        "title": "التاريخ الدرس04 المغرب القديم الفينيقيون والأمازيغ",
+        "pdf": "pdf/grade-5/social-04.pdf"
+      },
+      {
+        "code": "SO5",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 5,
+        "title": "التاريخ الدرس05 الاحتلال الروماني والمقاومة الأمازيغية",
+        "pdf": "pdf/grade-5/social-05.pdf"
+      },
+      {
+        "code": "SO6",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 6,
+        "title": "التاريخ الدرس06 مظاهر من الحضارة الأمازيغية",
+        "pdf": "pdf/grade-5/social-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 7,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "AR7",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 7,
+        "title": "الصرف والتحويل الدرس07 جمع المذكر السالم صياغته",
+        "pdf": "pdf/grade-5/arabic-07.pdf"
+      },
+      {
+        "code": "AR8",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 8,
+        "title": "الصرف والتحويل الدرس08 جمع المؤنث السالم صياغته",
+        "pdf": "pdf/grade-5/arabic-08.pdf"
+      },
+      {
+        "code": "MA7",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 7,
+        "title": "الرياضيات الدرس07 متوازي الأضلاع والمعين وشبه المنحرف",
+        "pdf": "pdf/grade-5/math-07.pdf"
+      },
+      {
+        "code": "MA8",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 8,
+        "title": "الرياضيات الدرس08 القسمة الإقليدية",
+        "pdf": "pdf/grade-5/math-08.pdf"
+      },
+      {
+        "code": "SC7",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 7,
+        "title": "النشاط العلمي الأسدوس الأول الدرس07 الكائنات الحية في التربة ودورها",
+        "pdf": "pdf/grade-5/science-07.pdf"
+      },
+      {
+        "code": "SC8",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 8,
+        "title": "النشاط العلمي الأسدوس الأول الدرس08 عوامل تدهور التربة وحمايتها",
+        "pdf": "pdf/grade-5/science-08.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 8,
+    "mode": "mixed",
+    "subjects": [
+      "french",
+      "islamic",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "FR7",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 7,
+        "title": "Lexique : L'ordre alphabetique",
+        "pdf": "pdf/grade-5/french-07.pdf"
+      },
+      {
+        "code": "FR8",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 8,
+        "title": "Lexique : L'article du dictionnaire",
+        "pdf": "pdf/grade-5/french-08.pdf"
+      },
+      {
+        "code": "IS7",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 7,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس07 الرسول المصدق",
+        "pdf": "pdf/grade-5/islamic-07.pdf"
+      },
+      {
+        "code": "IS8",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 8,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس08 أغتسل",
+        "pdf": "pdf/grade-5/islamic-08.pdf"
+      },
+      {
+        "code": "SO7",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 7,
+        "title": "التاريخ الدرس07 قيام الدولة الإدريسية",
+        "pdf": "pdf/grade-5/social-07.pdf"
+      },
+      {
+        "code": "SO8",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 8,
+        "title": "التاريخ الدرس08 المرابطون توحيد البلاد وامتداد الدولة",
+        "pdf": "pdf/grade-5/social-08.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 9,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "AR9",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 9,
+        "title": "الصرف والتحويل الدرس09 اسم الفاعل صياغته",
+        "pdf": "pdf/grade-5/arabic-09.pdf"
+      },
+      {
+        "code": "AR10",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 10,
+        "title": "الصرف والتحويل الدرس10 اسم المفعول صياغته",
+        "pdf": "pdf/grade-5/arabic-10.pdf"
+      },
+      {
+        "code": "MA9",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 9,
+        "title": "الرياضيات الدرس09 الأعداد العشرية الضرب",
+        "pdf": "pdf/grade-5/math-09.pdf"
+      },
+      {
+        "code": "MA10",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 10,
+        "title": "الرياضيات الدرس10 الأعداد العشرية القسمة",
+        "pdf": "pdf/grade-5/math-10.pdf"
+      },
+      {
+        "code": "SO9",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 9,
+        "title": "التاريخ الدرس09 الدولة الموحدية توحيد الغرب الإسلامي",
+        "pdf": "pdf/grade-5/social-09.pdf"
+      },
+      {
+        "code": "SO10",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 10,
+        "title": "التاريخ الدرس10 الدولة المرينية إبداع حضاري",
+        "pdf": "pdf/grade-5/social-10.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "exam": 10,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "islamic",
+      "math",
+      "science",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "AR11",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 11,
+        "title": "الصرف والتحويل الدرس11 الماضي المبني للمجهول",
+        "pdf": "pdf/grade-5/arabic-11.pdf"
+      },
+      {
+        "code": "FR9",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 9,
+        "title": "Grammaire : Types de phrases 1",
+        "pdf": "pdf/grade-5/french-09.pdf"
+      },
+      {
+        "code": "IS9",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 9,
+        "title": "التربية الإسلامية الأسدوس الأول الدرس09 لا أغش",
+        "pdf": "pdf/grade-5/islamic-09.pdf"
+      },
+      {
+        "code": "MA11",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 11,
+        "title": "الرياضيات الدرس11 المضلعات المحيط والمساحة",
+        "pdf": "pdf/grade-5/math-11.pdf"
+      },
+      {
+        "code": "SC9",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 9,
+        "title": "النشاط العلمي الأسدوس الأول الدرس09 التربة والفلاحة",
+        "pdf": "pdf/grade-5/science-09.pdf"
+      },
+      {
+        "code": "SO11",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 11,
+        "title": "التاريخ الدرس11 الدولة السعدية ازدهار اقتصادي",
+        "pdf": "pdf/grade-5/social-11.pdf"
+      },
+      {
+        "code": "SO12",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 12,
+        "title": "التاريخ الدرس12 الدولة العلوية توحيد البلاد وبناء الدولة",
+        "pdf": "pdf/grade-5/social-12.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 1,
+    "mode": "subject",
+    "subjects": [
+      "arabic"
+    ],
+    "lessons": [
+      {
+        "code": "AR1",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 1,
+        "title": "تصريف الفعل الصحيح",
+        "pdf": "pdf/arabic-01.pdf"
+      },
+      {
+        "code": "AR2",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 2,
+        "title": "تصريف المثال والأجوف",
+        "pdf": "pdf/arabic-02.pdf"
+      },
+      {
+        "code": "AR3",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 3,
+        "title": "تصريف الفعل الناقص",
+        "pdf": "pdf/arabic-03.pdf"
+      },
+      {
+        "code": "AR4",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 4,
+        "title": "الميزان الصرفي",
+        "pdf": "pdf/arabic-04.pdf"
+      },
+      {
+        "code": "AR5",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 5,
+        "title": "اسما الفاعل والمفعول",
+        "pdf": "pdf/arabic-05.pdf"
+      },
+      {
+        "code": "AR6",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 6,
+        "title": "اسما الزمان والمكان",
+        "pdf": "pdf/arabic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 2,
+    "mode": "subject",
+    "subjects": [
+      "math"
+    ],
+    "lessons": [
+      {
+        "code": "MA1",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 1,
+        "title": "التوازي والتعامد والزوايا",
+        "pdf": "pdf/math-01.pdf"
+      },
+      {
+        "code": "MA2",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 2,
+        "title": "الضرب والقسمة على 10 و100 و1000",
+        "pdf": "pdf/math-02.pdf"
+      },
+      {
+        "code": "MA3",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 3,
+        "title": "المضاعفات والقواسم",
+        "pdf": "pdf/math-03.pdf"
+      },
+      {
+        "code": "MA4",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 4,
+        "title": "الأعداد الكسرية",
+        "pdf": "pdf/math-04.pdf"
+      },
+      {
+        "code": "MA5",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 5,
+        "title": "المحيط والمساحة المربع والمستطيل",
+        "pdf": "pdf/math-05.pdf"
+      },
+      {
+        "code": "MA6",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 6,
+        "title": "المحيط والمساحة المعين ومتوازي الأضلاع",
+        "pdf": "pdf/math-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 3,
+    "mode": "subject",
+    "subjects": [
+      "french"
+    ],
+    "lessons": [
+      {
+        "code": "FR1",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 1,
+        "title": "Grammaire - Phrase verbale et phrase nominale",
+        "pdf": "pdf/french-01.pdf"
+      },
+      {
+        "code": "FR2",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 2,
+        "title": "Grammaire - Adjectif epithete et attribut",
+        "pdf": "pdf/french-02.pdf"
+      },
+      {
+        "code": "FR3",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 3,
+        "title": "Conjugaison - Present des verbes usuels",
+        "pdf": "pdf/french-03.pdf"
+      },
+      {
+        "code": "FR4",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 4,
+        "title": "Conjugaison - Imparfait des verbes usuels",
+        "pdf": "pdf/french-04.pdf"
+      },
+      {
+        "code": "FR5",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 5,
+        "title": "Orthographe - Les accents",
+        "pdf": "pdf/french-05.pdf"
+      },
+      {
+        "code": "FR6",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 6,
+        "title": "Orthographe - Accord de l'adjectif",
+        "pdf": "pdf/french-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 4,
+    "mode": "subject",
+    "subjects": [
+      "islamic"
+    ],
+    "lessons": [
+      {
+        "code": "IS1",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 1,
+        "title": "الملائكة واليوم الآخر",
+        "pdf": "pdf/islamic-01.pdf"
+      },
+      {
+        "code": "IS2",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 2,
+        "title": "أعرف الله من خلال خلقه",
+        "pdf": "pdf/islamic-02.pdf"
+      },
+      {
+        "code": "IS3",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 3,
+        "title": "البعثة والدعوة السرية",
+        "pdf": "pdf/islamic-03.pdf"
+      },
+      {
+        "code": "IS4",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 4,
+        "title": "الرسول مبلغا",
+        "pdf": "pdf/islamic-04.pdf"
+      },
+      {
+        "code": "IS5",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 5,
+        "title": "صلاة التراويح",
+        "pdf": "pdf/islamic-05.pdf"
+      },
+      {
+        "code": "IS6",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 6,
+        "title": "الصيام معناه وشروطه",
+        "pdf": "pdf/islamic-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 5,
+    "mode": "subject",
+    "subjects": [
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "SC1",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 1,
+        "title": "الهواء من حولنا",
+        "pdf": "pdf/science-01.pdf"
+      },
+      {
+        "code": "SC2",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 2,
+        "title": "الاحتراقات",
+        "pdf": "pdf/science-02.pdf"
+      },
+      {
+        "code": "SC3",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 3,
+        "title": "تغيرات المادة",
+        "pdf": "pdf/science-03.pdf"
+      },
+      {
+        "code": "SC4",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 4,
+        "title": "مكونات الجهاز العصبي",
+        "pdf": "pdf/science-04.pdf"
+      },
+      {
+        "code": "SC5",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 5,
+        "title": "الحساسية الشعورية",
+        "pdf": "pdf/science-05.pdf"
+      },
+      {
+        "code": "SC6",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 6,
+        "title": "الحركية الإرادية واللاإرادية",
+        "pdf": "pdf/science-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 6,
+    "mode": "subject",
+    "subjects": [
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "SO1",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 1,
+        "title": "منهجية عمل المؤرخ",
+        "pdf": "pdf/social-01.pdf"
+      },
+      {
+        "code": "SO2",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 2,
+        "title": "إنسان جبل إيغود",
+        "pdf": "pdf/social-02.pdf"
+      },
+      {
+        "code": "SO3",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 3,
+        "title": "الحضارة الأمازيغية",
+        "pdf": "pdf/social-03.pdf"
+      },
+      {
+        "code": "SO4",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 4,
+        "title": "حضارة الأدارسة",
+        "pdf": "pdf/social-04.pdf"
+      },
+      {
+        "code": "SO5",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 5,
+        "title": "المرابطون علاقات الجوار",
+        "pdf": "pdf/social-05.pdf"
+      },
+      {
+        "code": "SO6",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 6,
+        "title": "الموحدون الهندسة المعمارية",
+        "pdf": "pdf/social-06.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 7,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math",
+      "science"
+    ],
+    "lessons": [
+      {
+        "code": "AR7",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 7,
+        "title": "اسم الآلة",
+        "pdf": "pdf/arabic-07.pdf"
+      },
+      {
+        "code": "AR8",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 8,
+        "title": "اسم التفضيل",
+        "pdf": "pdf/arabic-08.pdf"
+      },
+      {
+        "code": "MA7",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 7,
+        "title": "المحيط والمساحة المثلث وشبه المنحرف",
+        "pdf": "pdf/math-07.pdf"
+      },
+      {
+        "code": "MA8",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 8,
+        "title": "الدائرة والقرص",
+        "pdf": "pdf/math-08.pdf"
+      },
+      {
+        "code": "SC7",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 7,
+        "title": "وقاية الجهاز العصبي",
+        "pdf": "pdf/science-07.pdf"
+      },
+      {
+        "code": "SC8",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 8,
+        "title": "التغذية والصحة",
+        "pdf": "pdf/science-08.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 8,
+    "mode": "mixed",
+    "subjects": [
+      "french",
+      "islamic",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "FR7",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 7,
+        "title": "Lexique - Utilisation du dictionnaire",
+        "pdf": "pdf/french-07.pdf"
+      },
+      {
+        "code": "FR8",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 8,
+        "title": "Lexique - Les gentiles",
+        "pdf": "pdf/french-08.pdf"
+      },
+      {
+        "code": "IS7",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 7,
+        "title": "قصة آسية زوج فرعون",
+        "pdf": "pdf/islamic-07.pdf"
+      },
+      {
+        "code": "IS8",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 8,
+        "title": "قصة إبراهيم البحث عن الحقيقة",
+        "pdf": "pdf/islamic-08.pdf"
+      },
+      {
+        "code": "SO7",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 7,
+        "title": "المرينيون المهن والعلوم",
+        "pdf": "pdf/social-07.pdf"
+      },
+      {
+        "code": "SO8",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 8,
+        "title": "السعديون مكانة دولية",
+        "pdf": "pdf/social-08.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 9,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "math",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "AR9",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 9,
+        "title": "العدد والمعدود",
+        "pdf": "pdf/arabic-09.pdf"
+      },
+      {
+        "code": "AR10",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 10,
+        "title": "جمع التكسير",
+        "pdf": "pdf/arabic-10.pdf"
+      },
+      {
+        "code": "MA9",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 9,
+        "title": "وحدات قياس الأطوال والكتل",
+        "pdf": "pdf/math-09.pdf"
+      },
+      {
+        "code": "MA10",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 10,
+        "title": "وحدات قياس المساحة والوحدات الزراعية",
+        "pdf": "pdf/math-10.pdf"
+      },
+      {
+        "code": "SO9",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 9,
+        "title": "العلويون تدعيم أسس الدولة",
+        "pdf": "pdf/social-09.pdf"
+      },
+      {
+        "code": "SO10",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 10,
+        "title": "سيدي محمد بن عبد الله",
+        "pdf": "pdf/social-10.pdf"
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "exam": 10,
+    "mode": "mixed",
+    "subjects": [
+      "arabic",
+      "french",
+      "islamic",
+      "math",
+      "science",
+      "social"
+    ],
+    "lessons": [
+      {
+        "code": "AR11",
+        "subject": "arabic",
+        "subjectName": "اللغة العربية",
+        "num": 11,
+        "title": "ملحق أقسام الكلمة وأنواع الفعل",
+        "pdf": "pdf/arabic-11.pdf"
+      },
+      {
+        "code": "FR9",
+        "subject": "french",
+        "subjectName": "الفرنسية",
+        "num": 9,
+        "title": "Grammaire - COD COI et pronominalisation",
+        "pdf": "pdf/french-09.pdf"
+      },
+      {
+        "code": "IS9",
+        "subject": "islamic",
+        "subjectName": "التربية الإسلامية",
+        "num": 9,
+        "title": "قصة امرأة عمران",
+        "pdf": "pdf/islamic-09.pdf"
+      },
+      {
+        "code": "MA11",
+        "subject": "math",
+        "subjectName": "الرياضيات",
+        "num": 11,
+        "title": "وحدات قياس الحجم والسعة",
+        "pdf": "pdf/math-11.pdf"
+      },
+      {
+        "code": "SC9",
+        "subject": "science",
+        "subjectName": "النشاط العلمي",
+        "num": 9,
+        "title": "مكونات الوسط البيئي",
+        "pdf": "pdf/science-09.pdf"
+      },
+      {
+        "code": "SO11",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 11,
+        "title": "احترام القوانين",
+        "pdf": "pdf/social-11.pdf"
+      },
+      {
+        "code": "SO26",
+        "subject": "social",
+        "subjectName": "الاجتماعيات",
+        "num": 26,
+        "title": "الموانئ والثروة السمكية",
+        "pdf": "pdf/social-26.pdf"
+      }
+    ]
+  }
+]

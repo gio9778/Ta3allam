@@ -622,6 +622,137 @@
       '<div class="empty-state"><div class="big">🔍</div><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى، أو اختر مادة من الأسفل.</p></div>';
   }
 
+  /* ---------- exams ---------- */
+  var EXAMS = window.TA3ALLAM_EXAMS || { grades: {} };
+  var examFilter = "all";
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function examsForGrade() {
+    return (EXAMS.grades && EXAMS.grades[grade]) || [];
+  }
+
+  function examSubjectIds() {
+    var seen = {}, out = [];
+    examsForGrade().forEach(function (e) {
+      (e.subjects || []).forEach(function (id) { if (!seen[id]) { seen[id] = true; out.push(id); } });
+    });
+    var order = SUBJECTS_BY_GRADE[grade] || [];
+    out.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+    return out;
+  }
+
+  function examSubject(id) {
+    return SUBJECT_BY_ID[id] || { id: id, name: id, icon: "📘", color: "#2563eb" };
+  }
+
+  function examTitle(e) {
+    if (e.mode === "subject" && e.subjects && e.subjects.length === 1) return examSubject(e.subjects[0]).name;
+    return "امتحان شامل";
+  }
+
+  function examImageUrl(e, answers) {
+    return "exams/grade-" + grade + "/exam-" + pad2(grade) + "-" + pad2(e.n) + (answers ? "-answers" : "") + ".png";
+  }
+
+  function examSubChips(e) {
+    return (e.subjects || []).map(function (id) {
+      var s = examSubject(id);
+      return '<span class="exam-sub-chip" style="--accent:' + s.color + '">' + s.icon + ' ' + esc(s.name) + '</span>';
+    }).join("");
+  }
+
+  function examLessonsBox(e, open) {
+    var items = (e.lessons || []).map(function (l) {
+      return '<li><span class="exam-lcode">' + esc(l.code) + '</span><span>' + esc(l.title) + '</span></li>';
+    }).join("");
+    return '<details class="exam-lessons-box"' + (open ? ' open' : '') + '><summary>📖 الدروس المشمولة (' + (e.lessons || []).length + ')</summary>' +
+      '<ul class="exam-lessons">' + items + '</ul></details>';
+  }
+
+  function examCard(e) {
+    return '' +
+      '<article class="exam-card">' +
+        '<div class="exam-card-top">' +
+          '<span class="exam-num">امتحان رقم ' + e.n + '</span>' +
+          '<span class="exam-kind ' + (e.mode === "subject" ? "is-subject" : "is-mixed") + '">' + (e.mode === "subject" ? "مادة واحدة" : "مواد متنوعة") + '</span>' +
+        '</div>' +
+        '<h2>🧾 ' + esc(examTitle(e)) + '</h2>' +
+        '<div class="exam-subs">' + examSubChips(e) + '</div>' +
+        examLessonsBox(e, false) +
+        '<div class="exam-card-actions">' +
+          '<a class="btn btn-primary btn-sm" href="#/exam/' + e.n + '">📝 فتح الامتحان</a>' +
+          '<a class="btn btn-outline btn-sm" href="#/exam/' + e.n + '/answers">✅ ورقة الأجوبة</a>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function viewExams() {
+    var list = examsForGrade();
+    var ids = examSubjectIds();
+    var f = examFilter;
+    if (f !== "all" && ids.indexOf(f) === -1) { f = "all"; examFilter = "all"; }
+    var shown = f === "all" ? list : list.filter(function (e) { return (e.subjects || []).indexOf(f) !== -1; });
+    var chips = '<button type="button" class="exam-filter' + (f === "all" ? " active" : "") + '" data-exam-filter="all" aria-pressed="' + (f === "all" ? "true" : "false") + '">📚 كل الامتحانات <span>' + list.length + '</span></button>';
+    ids.forEach(function (id) {
+      var s = examSubject(id);
+      var count = list.filter(function (e) { return (e.subjects || []).indexOf(id) !== -1; }).length;
+      var on = f === id;
+      chips += '<button type="button" class="exam-filter' + (on ? " active" : "") + '" data-exam-filter="' + esc(id) + '" aria-pressed="' + (on ? "true" : "false") + '" style="--accent:' + s.color + '">' + s.icon + ' ' + esc(s.name) + ' <span>' + count + '</span></button>';
+    });
+    var fName = f === "all" ? "" : examSubject(f).name;
+    var cards = shown.length ? shown.map(examCard).join("") :
+      '<div class="empty-state"><div class="big">🧾</div><h3>لا توجد امتحانات لهذه المادة</h3><p>اختر مادة أخرى أو غيّر مستواك من الأعلى.</p></div>';
+    return '' +
+      '<div class="page-head" style="--accent:#7c3aed">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">🧾</div>' +
+          '<div><h1>الامتحانات</h1><p class="sub">' + gradeName() + ' • ' + list.length + ' امتحانات مع ورقة الأجوبة. اختر مادة لتظهر لك امتحاناتها.</p></div></div>' +
+      '</div>' +
+      '<div class="exam-filter-row" role="group" aria-label="اختر مادة">' + chips + '</div>' +
+      (f !== "all" ? '<div class="exam-filter-note">امتحانات <strong>' + esc(fName) + '</strong> في ' + gradeName() + ': ' + shown.length + ' (منها امتحانات مشتركة مع مواد أخرى).</div>' : '') +
+      '<div class="exams-grid">' + cards + '</div>' +
+      '<div class="exam-tip no-print">💡 لتغيير المستوى، استعمل قائمة المستوى في أعلى الصفحة.</div>';
+  }
+
+  function viewExam(n, answers) {
+    var list = examsForGrade();
+    var e = null;
+    list.forEach(function (x) { if (x.n === n) e = x; });
+    if (!e) return viewNotFound();
+    var s = examSubject((e.subjects || [])[0]);
+    var src = examImageUrl(e, answers);
+    var prev = n > 1 ? n - 1 : null;
+    var next = n < list.length ? n + 1 : null;
+    var alt = "امتحان رقم " + n + " — " + examTitle(e) + " — " + gradeName() + (answers ? " — الأجوبة" : "");
+    return '' +
+      '<nav class="crumbs" aria-label="مسار التنقل"><a href="#/">الرئيسية</a><span class="sep">/</span><a href="#/exams">الامتحانات</a><span class="sep">/</span><span>امتحان رقم ' + n + '</span></nav>' +
+      '<div class="page-head exam-head" style="--accent:' + s.color + '">' +
+        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">🧾</div>' +
+          '<div><h1>امتحان رقم ' + n + ' — ' + esc(examTitle(e)) + '</h1>' +
+            '<p class="sub">' + gradeName() + ' • ورقة الأسئلة مع ورقة الأجوبة جاهزة للطباعة</p>' +
+            '<div class="lesson-tags">' + examSubChips(e) + '</div>' +
+          '</div></div>' +
+        '<div class="exam-head-actions no-print">' +
+          '<a class="btn btn-outline btn-sm" href="#/exam/' + n + (answers ? '' : '/answers') + '">' + (answers ? '📝 ورقة الأسئلة' : '✅ إظهار الأجوبة') + '</a>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="examPrintBtn">🖨️ طباعة / حفظ PDF</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="exam-meta">' + examLessonsBox(e, false) + '</div>' +
+      '<div class="exam-toolbar no-print">' +
+        '<a class="btn btn-ghost btn-sm" href="' + src + '" target="_blank" rel="noopener">🔗 فتح الصورة</a>' +
+        '<a class="btn btn-ghost btn-sm" href="' + src + '" download>⬇️ تحميل الصورة</a>' +
+      '</div>' +
+      '<div class="exam-sheet' + (answers ? ' show-answers' : '') + '" id="examSheet">' +
+        '<div class="exam-sheet-label">' + (answers ? '✅ ورقة الأجوبة' : '📝 ورقة الأسئلة') + ' — امتحان رقم ' + n + ' — ' + esc(examTitle(e)) + '</div>' +
+        '<img id="examImage" src="' + src + '" alt="' + esc(alt) + '" width="2480" height="3508" decoding="async">' +
+      '</div>' +
+      '<div class="exam-nav no-print">' +
+        (prev ? '<a class="btn btn-outline btn-sm" href="#/exam/' + prev + (answers ? '/answers' : '') + '">السابق</a>' : '<span></span>') +
+        '<a class="btn btn-outline btn-sm" href="#/exams">🧾 كل الامتحانات</a>' +
+        (next ? '<a class="btn btn-outline btn-sm" href="#/exam/' + next + (answers ? '/answers' : '') + '">التالي</a>' : '<span></span>') +
+      '</div>';
+  }
+
   /* ---------- router ---------- */
   function parseHash() {
     var h = (location.hash || "#/").replace(/^#/, "");
@@ -640,11 +771,17 @@
     if (parts[0] === "about") return { name: "about" };
     if (parts[0] === "quiz" && parts[1]) return { name: "quiz", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "report") return { name: "report" };
+    if (parts[0] === "exams") return { name: "exams" };
+    if (parts[0] === "exam" && parts[1]) {
+      var en = parseInt(parts[1], 10);
+      if (!(en >= 1)) return { name: "notfound" };
+      return { name: "exam", n: en, answers: parts[2] === "answers" };
+    }
     return { name: "notfound" };
   }
 
   function setActiveNav(routeName) {
-    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", about: "about" };
+    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", exams: "exams", exam: "exams", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", about: "about" };
     var target = map[routeName] || "";
     Array.prototype.forEach.call(document.querySelectorAll(".main-nav a"), function (a) {
       var on = a.getAttribute("data-nav") === target;
@@ -669,6 +806,8 @@
     else if (r.name === "lesson") html = viewLesson(r.id);
     else if (r.name === "progress") html = viewProgress();
     else if (r.name === "report") html = viewReport();
+    else if (r.name === "exams") html = viewExams();
+    else if (r.name === "exam") html = viewExam(r.n, r.answers);
     else if (r.name === "tools") html = viewTools();
     else if (r.name === "games") html = viewGames();
     else if (r.name === "game") html = viewGame(r.id);
@@ -734,6 +873,10 @@
         });
       }
     }
+    if (r.name === "exam") {
+      var ep = document.getElementById("examPrintBtn");
+      if (ep) ep.addEventListener("click", function () { window.print(); });
+    }
     if (r.name === "tools") initTools();
   }
 
@@ -750,6 +893,8 @@
     if (r.name === "quiz") return "اختبار نفسك — " + (SUBJECT_BY_ID[r.id] ? SUBJECT_BY_ID[r.id].name : r.id);
     if (r.name === "about") return "عن الموقع";
     if (r.name === "report") return "تقرير التقدم والشهادة";
+    if (r.name === "exams") return "الامتحانات";
+    if (r.name === "exam") return "امتحان رقم " + r.n + " — " + gradeName();
     return "الصفحة غير موجودة";
   }
 
@@ -840,6 +985,15 @@
 
   /* ---------- global events ---------- */
   app.addEventListener("click", function (ev) {
+    var examBtn = ev.target.closest ? ev.target.closest("[data-exam-filter]") : null;
+    if (examBtn) {
+      ev.preventDefault();
+      examFilter = examBtn.getAttribute("data-exam-filter") || "all";
+      var ey = window.scrollY;
+      render();
+      window.scrollTo(0, ey);
+      return;
+    }
     var gradeBtn = ev.target.closest ? ev.target.closest("[data-grade]") : null;
     if (gradeBtn) {
       ev.preventDefault();
