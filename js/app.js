@@ -357,6 +357,7 @@
     if (answered) {
       var right = answered.picked === pick.correctIdx;
       feedback = '<div class="daily-feedback ' + (right ? "ok" : "no") + '" role="status">' +
+        '<img class="feedback-mascot" src="assets/mascot/' + (right ? "party" : "sad") + '.webp" alt="">' +
         (right ? "✅ أحسنت! إجابة صحيحة." : "❌ ليس تماماً. الإجابة الصحيحة هي: " + esc(pick.options[pick.correctIdx])) +
         (pick.fact ? '<div class="daily-fact">💡 ' + esc(pick.fact) + "</div>" : "") +
         '<div class="daily-again">📅 عد غداً لسؤال جديد!</div></div>';
@@ -372,7 +373,7 @@
     var pick = dailyPick();
     var answered = dailyAnsweredInfo(pick);
     return '<section class="section" aria-labelledby="dailyTitle"><div class="daily-card" id="dailyCard">' +
-      '<div class="daily-head"><h2 id="dailyTitle">📅 سؤال اليوم</h2><span class="daily-date">' + esc(dailyDateStr()) + "</span></div>" +
+      '<div class="daily-head"><img class="daily-mascot" src="assets/mascot/think.webp" alt=""><h2 id="dailyTitle">📅 سؤال اليوم</h2><span class="daily-date">' + esc(dailyDateStr()) + "</span></div>" +
       '<div id="dailyBody">' + dailyBodyHtml(pick, answered) + "</div>" +
       "</div></section>";
   }
@@ -422,7 +423,7 @@
           '</div>' +
         '</div>' +
         '<div class="hero-art">' +
-          '<img src="assets/logo.svg" alt="شعار تعلّم" width="150" height="150" class="hero-logo">' +
+          '<img src="assets/mascot/jump.webp" alt="تميمة تعلّم" width="150" height="150" class="hero-mascot">' +
         '</div>' +
       '</section>' +
 
@@ -474,7 +475,7 @@
     var q = currentSearch.trim().toLowerCase();
     var shown = q ? list.filter(function (l) { return l.title.toLowerCase().indexOf(q) !== -1; }) : list;
     var rows = shown.length ? shown.map(lessonRow).join("") :
-      '<div class="empty-state"><div class="big">🔍</div><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى.</p></div>';
+      '<div class="empty-state"><img class="empty-mascot" src="assets/mascot/surprised.webp" alt=""><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى.</p></div>';
     return '' +
       '<nav class="crumbs" aria-label="مسار التنقل"><a href="#/">الرئيسية</a><span class="sep">/</span><a href="#/subjects">المواد</a><span class="sep">/</span><span>' + esc(s.name) + '</span></nav>' +
       '<div class="page-head" style="--accent:' + s.color + '">' +
@@ -483,7 +484,7 @@
         '<div class="head-progress"><div class="label"><span>تقدمك في المادة</span><span>' + done + ' / ' + list.length + '</span></div>' +
           '<div class="progress-track" style="--accent:' + s.color + '" aria-hidden="true"><div class="progress-fill" style="width:' + p + '%"></div></div></div>' +
       '</div>' +
-      '<div class="quiz-cta-row">' +
+      '<div class="quiz-cta-row"><img class="page-mascot" src="assets/mascot/proud.webp" alt="">' +
         (window.TA3ALLAM_QUIZ_UI && window.TA3ALLAM_QUIZ_UI.has(subjectId, grade) ?
           '<a class="btn btn-primary btn-lg" href="#/quiz/' + subjectId + '">🎯 اختبر نفسك</a>' +
           '<span class="quiz-best">' + (window.TA3ALLAM_QUIZ_UI.best(grade, subjectId) > 0 ? '🏆 أفضل نتيجة: ' + window.TA3ALLAM_QUIZ_UI.best(grade, subjectId) + '%' : '') + '</span>' +
@@ -497,7 +498,7 @@
   function viewFavorites() {
     var list = LESSONS.filter(function (l) { return favorites[l.id]; });
     var rows = list.length ? list.map(lessonRow).join("") :
-      '<div class="empty-state"><div class="big">★</div><h3>لا توجد دروس في مفضلاتك بعد</h3>' +
+      '<div class="empty-state"><img class="empty-mascot" src="assets/mascot/sad.webp" alt=""><h3>لا توجد دروس في مفضلاتك بعد</h3>' +
       '<p>اضغط على النجمة ☆ بجانب أي درس لإضافته هنا.</p>' +
       '<p style="margin-top:12px"><a class="btn btn-primary btn-sm" href="#/subjects">تصفح المواد</a></p></div>';
     return '' +
@@ -525,6 +526,7 @@
       '<article class="lesson-head" style="--accent:' + s.color + '">' +
         '<div class="lesson-tags"><span class="chip">' + s.icon + ' ' + esc(s.name) + '</span><span class="chip">' + gradeName(l.grade) + '</span><span class="chip">الدرس ' + l.num + '</span><span class="chip">' + l.pages + ' صفحة</span></div>' +
         '<h1>' + esc(l.title) + '</h1>' +
+        '<img class="lesson-mascot no-print" src="assets/mascot/read.webp" alt="" aria-hidden="true">' +
         '<div class="lesson-toolbar">' +
           '<a class="btn btn-primary" href="' + l.pdf + '" download>📄 تحميل الدرس PDF</a>' +
           '<button type="button" class="btn btn-outline" id="printBtn">🖨️ طباعة</button>' +
@@ -562,7 +564,7 @@
     }).join("");
     return '' +
       '<div class="page-head">' +
-        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">📈</div><div><h1>تقدمي</h1><p class="sub">' + gradeName() + ' • هذه النتائج محفوظة في هذا المتصفح فقط.</p></div></div>' +
+        '<div class="title-wrap"><img class="page-mascot" src="assets/mascot/party.webp" alt=""><div class="big-icon" aria-hidden="true">📈</div><div><h1>تقدمي</h1><p class="sub">' + gradeName() + ' • هذه النتائج محفوظة في هذا المتصفح فقط.</p></div></div>' +
         '<button type="button" class="btn btn-danger" id="resetProgress">↺ إعادة ضبط التقدم</button>' +
         '<a class="btn btn-primary" href="#/report">🏅 تقرير التقدم / شهادة</a>' +
       '</div>' +
@@ -740,7 +742,7 @@
   function viewAbout() {
     return '' +
       '<article class="about-card">' +
-        '<div class="about-hero"><img src="assets/logo.svg" alt="شعار تعلّم" width="84" height="84">' +
+        '<div class="about-hero"><img src="assets/mascot/wave.webp" alt="تميمة تعلّم" width="110" height="110" class="about-mascot-img">' +
           '<div><h1>عن موقع تعلّم</h1><p>موقع عربي لتلاميذ المرحلة الابتدائية</p></div></div>' +
         '<p><strong>تعلّم</strong> مكان واحد يجمع كل ما يحتاجه تلميذ المرحلة الابتدائية من المستوى الأول إلى السادس: دروس المواد مرتبة حسب الأقسام، وملفات PDF جاهزة للقراءة والتحميل والطباعة، مع ألعاب تعليمية وتتبع للتقدم وأدوات صغيرة للدراسة.</p>' +
         '<h2>ماذا يجد التلميذ في الموقع؟</h2>' +
@@ -761,7 +763,7 @@
   }
 
   function viewNotFound() {
-    return '<div class="empty-state"><div class="big">🧭</div><h3>الصفحة غير موجودة</h3>' +
+    return '<div class="empty-state"><img class="empty-mascot" src="assets/mascot/sad.webp" alt=""><h3>الصفحة غير موجودة</h3>' +
       '<p>قد يكون الرابط قديماً أو خاطئاً.</p>' +
       '<p style="margin-top:12px"><a class="btn btn-primary btn-sm" href="#/">العودة إلى الرئيسية</a></p></div>';
   }
@@ -777,7 +779,7 @@
       return l.title.toLowerCase().indexOf(q) !== -1 || s.name.toLowerCase().indexOf(q) !== -1;
     }).slice(0, 12);
     box.innerHTML = hits.length ? hits.map(lessonRow).join("") :
-      '<div class="empty-state"><div class="big">🔍</div><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى، أو اختر مادة من الأسفل.</p></div>';
+      '<div class="empty-state"><img class="empty-mascot" src="assets/mascot/surprised.webp" alt=""><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى، أو اختر مادة من الأسفل.</p></div>';
   }
 
   /* ---------- exams ---------- */
@@ -998,7 +1000,7 @@
         var q = currentSearch.trim().toLowerCase();
         var shown = q ? all.filter(function (l) { return l.title.toLowerCase().indexOf(q) !== -1; }) : all;
         list.innerHTML = shown.length ? shown.map(lessonRow).join("") :
-          '<div class="empty-state"><div class="big">🔍</div><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى.</p></div>';
+          '<div class="empty-state"><img class="empty-mascot" src="assets/mascot/surprised.webp" alt=""><h3>لا يوجد درس بهذا الاسم</h3><p>جرب كلمة أخرى.</p></div>';
       });
     }
     if (r.name === "lesson") {

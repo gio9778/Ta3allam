@@ -2884,3 +2884,21 @@ html[data-theme="dark"] .daily-feedback.ok { background: rgba(22, 163, 74, .22);
 html[data-theme="dark"] .daily-feedback.no { background: rgba(220, 38, 38, .22); color: #fca5a5; }
 .daily-fact { font-weight: 600; margin-top: 6px; }
 .daily-again { margin-top: 8px; font-size: .92rem; }
+
+/* ---------- Mascot (تميمة تعلّم — الثعلب الصحراوي) ---------- */
+.hero-mascot { width: min(300px, 82%); height: auto; animation: mascotFloat 3.2s ease-in-out infinite; filter: drop-shadow(0 16px 26px rgba(15, 23, 42, .35)); }
+@keyframes mascotFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.welcome-logo { width: 150px; height: 150px; object-fit: contain; }
+.about-mascot-img { width: 110px; height: auto; }
+.lesson-head { position: relative; }
+.lesson-mascot { position: absolute; inset-inline-end: 14px; top: 10px; width: 104px; height: auto; pointer-events: none; }
+@media (max-width: 640px) { .lesson-mascot { width: 72px; } }
+.page-mascot { width: 76px; height: auto; flex: 0 0 auto; }
+.quiz-mascot { width: 118px; height: auto; display: block; margin: 0 auto; }
+.start-illustration:has(.quiz-mascot) { width: auto; height: auto; background: transparent; box-shadow: none; }
+.result-mascot { width: 128px; height: auto; display: block; margin: 0 auto 4px; animation: mascotFloat 2.6s ease-in-out infinite; }
+.daily-mascot { width: 58px; height: auto; flex: 0 0 auto; }
+.feedback-mascot { width: 64px; height: auto; vertical-align: middle; margin-inline-end: 8px; }
+.empty-mascot { width: 104px; height: auto; display: block; margin: 0 auto 6px; }
+.footer-mascot { width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-inline-end: 6px; }
+@media print { .lesson-mascot { display: none !important; } }

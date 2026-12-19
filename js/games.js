@@ -176,7 +176,7 @@
 
     return '' +
       '<div class="page-head games-head">' +
-        '<div class="title-wrap"><div class="big-icon" aria-hidden="true">🎮</div>' +
+        '<div class="title-wrap"><img class="page-mascot" src="assets/mascot/jump.webp" alt=""><div class="big-icon" aria-hidden="true">🎮</div>' +
           '<div><h1>الألعاب</h1><p class="sub">ثماني ألعاب ممتعة: الفضاء، الدول، الحيوانات، لغتي، المغرب، الرياضيات، التخمين وترتيب الحروف.</p></div></div>' +
         '<div class="games-head-badge">🚀 130 سؤال فضاء • 🌍 90 سؤال دول • 🔤 60 كلمة</div>' +
       '</div>' +

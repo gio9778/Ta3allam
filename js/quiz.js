@@ -161,7 +161,7 @@
 
     stage.innerHTML = '' +
       '<div class="game-start">' +
-        '<div class="start-illustration" aria-hidden="true">' + info.icon + '</div>' +
+        '<div class="start-illustration" aria-hidden="true"><img class="quiz-mascot" src="assets/mascot/think.webp" alt=""></div>' +
         '<h2>اختبار نفسك في ' + esc(subjectName(currentSubject)) + '</h2>' +
         '<p class="start-desc">10 أسئلة سريعة في ' + esc(subjectName(currentSubject)) + ' — ' + (window.ta3allamGradeName ? window.ta3allamGradeName : "") + '</p>' +
         topicsHtml +
@@ -284,6 +284,7 @@
 
     stage.innerHTML = '' +
       '<div class="result-card">' +
+        '<img class="result-mascot" src="assets/mascot/' + (pct >= 70 ? "party" : pct >= 50 ? "proud" : "sad") + '.webp" alt="">' +
         '<div class="result-emoji" aria-hidden="true">' + emoji + '</div>' +
         '<h2>' + msg + '</h2>' +
         '<div class="result-score"><strong>' + score + '</strong><span>من ' + total + '</span></div>' +
