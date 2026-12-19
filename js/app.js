@@ -292,7 +292,7 @@
         '<div class="section-head"><div><h2>ماذا يجد التلميذ هنا؟</h2></div></div>' +
         '<div class="features-grid">' +
           '<div class="feature"><div class="emoji">📚</div><h3>دروس مرتبة</h3><p>كل دروس المرحلة الابتدائية من المستوى الأول إلى السادس، جاهزة للقراءة والتحميل بصيغة PDF.</p></div>' +
-          '<a class="feature feature-link" href="#/games"><div class="emoji">🎮</div><h3>ألعاب تعليمية</h3><p>ثماني ألعاب: الفضاء، الدول، الحيوانات، لغتي، المغرب، الرياضيات، التخمين وترتيب الحروف. اضغط وابدأ اللعب!</p></a>' +
+          '<a class="feature feature-link" href="#/games"><div class="emoji">🎮</div><h3>ألعاب تعليمية</h3><p>ثماني ألعاب: الفضاء، الدول، الحيوانات، لغتي، المغرب، الرياضيات، التخمين وترتيب الحروف. اضغط وابدأ اللعب! واختبر نفسك في كل مادة من صفحة الدرس أو المادة.</p></a>' +
           '<div class="feature"><div class="emoji">📈</div><h3>تتبع التقدم</h3><p>حدد الدروس التي أنهيتها وشاهد تقدمك في كل مادة.</p></div>' +
           '<div class="feature"><div class="emoji">🧰</div><h3>أدوات الدراسة</h3><p>مؤقت للدراسة ودفتر ملاحظات صغير، يعملان في متصفحك.</p></div>' +
         '</div>' +
@@ -373,6 +373,7 @@
           '<button type="button" class="btn btn-outline" id="printBtn">🖨️ طباعة</button>' +
           '<button type="button" class="btn ' + (fav ? 'btn-fav' : 'btn-outline') + '" id="favBtn" data-fav="' + l.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + favLabel(fav) + '" title="' + favLabel(fav) + '">' + (fav ? '★ في مفضلاتي' : '☆ أضف إلى المفضلة') + '</button>' +
           '<button type="button" class="btn ' + (done ? 'btn-green' : 'btn-ghost') + '" id="doneBtn" data-toggle="' + l.id + '">' + (done ? '✓ تم إنجاز الدرس' : 'تحديد الدرس كمنجز') + '</button>' +
+          (window.TA3ALLAM_QUIZ_UI && window.TA3ALLAM_QUIZ_UI.has(l.subject, l.grade) ? '<a class="btn btn-primary" href="#/quiz/' + esc(l.subject) + '">🎯 اختبر نفسك في هذه المادة</a>' : '') +
         '</div>' +
       '</article>' +
       '<div class="pdf-wrap"><iframe id="pdfFrame" src="' + l.pdf + '#view=FitH" title="' + esc(l.title) + ' — ملف الدرس PDF"></iframe>' +

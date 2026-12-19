@@ -36,9 +36,9 @@
   }
 
   function bandOf(grade) {
-    if (grade <= 2) return "1";
-    if (grade <= 4) return "2";
-    return "3";
+    if (grade <= 2) return 1;
+    if (grade <= 4) return 2;
+    return 3;
   }
 
   function qKey(grade, subjectId) {
@@ -91,9 +91,16 @@
     return count > 0;
   }
 
+  var SUBJECT_NAMES = { arabic: "اللغة العربية", french: "الفرنسية", islamic: "التربية الإسلامية", math: "الرياضيات", science: "النشاط العلمي", social: "الاجتماعيات" };
+  function subjectName(subjectId) {
+    try {
+      if (window.SUBJECT_BY_ID && window.SUBJECT_BY_ID[subjectId]) return window.SUBJECT_BY_ID[subjectId].name;
+    } catch (e) {}
+    return SUBJECT_NAMES[subjectId] || subjectId || "";
+  }
+
   function title(subjectId) {
-    var info = (BANK.info && BANK.info[subjectId]) || {};
-    return "اختبار — " + (subjectId || "");
+    return "اختبار — " + subjectName(subjectId);
   }
 
   /* build a pool of 10 questions for <subjectId, grade> */
@@ -155,8 +162,8 @@
     stage.innerHTML = '' +
       '<div class="game-start">' +
         '<div class="start-illustration" aria-hidden="true">' + info.icon + '</div>' +
-        '<h2>اختبار نفسك في ' + esc(currentSubject) + '</h2>' +
-        '<p class="start-desc">10 أسئلة سريعة في ' + esc(currentSubject) + ' — ' + (window.ta3allamGradeName ? window.ta3allamGradeName : "") + '</p>' +
+        '<h2>اختبار نفسك في ' + esc(subjectName(currentSubject)) + '</h2>' +
+        '<p class="start-desc">10 أسئلة سريعة في ' + esc(subjectName(currentSubject)) + ' — ' + (window.ta3allamGradeName ? window.ta3allamGradeName : "") + '</p>' +
         topicsHtml +
         '<div class="start-facts"><span>🎯 10 أسئلة</span><span>🔀 ترتيب عشوائي</span><span>💡 شرح بعد كل سؤال</span></div>' +
         bestHtml +
@@ -272,7 +279,7 @@
     else if (pct >= 50) { emoji = "💪"; msg = "جيد! يمكنك أن تتحسن أكثر."; }
     else { emoji = "🌱"; msg = "لا بأس! حاول مرة أخرى وستنجح."; }
 
-    var badgeMsg = saved.badge ? '<p class="best-line">🏅 حصلت على وسام بطل ' + esc(quiz.subjectId) + '!</p>' : '';
+    var badgeMsg = saved.badge ? '<p class="best-line">🏅 حصلت على وسام بطل ' + esc(subjectName(quiz.subjectId)) + '!</p>' : '';
     var bestLine = saved.best > 0 ? '<p class="best-line">🏆 أفضل نتيجة لك: ' + saved.best + '%</p>' : '';
 
     stage.innerHTML = '' +
@@ -301,10 +308,7 @@
   function shellHtml(subjectId, grade) {
     var g = grade && grade >= 1 && grade <= 6 ? grade : 6;
     var info = (BANK.info && BANK.info[subjectId]) || { icon: "🎯", topics: "" };
-    var subjName = subjectId;
-    try {
-      if (window.SUBJECT_BY_ID && window.SUBJECT_BY_ID[subjectId]) subjName = window.SUBJECT_BY_ID[subjectId].name;
-    } catch (e) {}
+    var subjName = subjectName(subjectId);
     var accent = "";
     try {
       if (window.SUBJECT_BY_ID && window.SUBJECT_BY_ID[subjectId] && window.SUBJECT_BY_ID[subjectId].color) accent = ' style="--accent:' + window.SUBJECT_BY_ID[subjectId].color + '"';
@@ -348,7 +352,7 @@
     has: has,
     title: title,
     best: best,
-    badge: function (grade, subjectId) { return badgeEarned(grade, subjectId) ? "🏅 بطل " + subjectId : ""; },
+    badge: function (grade, subjectId) { return badgeEarned(grade, subjectId) ? "🏅 بطل " + subjectName(subjectId) : ""; },
     shellHtml: shellHtml,
     init: init,
     cleanup: cleanup
