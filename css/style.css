@@ -1017,11 +1017,22 @@ body { transition: background-color .3s ease, color .3s ease; }
 .btn:active { transform: translateY(0) scale(.98); }
 .brand-logo { transition: transform .25s ease, box-shadow .25s ease; }
 .brand:hover .brand-logo { transform: scale(1.04); box-shadow: 0 8px 20px color-mix(in srgb, var(--blue) 35%, transparent); }
-@keyframes logo-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.03); opacity: .95; }
+@keyframes hero-logo-in {
+  0% { opacity: 0; transform: translateY(30px) rotate(-22deg) scale(.78); }
+  60% { opacity: 1; transform: translateY(-6px) rotate(2deg) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0) rotate(-4deg) scale(1); }
 }
-.hero-logo { animation: logo-pulse 4s ease-in-out infinite; }
+@keyframes hero-logo-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+  25% { transform: translateY(-9px) rotate(-1deg) scale(1.015); }
+  50% { transform: translateY(-15px) rotate(3.5deg) scale(1.03); }
+  75% { transform: translateY(-8px) rotate(0deg) scale(1.015); }
+}
+.hero-logo {
+  animation: hero-logo-in .9s cubic-bezier(.34, 1.56, .64, 1) both,
+             hero-logo-float 6.5s ease-in-out .9s infinite;
+  will-change: transform;
+}
 .subject-card { transition: transform .2s ease, box-shadow .2s ease; }
 .subject-icon { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
 .subject-card:hover .subject-icon { transform: rotate(-6deg) scale(1.1); }
@@ -2362,7 +2373,7 @@ body, html[data-theme="dark"] body { background-attachment: scroll; }
 }
 .float-badge { animation-duration: 6.5s; }
 @media (max-width: 860px) {
-  .float-badge, .hero-art img { animation: none; }
+  .float-badge { animation: none; }
 }
 
 /* ---------- Parent report / certificate ---------- */
@@ -2493,6 +2504,47 @@ html[data-theme="dark"] .exam-sheet.show-answers .exam-sheet-label { background:
 @media (max-width: 600px) {
   .nav-tools .grade-pick { max-width: 160px; padding-inline: 6px; }
   .nav-tools .grade-pick select { max-width: 140px; font-size: .85rem; }
+}
+
+/* ---------- Home hero logo: entrance, float, breathing halo, orbiting sparkles ---------- */
+@keyframes hero-halo-breathe {
+  0%, 100% { transform: scale(.9); opacity: .55; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes hero-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.hero-art::before {
+  animation: hero-halo-breathe 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.hero-art::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 3%, rgba(255, 255, 255, .95) 0 2.5px, transparent 4px),
+    radial-gradient(circle at 93% 36%, rgba(186, 230, 253, .9) 0 3px, transparent 4.5px),
+    radial-gradient(circle at 79% 88%, rgba(255, 255, 255, .85) 0 2px, transparent 3.5px),
+    radial-gradient(circle at 17% 84%, rgba(147, 197, 253, .9) 0 2.5px, transparent 4px),
+    radial-gradient(circle at 5% 30%, rgba(255, 255, 255, .8) 0 2px, transparent 3.5px);
+  animation: hero-orbit 18s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .9;
+}
+@media (max-width: 860px) {
+  .hero-art::after { display: none; }
+  .hero-logo {
+    animation: hero-logo-in .8s cubic-bezier(.34, 1.56, .64, 1) both,
+               hero-logo-float 7s ease-in-out .8s infinite;
+  }
 }
 
 @media print {
