@@ -833,8 +833,8 @@ a:hover { text-decoration: none; }
 }
 
 /* ---------- Header tools + theme toggle ---------- */
-.header-tools { display: flex; align-items: center; gap: 8px; order: 3; }
 .main-nav { order: 2; }
+.nav-tools { display: inline-flex; align-items: center; gap: 8px; }
 .theme-toggle {
   width: 42px;
   height: 42px;
@@ -853,7 +853,6 @@ a:hover { text-decoration: none; }
 .theme-toggle:active { transform: scale(.94); }
 html[data-theme="dark"] .theme-toggle { color: #fde68a; }
 @media (max-width: 860px) {
-  .header-tools { order: 2; }
   .main-nav { order: 3; }
 }
 
@@ -2461,6 +2460,40 @@ html[data-theme="dark"] .exam-sheet.show-answers .exam-sheet-label { background:
 .quiz-best { font-size: .88rem; font-weight: 800; color: var(--accent, var(--blue)); margin-inline-start: 8px; }
 .quiz-badge { font-size: .88rem; font-weight: 800; background: color-mix(in srgb, var(--accent, var(--blue)) 12%, var(--card)); color: var(--accent, var(--blue)); border: 1px solid color-mix(in srgb, var(--accent, var(--blue)) 20%, var(--line)); border-radius: 999px; padding: 4px 10px; margin-inline-start: 8px; }
 .quiz-header-meta { display: flex; gap: 10px; align-items: center; font-size: .88rem; font-weight: 800; }
+
+/* ---------- Header: grade changer + light/dark toggle inside the nav, next to "عن الموقع" ---------- */
+.main-nav { gap: 4px; align-items: center; }
+.main-nav a { padding: 8px 12px; font-size: .96rem; }
+.nav-tools {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-inline-start: 8px; padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--line);
+}
+.nav-tools .grade-pick { height: 38px; max-width: 168px; padding: 0 6px; }
+.nav-tools .grade-pick-icon { font-size: .95rem; }
+.nav-tools .grade-pick select { height: 36px; max-width: 132px; font-size: .86rem; }
+.nav-tools .theme-toggle { width: 38px; height: 38px; font-size: 1.05rem; }
+@media (max-width: 1180px) and (min-width: 861px) {
+  .main-nav a { padding: 8px 9px; font-size: .9rem; }
+  .nav-tools .grade-pick select { max-width: 112px; }
+}
+@media (max-width: 860px) {
+  .main-nav { gap: 6px; }
+  .main-nav a { text-align: center; }
+  .nav-tools {
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    margin: 6px 0 0; padding: 10px 0 0;
+    border-inline-start: 0; border-top: 1px solid var(--line);
+  }
+  .nav-tools .grade-pick { height: 42px; max-width: 190px; padding: 0 8px; }
+  .nav-tools .grade-pick-icon { display: inline; }
+  .nav-tools .grade-pick select { height: 40px; max-width: 150px; font-size: .9rem; }
+  .nav-tools .theme-toggle { width: 42px; height: 42px; font-size: 1.15rem; }
+}
+@media (max-width: 600px) {
+  .nav-tools .grade-pick { max-width: 160px; padding-inline: 6px; }
+  .nav-tools .grade-pick select { max-width: 140px; font-size: .85rem; }
+}
 
 @media print {
   .site-header, .site-footer, .skip-link, .to-top, .nav-toggle, .no-print { display: none !important; }

@@ -21,14 +21,7 @@
         </span>
       </a>
 
-      <div class="header-tools">
-        <label class="grade-pick" for="gradeSelect" title="اختر مستواك الدراسي">
-          <span class="grade-pick-icon" aria-hidden="true">🎓</span>
-          <select id="gradeSelect" aria-label="اختر مستواك الدراسي"></select>
-        </label>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="الوضع الليلي">🌙</button>
-        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
-      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
 
       <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
         <a href="#/" data-nav="home">الرئيسية</a>
@@ -39,6 +32,13 @@
         <a href="#/progress" data-nav="progress">تقدمي</a>
         <a href="#/tools" data-nav="tools">أدواتي</a>
         <a href="#/about" data-nav="about">عن الموقع</a>
+        <span class="nav-tools">
+          <label class="grade-pick" for="gradeSelect" title="اختر مستواك الدراسي">
+            <span class="grade-pick-icon" aria-hidden="true">🎓</span>
+            <select id="gradeSelect" aria-label="اختر مستواك الدراسي"></select>
+          </label>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="الوضع الليلي">🌙</button>
+        </span>
       </nav>
     </div>
   </header>
