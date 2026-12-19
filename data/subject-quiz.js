@@ -54,8 +54,8 @@ window.TA3ALLAM_SUBJECT_QUIZ = {
       { q: "أي جملة فعلية؟", options: ["لعب الأطفال", "الشارع واسع", "الكتاب مفيد", "الجو جميل"], a: 0, topic: "قواعد", band: 2, fact: "الجملة الفعلية تبدأ بفعل: لعب الأطفال." },
       { q: "ما جمع كلمة «مدرسة»؟", options: ["مدارس", "مدرسون", "مدرسات", "دراسة"], a: 0, topic: "قواعد", band: 2, fact: "جمع مدرسة هو مدارس." },
       { q: "ما مثنى كلمة «قلم»؟", options: ["قلمان", "أقلام", "قلمون", "قلمة"], a: 0, topic: "قواعد", band: 2, fact: "مثنى قلم هو قلمان." },
-      { q: "أي كلمة مرادف لكلمة «سريع»؟", options: ["سريع", "بطيء", "صغير", "كبير"], a: 0, topic: "قواعد", band: 2, fact: "سريع مرادف نفسه — المقصود هنا действие سريع." },
-      { q: "ما نقيض كلمة « Frühjahr »... أي كلمة نقيض «سهل»؟", options: ["صعب", "سهل", "سريع", "بارد"], a: 0, topic: "قواعد", band: 2, fact: "نقيض سهل هو صعب." },
+      { q: "ما نقيض كلمة «سريع»؟", options: ["بطيء", "سريع", "صغير", "كبير"], a: 0, topic: "قواعد", band: 2, fact: "نقيض سريع هو بطيء." },
+      { q: "ما نقيض كلمة «سهل»؟", options: ["صعب", "سهل", "سريع", "بارد"], a: 0, topic: "قواعد", band: 2, fact: "نقيض سهل هو صعب." },
       { q: "أي كلمة فيها همزة قطع في أولها؟", options: ["أكل", "استمع", "انطلق", "اتفق"], a: 0, topic: "همزات", band: 2, fact: "أكل تبدأ بهمزة قطع." },
       { q: "أي كلمة تبدأ بهمزة وصل؟", options: ["استعمل", "أحمد", "إبرة", "أسماء"], a: 0, topic: "همزات", band: 2, fact: "استعمل تبدأ بهمزة وصل." },
       { q: "ما جمع كلمة «كتاب»؟", options: ["كتب", "كتابات", "كتابون", "كتابان"], a: 0, topic: "قواعد", band: 2, fact: "جمع كتاب هو كتب." },
@@ -79,10 +79,10 @@ window.TA3ALLAM_SUBJECT_QUIZ = {
       { q: "أي كلمة اسم مفعول؟", options: ["مكتوب", "كاتب", "يكتب", "كتابة"], a: 0, topic: "قواعد", band: 3, fact: "اسم المفعول من كتب هو مكتوب." },
       { q: "ما جمع كلمة «مدرسة» على المبالغة؟", options: ["MD".replace(/MD/g,"مدارس"), "مدرس", "مدرسون", "مدرسون"], a: 0, topic: "قواعد", band: 3, fact: "جمع مدرسة هو مدارس." },
       { q: "أي أسلوب في جملة «أغلق الباب»؟", options: ["أمر", "نهي", "استفهام", "خبر"], a: 0, topic: "قواعد", band: 3, fact: "أغلق الباب جملة أمر." },
-      { q: "أي أسلوب في جملة «لا ت correr». أي جملة نهي؟", options: ["لا تكتب", "اكتب", "تكتب", "كتبت"], a: 0, topic: "قواعد", band: 3, fact: "لا تكتب جملة نهي." },
-      { q: "ما 뜻 كلمة «الضاد»؟", options: ["لغة العرب", "एक", "رجب", "شمس"], a: 0, topic: "قواعد", band: 3, fact: "الضاد حرف خاص بالعربية، وسميت العربية لغة الضاد." },
+      { q: "أي جملة فيها أسلوب نهي؟", options: ["لا تكتب", "اكتب", "تكتب", "كتبت"], a: 0, topic: "قواعد", band: 3, fact: "لا تكتب جملة نهي." },
+      { q: "ما معنى «لغة الضاد»؟", options: ["لغة العرب", "أحد الحروف الهجائية", "رجب", "شمس"], a: 0, topic: "قواعد", band: 3, fact: "سميت العربية لغة الضاد لأن حرف الضاد خاص بها." },
       { q: "أي كلمة جمع تكسير؟", options: ["رجال", "رجلان", "رجلا", "رجالي"], a: 0, topic: "قواعد", band: 3, fact: "رجال جمع تكسير لرجل." },
-      { q: "أي كلمة جمع سالم مذكر؟", options: ["مسلمون", "مسلمين", "مسلمة", "مسلمات"], a: 0, topic: "قواعد", band: 3, fact: "مسلمون جمع سالم مcorrect." },
+      { q: "أي كلمة جمع سالم مذكر؟", options: ["مسلمون", "مسلمين", "مسلمة", "مسلمات"], a: 0, topic: "قواعد", band: 3, fact: "مسلمون جمع سالم مذكر." },
       { q: "أي كلمة جمع سالم مؤنث؟", options: ["طالبات", "طالب", "طلاب", "طالبتان"], a: 0, topic: "قواعد", band: 3, fact: "طالبات جمع سالم مؤنث." }
     ],
 
@@ -123,10 +123,10 @@ window.TA3ALLAM_SUBJECT_QUIZ = {
       { q: "أي كلمة فيها الصوت «an»؟", options: ["dans", "lundi", "midi", "papa"], a: 0, topic: "Sons", band: 2, fact: "dans فيها الصوت an." },
       { q: "كيف ينطق الصوت «é»؟", options: ["إيه مغلقة (مثل: bébé)", "إيه مفتوحة", "أ", "و"], a: 0, topic: "Sons", band: 2, fact: "é صوت مغلق مثل: bébé." },
       { q: "ما معنى «La ville»؟", options: ["المدينة", "القرية", "المنزل", "المدرسة"], a: 0, topic: "Vocabulaire", band: 2, fact: "La ville تعني المدينة." },
-      { q: "어떤. أي جمع كلمة «un enfant»؟", options: ["des enfants", "des enfant", "des enfantes", "des enfantsz"], a: 0, topic: "Grammaire", band: 2, fact: "جمع enfant هو enfants." },
+      { q: "ما جمع كلمة «un enfant»؟", options: ["des enfants", "des enfant", "des enfantes", "des enfantsz"], a: 0, topic: "Grammaire", band: 2, fact: "جمع enfant هو enfants." },
       { q: "أي فعل يعني «to be»؟", options: ["être", "avoir", "aller", "faire"], a: 0, topic: "Grammaire", band: 2, fact: "être تعني هو/هي يكون." },
       { q: "كيف ننطق «u» في كلمة «tu»؟", options: ["u française", "أ", "و", "ي"], a: 0, topic: "Sons", band: 2, fact: "u في tu صوت فرنسي خاص." },
-      { q: "어떤. أي أداة تعريف للمؤنث؟", options: ["la", "le", "un", "des"], a: 0, topic: "Grammaire", band: 2, fact: "la أداة تعريف للمؤنث." },
+      { q: "ما أداة التعريف للمؤنث؟", options: ["la", "le", "un", "des"], a: 0, topic: "Grammaire", band: 2, fact: "la أداة تعريف للمؤنث." },
       { q: "كيف ينطق «ch» في «cher»؟", options: ["ش", "ك", "س", "ت"], a: 0, topic: "Sons", band: 2, fact: "ch ينطق ش مثل: cher." },
 
       // band 3 (grades 5-6)
@@ -142,12 +142,12 @@ window.TA3ALLAM_SUBJECT_QUIZ = {
       { q: "أي كلمة فيها الصوت «ill» (ي)؟", options: ["fille", "île", "fil", "lit"], a: 0, topic: "Sons", band: 3, fact: "fille فيها الصوت ill الذي ينطق ي." },
       { q: "أي كلمة فيها حرف s ينطق ز؟", options: ["maison", "soleil", "sac", "stylo"], a: 0, topic: "Sons", band: 3, fact: "في maison حرف s بين حرفين ينطق ز." },
       { q: "أي كلمة فيها «ph» الذي ينطق ف؟", options: ["photo", "papa", "bonne", "pomme"], a: 0, topic: "Sons", band: 3, fact: "ph ينطق ف مثل: photo." },
-      { q: "什么. أي فعل يعني «to have»؟", options: ["avoir", "être", "aller", "faire"], a: 0, topic: "Grammaire", band: 3, fact: "avoir تعني يملك/له." },
+      { q: "ما معنى الفعل «avoir»؟", options: ["avoir", "être", "aller", "faire"], a: 0, topic: "Grammaire", band: 3, fact: "avoir تعني يملك/له." },
       { q: "اختر الصحيح: «Nous ___ français.»", options: ["sommes", "êtes", "est", "suis"], a: 0, topic: "Grammaire", band: 3, fact: "مع nous نقول: nous sommes." },
-      { q: "أي collecting. ما جمع «un ami»؟", options: ["des amis", "des ami", "des amies", "des amisx"], a: 0, topic: "Grammaire", band: 3, fact: "جمع ami هو amis." },
+      { q: "ما جمع كلمة «un ami»؟", options: ["des amis", "des ami", "des amies", "des amisx"], a: 0, topic: "Grammaire", band: 3, fact: "جمع ami هو amis." },
       { q: "كيف تنطق «ez» في نهاية «vous êtes»؟", options: ["إي", "أ", "و", "إ"], a: 0, topic: "Sons", band: 3, fact: "ez في النهاية تنطق إي مثل: êtes." },
       { q: "ما معنى «Riche»؟", options: ["غني", "فقير", "مريض", "تعبان"], a: 0, topic: "Vocabulaire", band: 3, fact: "Riche تعني غني." },
-      { q: "어떤. أي كلمة تعني «الأخ»؟", options: ["Frère", "Père", "Oncle", "Cousin"], a: 0, topic: "Vocabulaire", band: 3, fact: "Frère تعني الأخ." }
+      { q: "ما معنى كلمة «الأخ» بالفرنسية؟", options: ["Frère", "Père", "Oncle", "Cousin"], a: 0, topic: "Vocabulaire", band: 3, fact: "Frère تعني الأخ." }
     ],
 
     /* ---------------- التربية الإسلامية: سور / أركان / أنبياء ---------------- */

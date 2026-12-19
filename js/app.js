@@ -784,7 +784,7 @@
   function setActiveNav(routeName) {
     var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", exams: "exams", exam: "exams", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", about: "about" };
     var target = map[routeName] || "";
-    Array.prototype.forEach.call(document.querySelectorAll(".main-nav a"), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll(".main-nav a, .mobile-tabbar a"), function (a) {
       var on = a.getAttribute("data-nav") === target;
       a.classList.toggle("active", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
