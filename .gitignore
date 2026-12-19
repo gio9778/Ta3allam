@@ -14,8 +14,3 @@ __pycache__/
 
 # Master brief (private)
 /Prompt.txt
-
-# AI tab secrets / local Vercel state — never publish
-/.env*
-!/.env.example
-/.vercel/
