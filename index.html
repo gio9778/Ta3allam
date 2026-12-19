@@ -15,6 +15,31 @@
 <body>
   <a class="skip-link" href="#app">تجاوز إلى المحتوى</a>
 
+  <div class="welcome-splash" id="welcomeSplash" role="dialog" aria-label="مرحباً بك في تعلّم">
+    <div class="welcome-inner">
+      <div class="welcome-logo-wrap">
+        <span class="welcome-spark s1" aria-hidden="true">✦</span>
+        <span class="welcome-spark s2" aria-hidden="true">✦</span>
+        <span class="welcome-spark s3" aria-hidden="true">✦</span>
+        <img src="assets/logo.svg" alt="" class="welcome-logo" width="108" height="108">
+      </div>
+      <p class="welcome-hello">مرحباً بك في</p>
+      <p class="welcome-title">تعلّم</p>
+      <p class="welcome-sub">تعلّم • العب • اختبر نفسك • تابع تقدمك</p>
+      <p class="welcome-pick-label">اختر مستواك الدراسي:</p>
+      <div class="welcome-grades" role="group" aria-label="اختر مستواك الدراسي">
+        <button type="button" class="welcome-grade-chip" data-welcome-grade="1"><strong>1</strong><span>الأول</span></button>
+        <button type="button" class="welcome-grade-chip" data-welcome-grade="2"><strong>2</strong><span>الثاني</span></button>
+        <button type="button" class="welcome-grade-chip" data-welcome-grade="3"><strong>3</strong><span>الثالث</span></button>
+        <button type="button" class="welcome-grade-chip" data-welcome-grade="4"><strong>4</strong><span>الرابع</span></button>
+        <button type="button" class="welcome-grade-chip" data-welcome-grade="5"><strong>5</strong><span>الخامس</span></button>
+        <button type="button" class="welcome-grade-chip" data-welcome-grade="6"><strong>6</strong><span>السادس</span></button>
+      </div>
+      <button type="button" class="btn btn-white welcome-start" id="welcomeStart">ابدأ التعلم 🚀</button>
+      <p class="welcome-hint">اضغط في أي مكان للإغلاق</p>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#/" aria-label="تعلّم — الصفحة الرئيسية">

@@ -241,6 +241,161 @@
     return '<div class="grade-grid" role="group" aria-label="اختر مستواك الدراسي">' + btns + '</div>';
   }
 
+  /* ---------- welcome splash (صفحة الترحيب) ---------- */
+  function initWelcome() {
+    var splash = document.getElementById("welcomeSplash");
+    if (!splash) return;
+    var KEY = "ta3allam:welcome:v1";
+    var seen = false;
+    try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (seen || reduce) { splash.remove(); return; }
+    function markChips() {
+      splash.querySelectorAll("[data-welcome-grade]").forEach(function (b) {
+        var on = parseInt(b.getAttribute("data-welcome-grade"), 10) === grade;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    markChips();
+    document.body.classList.add("welcome-open");
+    var done = false;
+    function close() {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      document.body.classList.remove("welcome-open");
+      splash.classList.add("closing");
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 380);
+    }
+    splash.querySelectorAll("[data-welcome-grade]").forEach(function (b) {
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        setGrade(parseInt(b.getAttribute("data-welcome-grade"), 10));
+        markChips();
+      });
+    });
+    var startBtn = document.getElementById("welcomeStart");
+    if (startBtn) startBtn.addEventListener("click", function (ev) { ev.stopPropagation(); close(); });
+    splash.addEventListener("click", function () { close(); });
+    document.addEventListener("keydown", function onKey(ev) {
+      if (ev.key !== "Escape" && ev.key !== "Enter") return;
+      if (ev.key === "Enter" && ev.target && ev.target.closest && ev.target.closest("[data-welcome-grade]")) return;
+      document.removeEventListener("keydown", onKey);
+      close();
+    });
+    setTimeout(close, 8000);
+  }
+
+  /* ---------- daily question (سؤال اليوم) ---------- */
+  var DAILY_KEY = "ta3allam:daily:v1";
+
+  function dailyHash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  function dailyDateStr(d) {
+    d = d || new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function dailyShiftStr(days) {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    return dailyDateStr(d);
+  }
+  function dailyPick() {
+    var bank = window.TA3ALLAM_SUBJECT_QUIZ;
+    if (!bank || !bank.questions) return null;
+    var band = grade <= 2 ? 1 : grade <= 4 ? 2 : 3;
+    var subjects = gradeSubjects().map(function (s) { return s.id; }).filter(function (id) {
+      var arr = bank.questions[id] || [];
+      return arr.some(function (q) { return q && q.band === band; });
+    });
+    if (!subjects.length) return null;
+    var today = dailyDateStr();
+    var subjectId = subjects[dailyHash(today + ":" + grade) % subjects.length];
+    var pool = (bank.questions[subjectId] || []).filter(function (q) { return q && q.band === band; });
+    if (!pool.length) return null;
+    var q = pool[dailyHash(today + ":" + subjectId + ":" + grade) % pool.length];
+    var rotate = dailyHash(today + ":opt") % 4;
+    var rotated = q.options.slice(rotate).concat(q.options.slice(0, rotate));
+    var correctIdx = (((q.a - rotate) % 4) + 4) % 4;
+    return { date: today, subjectId: subjectId, question: q.q, options: rotated, correctIdx: correctIdx, fact: q.fact || "", topic: q.topic || "" };
+  }
+  function dailyState() {
+    try {
+      var s = JSON.parse(localStorage.getItem(DAILY_KEY) || "null");
+      if (s && typeof s === "object") return s;
+    } catch (e) {}
+    return {};
+  }
+  function dailySave(s) { try { localStorage.setItem(DAILY_KEY, JSON.stringify(s)); } catch (e) {} }
+  function dailyAnsweredInfo(pick) {
+    if (!pick) return null;
+    var s = dailyState();
+    if (s.date === pick.date && s.grade === grade && s.subjectId === pick.subjectId && typeof s.picked === "number" && s.picked >= 0) return s;
+    return null;
+  }
+  function dailyBodyHtml(pick, answered) {
+    if (!pick) return '<p class="daily-empty">لا توجد أسئلة اليوم لهذا المستوى. جرّب الاختبارات في المواد 🎯</p>';
+    var s = SUBJECT_BY_ID[pick.subjectId];
+    var letters = ["أ", "ب", "ج", "د"];
+    var opts = pick.options.map(function (opt, i) {
+      var cls = "daily-opt";
+      var disabled = "";
+      if (answered) {
+        disabled = " disabled";
+        if (i === pick.correctIdx) cls += " correct";
+        else if (i === answered.picked) cls += " wrong";
+        else cls += " dim";
+      }
+      return '<button type="button" class="' + cls + '" data-daily-opt="' + i + '"' + disabled + '><span class="daily-letter" aria-hidden="true">' + letters[i] + "</span><span>" + esc(opt) + "</span></button>";
+    }).join("");
+    var feedback = "";
+    if (answered) {
+      var right = answered.picked === pick.correctIdx;
+      feedback = '<div class="daily-feedback ' + (right ? "ok" : "no") + '" role="status">' +
+        (right ? "✅ أحسنت! إجابة صحيحة." : "❌ ليس تماماً. الإجابة الصحيحة هي: " + esc(pick.options[pick.correctIdx])) +
+        (pick.fact ? '<div class="daily-fact">💡 ' + esc(pick.fact) + "</div>" : "") +
+        '<div class="daily-again">📅 عد غداً لسؤال جديد!</div></div>';
+    }
+    var streak = answered && answered.streak > 0 ? '<span class="daily-streak">🔥 سلسلة أيام: ' + answered.streak + "</span>" : "";
+    return "" +
+      '<div class="daily-meta"><span class="chip">' + (s ? esc(s.icon + " " + s.name) : esc(pick.subjectId)) + "</span>" +
+      (pick.topic ? '<span class="chip">' + esc(pick.topic) + "</span>" : "") + streak + "</div>" +
+      '<p class="daily-q">' + esc(pick.question) + "</p>" +
+      '<div class="daily-options">' + opts + "</div>" + feedback;
+  }
+  function dailyQuestionHtml() {
+    var pick = dailyPick();
+    var answered = dailyAnsweredInfo(pick);
+    return '<section class="section" aria-labelledby="dailyTitle"><div class="daily-card" id="dailyCard">' +
+      '<div class="daily-head"><h2 id="dailyTitle">📅 سؤال اليوم</h2><span class="daily-date">' + esc(dailyDateStr()) + "</span></div>" +
+      '<div id="dailyBody">' + dailyBodyHtml(pick, answered) + "</div>" +
+      "</div></section>";
+  }
+  function initDailyQuestion() {
+    var body = document.getElementById("dailyBody");
+    if (!body) return;
+    body.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("[data-daily-opt]") : null;
+      if (!btn || btn.disabled) return;
+      var pick = dailyPick();
+      if (!pick) return;
+      var picked = parseInt(btn.getAttribute("data-daily-opt"), 10);
+      var prev = dailyState();
+      var streak = 1;
+      if (prev.lastDate === dailyShiftStr(-1) && prev.streak > 0) streak = prev.streak + 1;
+      else if (prev.lastDate === pick.date && prev.streak > 0) streak = prev.streak;
+      var answered = { date: pick.date, grade: grade, subjectId: pick.subjectId, picked: picked, streak: streak, lastDate: pick.date };
+      dailySave(answered);
+      var fresh = document.getElementById("dailyBody");
+      if (fresh) fresh.innerHTML = dailyBodyHtml(pick, answered);
+    });
+  }
+
   /* ---------- views ---------- */
   function viewHome() {
     var gLessons = gradeLessons();
@@ -270,6 +425,8 @@
           '<img src="assets/logo.svg" alt="شعار تعلّم" width="150" height="150" class="hero-logo">' +
         '</div>' +
       '</section>' +
+
+      dailyQuestionHtml() +
 
       '<section class="section" id="grade">' +
         '<div class="section-head"><div><h2>اختر مستواك الدراسي</h2><p>اختر مستواك لتظهر لك دروسه. يمكنك تغييره في أي وقت.</p></div></div>' +
@@ -826,6 +983,7 @@
     if (r.name === "quiz" && window.TA3ALLAM_QUIZ_UI) window.TA3ALLAM_QUIZ_UI.init(r.id, grade);
 
     if (r.name === "home") {
+      initDailyQuestion();
       updateHomeResults();
       var hs = document.getElementById("homeSearch");
       if (hs) hs.addEventListener("input", function () { currentSearch = hs.value; updateHomeResults(); });
@@ -1050,6 +1208,7 @@
   }
 
   // initial theme + grade select + render
+  initWelcome();
   initTheme();
   initGradeSelect();
   if (!location.hash) location.hash = "#/";
