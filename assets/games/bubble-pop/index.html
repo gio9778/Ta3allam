@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="فقاعات تعلّم — لعبة تعليمية عربية للأطفال من تعلّم. اضغط على الفقاعات الصحيحة وتعلّم القواعد وأنت تلعب.">
+  <title>فقاعات تعلّم</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Splash (1.5 s, can be skipped) ===== -->
+  <section id="splash" class="screen active splash">
+    <div class="splash-inner">
+      <img class="splash-logo" src="assets/logo.svg" alt="شعار تعلّم" width="132" height="132">
+      <div class="splash-brand">فقاعات تعلّم</div>
+      <div class="splash-from">من تعلّم</div>
+    </div>
+    <button id="splashSkip" class="splash-skip" type="button">تخطّي</button>
+  </section>
+
+  <!-- ===== First launch: name + grade ===== -->
+  <section id="name" class="screen">
+    <div class="scene scene-name" aria-hidden="true"></div>
+    <div class="page center-col">
+      <div id="nameMascot" class="mascot mascot-hero"></div>
+      <div class="card card-paper card-pop">
+        <h1 class="h-title">مرحباً بك في فقاعات تعلّم!</h1>
+        <p class="muted">اكتب اسمك يا بطل، واختر مستواك.</p>
+        <label class="lbl" for="nameInput">اسمي</label>
+        <input id="nameInput" class="input" type="text" maxlength="16" autocomplete="off" placeholder="اكتب اسمك هنا" inputmode="text">
+        <div class="lbl">مستواي</div>
+        <div id="gradePick" class="grade-row" role="group" aria-label="اختر المستوى"></div>
+        <button id="nameGo" class="btn btn-primary btn-big" type="button">
+          <img class="ic" src="assets/art/play.svg" alt=""> هيا نلعب!
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Home ===== -->
+  <section id="home" class="screen">
+    <div class="scene scene-home" aria-hidden="true"></div>
+    <div class="page">
+      <header class="topbar">
+        <button id="homeNameCard" class="name-card" type="button" aria-label="بطاقة الاسم"></button>
+        <div class="top-pills">
+          <span id="homeCoins" class="pill pill-coin"></span>
+          <span id="homeStars" class="pill pill-star"></span>
+          <button id="homeSound" class="icon-btn" type="button" aria-label="الصوت"></button>
+        </div>
+      </header>
+      <div class="grade-row grade-row-home" id="homeGrades" role="group" aria-label="المستوى"></div>
+
+      <div class="hero">
+        <div id="homeMascot" class="mascot mascot-home"></div>
+        <div class="hero-bubble">
+          <p id="homeSpeech" class="hero-speech"></p>
+          <span id="homeStreak" class="hero-streak"></span>
+        </div>
+      </div>
+
+      <button id="goAdventure" class="btn btn-primary btn-hero" type="button">
+        <img class="ic ic-lg" src="assets/art/map.svg" alt="">
+        <span><b>ابدأ الرحلة</b><small id="advSub"></small></span>
+      </button>
+
+      <div class="mode-grid">
+        <button id="goDaily" class="mode-card mode-daily" type="button">
+          <img class="ic ic-lg" src="assets/art/gift.svg" alt=""><b>التحدي اليومي</b><small id="dailySub"></small>
+        </button>
+        <button id="goEndless" class="mode-card mode-endless" type="button">
+          <img class="ic ic-lg" src="assets/art/bubbles.svg" alt=""><b>سباق لا نهائي</b><small id="endlessSub"></small>
+        </button>
+        <button id="goPractice" class="mode-card mode-practice" type="button">
+          <img class="ic ic-lg" src="assets/art/book.svg" alt=""><b>التدريب</b><small>اختر درساً وقاعدته</small>
+        </button>
+      </div>
+
+      <div class="home-links">
+        <button id="goShop" class="btn btn-amber" type="button"><img class="ic" src="assets/art/bag.svg" alt=""> المتجر</button>
+        <button id="goSettings" class="btn btn-ghost" type="button"><img class="ic" src="assets/art/gear.svg" alt=""> الإعدادات</button>
+        <button id="goCredits" class="btn btn-ghost" type="button"><img class="ic" src="assets/art/star.svg" alt=""> حول اللعبة</button>
+      </div>
+      <footer class="footnote">من صنع <b>ريان بلفاطمي</b> — <span id="versionLine"></span></footer>
+    </div>
+  </section>
+
+  <!-- ===== Adventure map ===== -->
+  <section id="adventure" class="screen">
+    <div class="scene scene-adventure" aria-hidden="true"></div>
+    <div class="page">
+      <header class="subhead">
+        <button class="icon-btn js-back" type="button" aria-label="رجوع"><img class="ic" src="assets/art/back.svg" alt=""></button>
+        <h2 class="h-title">رحلة التعلّم</h2>
+        <span id="advGrade" class="pill pill-blue"></span>
+      </header>
+      <div id="worldList" class="world-list"></div>
+      <p class="muted center small">أكمل كل المحطات لتصل إلى تحدي البطل في آخر كل عالم.</p>
+    </div>
+  </section>
+
+  <!-- ===== One world: levels ===== -->
+  <section id="world" class="screen">
+    <div class="scene scene-world" aria-hidden="true"></div>
+    <div class="page">
+      <header class="subhead">
+        <button class="icon-btn js-back" type="button" aria-label="رجوع"><img class="ic" src="assets/art/back.svg" alt=""></button>
+        <h2 id="worldTitle" class="h-title"></h2>
+        <span id="worldStars" class="pill pill-star"></span>
+      </header>
+      <div id="worldHero" class="world-hero"></div>
+      <div id="levelPath" class="level-path"></div>
+    </div>
+  </section>
+
+  <!-- ===== Practice ===== -->
+  <section id="practice" class="screen">
+    <div class="scene scene-practice" aria-hidden="true"></div>
+    <div class="page">
+      <header class="subhead">
+        <button class="icon-btn js-back" type="button" aria-label="رجوع"><img class="ic" src="assets/art/back.svg" alt=""></button>
+        <h2 id="practiceTitle" class="h-title">التدريب</h2>
+        <span id="practiceGrade" class="pill pill-blue"></span>
+      </header>
+      <p id="practiceHint" class="muted">اختر مادة، ثم درساً، ثم قاعدة. في التدريب لا تخسر قلوباً.</p>
+      <div id="practiceList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- ===== Shop ===== -->
+  <section id="shop" class="screen">
+    <div class="scene scene-shop" aria-hidden="true"></div>
+    <div class="page">
+      <header class="subhead">
+        <button class="icon-btn js-back" type="button" aria-label="رجوع"><img class="ic" src="assets/art/back.svg" alt=""></button>
+        <h2 class="h-title">المتجر</h2>
+        <span id="shopCoins" class="pill pill-coin"></span>
+      </header>
+      <div id="shopStage" class="shop-stage"></div>
+      <div id="shopTabs" class="tabs" role="tablist"></div>
+      <div id="shopGrid" class="shop-grid"></div>
+      <p class="muted center small">كل شيء يُشترى بعملات اللعب فقط. لا نقود حقيقية ولا إعلانات.</p>
+    </div>
+  </section>
+
+  <!-- ===== Game ===== -->
+  <section id="game" class="screen game">
+    <canvas id="gameCanvas" aria-label="لعبة الفقاعات"></canvas>
+    <div id="hud" class="hud">
+      <div class="hud-top">
+        <button id="btnPause" class="icon-btn icon-btn-game" type="button" aria-label="توقف مؤقت"><img class="ic" src="assets/art/pause.svg" alt=""></button>
+        <div id="ruleBanner" class="rule-banner"><span id="ruleText"></span></div>
+        <div id="hearts" class="hearts" aria-label="القلوب"></div>
+      </div>
+      <div class="hud-mid">
+        <span id="hudScore" class="hud-chip hud-score"></span>
+        <span id="hudLeft" class="hud-chip"></span>
+        <span id="hudCombo" class="hud-combo"></span>
+      </div>
+      <div id="hudTimerWrap" class="hud-timer"><div id="hudTimer"></div></div>
+      <div id="bossBanner" class="boss-banner">تحدي البطل!</div>
+      <div id="powerBar" class="power-bar"></div>
+      <div id="feverTag" class="fever-tag">حماس!</div>
+    </div>
+  </section>
+
+  <!-- ===== Result ===== -->
+  <section id="result" class="screen">
+    <div class="scene scene-result" aria-hidden="true"></div>
+    <div class="page" id="resultPage"></div>
+  </section>
+
+  <!-- ===== Credits ===== -->
+  <section id="credits" class="screen">
+    <div class="scene scene-credits" aria-hidden="true"></div>
+    <div class="page center-col">
+      <header class="subhead subhead-plain">
+        <button class="icon-btn js-back" type="button" aria-label="رجوع"><img class="ic" src="assets/art/back.svg" alt=""></button>
+        <h2 class="h-title">حول اللعبة</h2>
+        <span></span>
+      </header>
+      <img class="credits-logo" src="assets/logo.svg" alt="شعار تعلّم" width="150" height="150">
+      <div class="card card-paper credits-card">
+        <h2 class="h-title">فقاعات تعلّم</h2>
+        <p class="credits-line">صُنعت هذه اللعبة بحب من طرف <b>ريان بلفاطمي</b> (Ryane Belfatmi)</p>
+        <p class="credits-line">شكراً لكل من ساعده.</p>
+        <p class="muted small">الإصدار <span id="creditsVersion"></span></p>
+        <p class="muted small">من عائلة تطبيقات <b>تعلّم</b> — تعمل بدون إنترنت.</p>
+      </div>
+      <div id="creditsMascot" class="mascot mascot-credits"></div>
+      <div id="creditsPoses" class="pose-strip"></div>
+    </div>
+  </section>
+
+  <!-- ===== Settings ===== -->
+  <section id="settings" class="screen">
+    <div class="scene scene-settings" aria-hidden="true"></div>
+    <div class="page">
+      <header class="subhead">
+        <button class="icon-btn js-back" type="button" aria-label="رجوع"><img class="ic" src="assets/art/back.svg" alt=""></button>
+        <h2 class="h-title">الإعدادات</h2>
+        <span></span>
+      </header>
+      <div id="settingsBody" class="list"></div>
+    </div>
+  </section>
+
+  <!-- ===== Overlay (rule card, pause, feedback, confirm) ===== -->
+  <div id="overlay" class="overlay" hidden>
+    <div id="overlayCard" class="overlay-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="data/catalog.js"></script>
+<script src="data/bubble-rounds.js"></script>
+<script src="js/mathgen.js"></script>
+<script src="js/state.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/rounds.js"></script>
+<script src="js/art.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

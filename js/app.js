@@ -739,6 +739,46 @@
     return viewNotFound();
   }
 
+  function viewOurGames() {
+    return '' +
+      '<div class="page-head">' +
+        '<div class="title-wrap"><img class="page-mascot" src="assets/mascot/jump.webp" alt=""><div class="big-icon" aria-hidden="true">🕹️</div>' +
+          '<div><h1>ألعابنا</h1><p class="sub">ألعاب من صُنع الطالب <strong>ريان بلفاطمي</strong> — العب هنا مباشرة في المتصفح أو حمّل اللعبة على هاتفك.</p></div></div>' +
+      '</div>' +
+
+      '<article class="our-game-card">' +
+        '<div class="our-game-top">' +
+          '<img class="our-game-cover" src="assets/games/bubble-pop/assets/icons/icon-192.png" alt="أيقونة لعبة فقاعات تعلّم" width="84" height="84">' +
+          '<div class="our-game-info">' +
+            '<h2>فقاعات تعلّم <span class="chip">جديد ✨</span></h2>' +
+            '<p class="our-game-by">من صُنع <strong>ريان بلفاطمي</strong> — من عائلة تطبيقات تعلّم</p>' +
+            '<p class="our-game-desc">اضغط على الفقاعات الصحيحة وتعلّم قواعد كل مادة وأنت تلعب! سافر عبر عوالم المواد، واجه تحدي البطل في نهاية كل عالم، واجمع العملات والنجوم لشراء أزياء للتميمة من المتجر.</p>' +
+            '<div class="our-game-chips"><span>🗺️ عوالم المواد</span><span>📅 تحدي يومي</span><span>♾️ سباق لا نهائي</span><span>✏️ تدريب بالدروس</span><span>🛒 متجر أزياء</span><span>🔊 أصوات وموسيقى</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="our-game-actions">' +
+          '<a class="btn btn-primary btn-lg" href="assets/games/ta3allam-bubble-pop.apk" download>📱 حمّل تطبيق الأندرويد (5 MB)</a>' +
+          '<a class="btn btn-outline btn-lg" href="assets/games/bubble-pop/index.html" target="_blank" rel="noopener">🎮 العب بملء الشاشة</a>' +
+        '</div>' +
+        '<div class="our-game-preview">' +
+          '<iframe src="assets/games/bubble-pop/index.html" title="فقاعات تعلّم — العب مباشرة" loading="lazy" allow="autoplay"></iframe>' +
+        '</div>' +
+        '<p class="our-game-caption">👆 جرّب اللعبة هنا مباشرة: تعمل باللمس والفأرة، وبدون إنترنت بعد أول تحميل.</p>' +
+      '</article>' +
+
+      '<article class="our-game-card our-game-soon">' +
+        '<div class="our-game-top">' +
+          '<div class="our-game-cover soon-cover" aria-hidden="true">🇲🇦</div>' +
+          '<div class="our-game-info">' +
+            '<h2>Moroccan Rise <span class="chip">قريباً</span></h2>' +
+            '<p class="our-game-by">من صُنع <strong>ريان بلفاطمي</strong></p>' +
+            '<p class="our-game-desc">🏃 لعبة جري ثلاثية الأبعاد عبر تاريخ المغرب: اركض مع الأبطال الحقيقيين من الأدارسة إلى اليوم، اجمع العملات والآثار من كل عصر، واشترِ القبعات والأصدقاء من المتجر.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="our-game-actions"><button type="button" class="btn btn-ghost btn-lg" disabled>⏳ قريباً على أندرويد</button></div>' +
+      '</article>';
+  }
+
   function viewAbout() {
     return '' +
       '<article class="about-card">' +
@@ -928,6 +968,7 @@
       if (!parts[1]) return { name: "games" };
       return { name: "game", id: decodeURIComponent(parts[1]) };
     }
+    if (parts[0] === "our-games") return { name: "our-games" };
     if (parts[0] === "about") return { name: "about" };
     if (parts[0] === "quiz" && parts[1]) return { name: "quiz", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "report") return { name: "report" };
@@ -941,7 +982,7 @@
   }
 
   function setActiveNav(routeName) {
-    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", exams: "exams", exam: "exams", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", about: "about" };
+    var map = { home: "home", subjects: "subjects", subject: "subjects", lesson: "subjects", quiz: "subjects", exams: "exams", exam: "exams", favorites: "favorites", progress: "progress", report: "progress", tools: "tools", games: "games", game: "games", "our-games": "our-games", about: "about" };
     var target = map[routeName] || "";
     Array.prototype.forEach.call(document.querySelectorAll(".main-nav a, .mobile-tabbar a"), function (a) {
       var on = a.getAttribute("data-nav") === target;
@@ -971,6 +1012,7 @@
     else if (r.name === "tools") html = viewTools();
     else if (r.name === "games") html = viewGames();
     else if (r.name === "game") html = viewGame(r.id);
+    else if (r.name === "our-games") html = viewOurGames();
     else if (r.name === "about") html = viewAbout();
     else html = viewNotFound();
 
@@ -1052,6 +1094,7 @@
     if (r.name === "games") return "الألعاب";
     if (r.name === "game" && window.TA3ALLAM_GAMES_UI) return window.TA3ALLAM_GAMES_UI.title(r.id) || "الألعاب";
     if (r.name === "quiz") return "اختبار نفسك — " + (SUBJECT_BY_ID[r.id] ? SUBJECT_BY_ID[r.id].name : r.id);
+    if (r.name === "our-games") return "ألعابنا";
     if (r.name === "about") return "عن الموقع";
     if (r.name === "report") return "تقرير التقدم والشهادة";
     if (r.name === "exams") return "الامتحانات";
